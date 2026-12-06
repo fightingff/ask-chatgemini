@@ -1,12 +1,19 @@
 # Gemini 页面操作
 
-使用当前会话暴露的内置浏览器工具和它返回的文档。桌面端提供 `cua_repl` 时，首次调用按其要求只做一次初始化。用户指定内置浏览器标签时按标签引用选择。已知有目标标签时按当前文档选择，否则打开 `https://gemini.google.com/app`。例如，首次打开时可在一条调用中执行：
+使用当前会话暴露的内置浏览器工具和它返回的文档。桌面端提供 `cua_repl` 时，首次调用只做一次初始化。用户指定标签引用时，优先在首次调用用 `cua.getTab({ mention: tabMentionUrl })` 选择它，`tabMentionUrl` 是完整的 `plugin://` 引用。
+
+## 连接已有标签
+
+1. 未指定标签引用时，用一次单独的 `let state = await cua.getState()` 查看清单。在本聊天可用的浏览器中找到类型为 `iab` 的内置浏览器。Gemini 标签的 URL 必须是 `https://gemini.google.com` 这个来源，路径等于 `/app` 或以 `/app/` 开头。复用当前聊天中已经确认的标签。若有多个候选，追问时按已确认的对话链接（含 `/app/` 后的会话标识）或可见的上一条消息核对。新任务可以选本聊天中的 Gemini 首页，再按下文新建对话。
+2. 从清单取得对应的 `browserId` 和 `tabId`。先单独调用 `let browser = await cua.getBrowser({ id: browserId })` 获取该浏览器的当前文档，再调用 `let geminiTab = await browser.tabs.get(tabId)` 直接连接。已有可用的浏览器绑定时，沿用它并用 `browser.tabs.list()` 查找标签。每次按清单取 ID。用 `await geminiTab.playwright.domSnapshot()` 核对页面，可以先把快照存为变量，只回显定位输入框、当前会话或生成状态所需的几行。
+
+清单中没有可复用标签时，才打开 Gemini 首页。
 
 ```js
 let geminiTab = await cua.createBrowserTab("iab", "https://gemini.google.com/app", { visible: true });
 ```
 
-根据该调用返回的说明操作标签。按工具要求标记需要保留的标签和结束浏览器活动。后续恢复任务时，用同一个标签或已确认的 Gemini 对话链接定位上下文。
+新建调用超时后，先重新查看清单。若目标标签已出现，用上述方式直接连接。按工具要求标记需要保留的标签和结束浏览器活动。后续恢复任务时，用同一个标签或已确认的 Gemini 对话链接定位上下文。
 
 ## 登录和定位对话
 
