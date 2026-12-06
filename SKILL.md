@@ -5,14 +5,16 @@ description: 通过 Codex 桌面端内置浏览器的 Gemini 网页会话提问�
 
 # Ask Chat Gemini
 
-用 Codex 桌面端内置浏览器 `@Browser` 访问 [Gemini 网页版](https://gemini.google.com/app)。通过页面收发文本和处理用户指定的文件，沿用浏览器中已登录的 Google 帐号和 Gemini 当前模型。首次登录交给用户在内置浏览器完成。
+用 Codex 桌面端内置浏览器 `@Browser` 访问 [Gemini 网页版](https://gemini.google.com/app)。通过页面收发文本和处理用户指定的文件，沿用浏览器中已登录的 Google 帐号和 Gemini 当前模型。
 
 ## 选定交互方式
 
 - **提问或追问**。用用户的语言直接提问，传入完成问题所需的最少背景。第一次提问使用新对话，用户明确续接时使用已确认的原对话。返回本轮 Gemini 的完整可见答复，注明页面显示的生成中断或失败。
 - **让 Gemini 指挥 Codex**。用户明确要求 Codex 按 Gemini 的建议推进或迭代时，保持同一个 Gemini 对话，执行下方循环。仅要求 Gemini 给方案、复核或写代码建议时，交付 Gemini 的答复即可。
 
-执行浏览器交互时参照 [Gemini 页面操作](references/ui-reference.md)。用户要求发送附件、读取生成文件或在本地保存回复时，参照 [文件传输](references/file-transfer.md)。组织调度提示、回报复杂结果或裁剪敏感上下文时，参照 [提问与回报示例](references/prompt-spec.md)。
+执行浏览器交互时参照 [Gemini 页面操作](references/ui-reference.md)。用户希望直接读本地文件时，Codex 在本机读取指定文件，把任务所需的正文、行或页交给 Gemini。用户需要原始附件时使用文件传输路径。读取、上传、下载和核验详见[文件传输](references/file-transfer.md)。组织调度提示或回报复杂结果时，参照[提问与回报示例](references/prompt-spec.md)。
+
+用户希望尽量少介入时，优先完成获准的自动步骤，只有剩下必要的人工操作时才发起接管。用户明确要求全程无人干预时，遇到必须本人完成的登录、授权或文件操作，保留已完成部分并说明具体阻塞。
 
 ## Gemini 调度，Codex 执行
 
