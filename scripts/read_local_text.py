@@ -7,6 +7,7 @@ import json
 import os
 import re
 import stat
+import sys
 import unicodedata
 from pathlib import Path
 
@@ -106,7 +107,9 @@ def main():
     except ValueError as error:
         parser.exit(1, f"Could not read the input file: {error}.\n")
 
-    print(json.dumps(payload))
+    output = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+    # Escape surrogate-escaped filename bytes while writing the UTF-8 text directly.
+    sys.stdout.buffer.write(output.encode("utf-8", errors="backslashreplace") + b"\n")
 
 
 if __name__ == "__main__":

@@ -1,10 +1,14 @@
 import codecs
+import importlib.util
+import io
 import json
+import os
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "read_local_text.py"
@@ -16,12 +20,13 @@ class ReadLocalTextTest(unittest.TestCase):
         self.addCleanup(directory.cleanup)
         self.source = Path(directory.name) / "source.txt"
 
-    def run_reader(self, contents, *arguments):
+    def run_reader(self, contents, *arguments, env=None):
         self.source.write_bytes(contents)
         return subprocess.run(
             [sys.executable, str(SCRIPT), *arguments, "--", str(self.source)],
             capture_output=True,
-            text=True,
+            encoding="utf-8",
+            env=env,
             timeout=5,
         )
 
@@ -41,6 +46,31 @@ class ReadLocalTextTest(unittest.TestCase):
         payload = self.read(codecs.BOM_UTF8 + content.encode("utf-8"))
         self.assertEqual(payload, {"basename": "source.txt", "text": content, "utf8_bom": True})
         self.assertEqual(self.read(b"")["text"], "")
+
+    def test_compact_utf8_json_with_ascii_stdout(self):
+        content = "🧪" * 4096
+        data = content.encode("utf-8")
+        result = self.run_reader(data, env={**os.environ, "PYTHONIOENCODING": "ascii"})
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout)["text"], content)
+        self.assertLess(len(result.stdout.encode("utf-8")), len(data) + 100)
+        self.assertNotIn(": ", result.stdout)
+
+    def test_non_utf8_filename_bytes_are_escaped(self):
+        spec = importlib.util.spec_from_file_location("read_local_text", SCRIPT)
+        reader = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(reader)
+        # Some filesystems reject raw filename bytes, so exercise the output boundary.
+        payload = {"basename": "source-\udcff.txt", "text": "中文", "utf8_bom": False}
+        buffer = io.BytesIO()
+        with io.TextIOWrapper(buffer, encoding="ascii") as stdout:
+            with mock.patch.object(reader, "read_local_text", return_value=payload), \
+                    mock.patch.object(sys, "argv", [str(SCRIPT), str(self.source)]), \
+                    mock.patch.object(sys, "stdout", stdout):
+                reader.main()
+            output = buffer.getvalue()
+        self.assertIn(rb"\udcff", output)
+        self.assertEqual(json.loads(output), payload)
 
     def test_range_marks_inclusive_lines_and_preserves_line_endings(self):
         data = codecs.BOM_UTF8 + "甲\r\n\ufeff乙\r\n丙".encode("utf-8")
