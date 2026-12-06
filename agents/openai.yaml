@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ask ChatGLM"
+  short_description: "用一次低 token 的浏览器调用让智谱清言回答问题并原样返回答案"
+  default_prompt: "用 $ask-chatglm 让智谱清言调研指定问题，答案原样返回。"
