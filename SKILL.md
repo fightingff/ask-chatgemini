@@ -1,18 +1,18 @@
 ---
 name: ask-chatgemini
-description: 通过 Codex 桌面端内置浏览器的 Gemini 网页会话提问、追问或做第二意见。用户要求 Gemini 指挥 Codex 干活时，在同一 Gemini 对话获取下一步、在本地执行并回报核验结果。适用于明确选择 Gemini 网页版的请求。
+description: 通过 Codex 桌面端内置浏览器的 Gemini 网页会话提问、追问、发送指定文件或取回生成文件。用户要求 Gemini 指挥 Codex 干活时，在同一 Gemini 对话获取下一步、在本地执行并回报核验结果。适用于明确选择 Gemini 网页版的请求。
 ---
 
 # Ask Chat Gemini
 
-用 Codex 桌面端内置浏览器 `@Browser` 访问 [Gemini 网页版](https://gemini.google.com/app)。通过页面发送文本和读取回复，沿用浏览器中已登录的 Google 帐号和 Gemini 当前模型。首次登录交给用户在内置浏览器完成。
+用 Codex 桌面端内置浏览器 `@Browser` 访问 [Gemini 网页版](https://gemini.google.com/app)。通过页面收发文本和处理用户指定的文件，沿用浏览器中已登录的 Google 帐号和 Gemini 当前模型。首次登录交给用户在内置浏览器完成。
 
 ## 选定交互方式
 
 - **提问或追问**。用用户的语言直接提问，传入完成问题所需的最少背景。第一次提问使用新对话，用户明确续接时使用已确认的原对话。返回本轮 Gemini 的完整可见答复，注明页面显示的生成中断或失败。
 - **让 Gemini 指挥 Codex**。用户明确要求 Codex 按 Gemini 的建议推进或迭代时，保持同一个 Gemini 对话，执行下方循环。仅要求 Gemini 给方案、复核或写代码建议时，交付 Gemini 的答复即可。
 
-执行浏览器交互时参照 [Gemini 页面操作](references/ui-reference.md)。组织调度提示、回报复杂结果或裁剪敏感上下文时，参照 [提问与回报示例](references/prompt-spec.md)。
+执行浏览器交互时参照 [Gemini 页面操作](references/ui-reference.md)。用户要求发送附件、读取生成文件或在本地保存回复时，参照 [文件传输](references/file-transfer.md)。组织调度提示、回报复杂结果或裁剪敏感上下文时，参照 [提问与回报示例](references/prompt-spec.md)。
 
 ## Gemini 调度，Codex 执行
 
