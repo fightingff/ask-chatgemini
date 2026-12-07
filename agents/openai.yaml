@@ -1,4 +1,5 @@
 interface:
-  display_name: "Ask ChatGLM"
-  short_description: "用一次低 token 的浏览器调用让智谱清言回答问题并原样返回答案"
-  default_prompt: "用 $ask-chatglm 让智谱清言调研指定问题，答案原样返回。"
+  display_name: "Ask Chat Gemini"
+  short_description: "在内置浏览器问 Gemini，读取本地文件并在原对话回报执行结果"
+  brand_color: "#175943"
+  default_prompt: "用 $ask-chatgemini 在内置浏览器让 Gemini 给这项任务安排下一步，执行后回报核验结果。"

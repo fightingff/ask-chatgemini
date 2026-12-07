@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ask Chat Gemini · 信息流</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      --paper: #f4f5ec;
+      --ink: #172a24;
+      --muted: #495d53;
+      --line: #d2dccf;
+      --green: #175943;
+      --leaf: #e4f1d8;
+      --cloud: #dce9fa;
+      --white: #fcfdf6;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); }
+    button { font: inherit; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #295baa; outline-offset: 4px; }
+    .shell { max-width: 1216px; padding-inline: clamp(20px, 6vw, 84px); margin-inline: auto; }
+    header { border-bottom: 1px solid var(--line); }
+    .topbar {
+      min-height: 67px; display: flex; align-items: center; justify-content: space-between;
+      gap: 20px; font-size: 14px; font-weight: 650;
+    }
+    .wordmark { display: flex; align-items: center; gap: 11px; }
+    .mark { width: 17px; height: 17px; border: 3px solid var(--green); border-radius: 50% 50% 50% 3px; transform: rotate(-35deg); }
+    a { color: var(--green); text-underline-offset: 4px; }
+    .hero { padding-block: clamp(35px, 6vw, 75px) clamp(26px, 4vw, 48px); }
+    .kicker { color: var(--green); font-size: 13px; letter-spacing: .17em; margin: 0 0 14px; font-weight: 700; }
+    h1 { font-size: clamp(36px, 6.1vw, 73px); letter-spacing: -.055em; line-height: 1.15; margin: 0; }
+    .intro { max-width: 670px; color: var(--muted); font-size: clamp(15px, 2vw, 17px); line-height: 1.8; margin: 18px 0 0; }
+    .workspace { padding-bottom: 55px; }
+    .toolbar { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+    .switch { display: flex; flex-wrap: wrap; gap: 5px; padding: 4px; border: 1px solid var(--line); border-radius: 8px; background: #e9eee2; }
+    .switch button { background: transparent; border: 0; padding: 9px 15px; border-radius: 5px; color: var(--muted); font-weight: 650; cursor: pointer; }
+    .switch button[aria-pressed="true"] { background: var(--green); color: white; }
+    .legend { display: flex; flex-wrap: wrap; gap: 7px 15px; color: var(--muted); font-size: 13px; padding-block: 9px; }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .dot { display: inline-block; width: 9px; height: 9px; border-radius: 100%; background: #5a8861; }
+    .web-dot { background: #4668a2; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); gap: clamp(18px, 3vw, 38px); margin-top: 22px; align-items: start; }
+    .steps { list-style: none; padding: 0; margin: 0; }
+    .step button {
+      cursor: pointer; width: 100%; min-height: 64px; padding: 10px 17px; display: grid;
+      grid-template-columns: 27px minmax(0, 1fr) max-content; align-items: center; gap: 12px;
+      text-align: left; color: var(--ink); border-radius: 8px; border: 1px solid var(--line); background: var(--white);
+    }
+    .step button:hover { border-color: var(--green); }
+    .step button[aria-pressed="true"] { border: 2px solid var(--green); padding: 9px 16px; background: #f0f5e7; }
+    .step-number { color: var(--green); font-size: 13px; font-variant-numeric: tabular-nums; }
+    .step-title { font-weight: 700; }
+    .site { padding: 5px 8px; background: var(--leaf); border-radius: 4px; color: #274b32; font-size: 12px; font-weight: 700; }
+    .site.web { background: var(--cloud); color: #2d4b79; }
+    .transfer { color: var(--muted); padding: 4px 12px; font-size: 12px; line-height: 1.45; }
+    .transfer span { font-size: 17px; margin-right: 8px; color: var(--green); }
+    .detail { min-width: 0; background: #1b342a; color: #f5faee; padding: clamp(20px, 3.5vw, 35px); border-radius: 11px; }
+    .phase { color: #c1e5ae; font-size: 13px; font-weight: 700; margin: 0 0 11px; }
+    .detail h2 { font-size: clamp(24px, 3vw, 33px); letter-spacing: -.025em; margin: 0 0 21px; }
+    .detail dl { margin: 0; }
+    .detail dt { font-size: 13px; color: #c1e5ae; margin: 14px 0 5px; }
+    .detail dd { font-size: 15px; line-height: 1.7; margin: 0; }
+    .example {
+      background: #12291f; color: #e7f5df; border: 1px solid #496958; border-radius: 6px;
+      margin: 18px 0 0; padding: 12px; font: 13px/1.6 "IBM Plex Mono", ui-monospace, monospace;
+      white-space: pre-wrap; overflow-wrap: anywhere;
+    }
+    footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; padding: 16px 0 25px; }
+    @media (max-width: 740px) {
+      .layout { grid-template-columns: minmax(0, 1fr); }
+      .toolbar { align-items: flex-start; flex-direction: column; gap: 3px; }
+      .step button { padding-inline: 11px; column-gap: 8px; }
+      .step button[aria-pressed="true"] { padding-inline: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="shell topbar">
+      <div class="wordmark"><span class="mark" aria-hidden="true"></span>Ask Chat Gemini</div>
+      <a href="https://github.com/fightingff/ask-chatgemini">GitHub 仓库 <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero">
+      <p class="kicker">技能信息流</p>
+      <h1>从本地读取，到原对话验收</h1>
+      <p class="intro">选择工作模式和步骤，查看数据经过哪里、哪些内容会发送给 Gemini、怎样核验结果。</p>
+    </section>
+    <section class="workspace" aria-label="分步信息流">
+      <div class="toolbar">
+        <div class="switch" role="group" aria-label="工作模式">
+          <button type="button" data-mode="ask" aria-pressed="false">问答</button>
+          <button type="button" data-mode="work" aria-pressed="true">协作</button>
+          <button type="button" data-mode="files" aria-pressed="false">文件往返</button>
+        </div>
+        <div class="legend" aria-label="处理位置图例">
+          <span><i class="dot" aria-hidden="true"></i>Codex 本地</span>
+          <span><i class="dot web-dot" aria-hidden="true"></i>Gemini 网页</span>
+        </div>
+      </div>
+      <div class="layout">
+        <ol class="steps" id="steps"></ol>
+        <section class="detail" aria-live="polite" aria-atomic="true" aria-labelledby="step-title">
+          <p class="phase" id="phase"></p>
+          <h2 id="step-title"></h2>
+          <dl>
+            <dt>做什么</dt><dd id="action"></dd>
+            <dt>传什么</dt><dd id="data"></dd>
+            <dt>怎样确认</dt><dd id="check"></dd>
+          </dl>
+          <pre class="example" id="example"></pre>
+        </section>
+      </div>
+      <noscript>启用 JavaScript 后可切换工作模式和步骤。也可在 GitHub 仓库说明中查看静态流程图。</noscript>
+    </section>
+    <footer>离线流程演示 · 示例数据</footer>
+  </main>
+  <script>
+    const local = "Codex 本地";
+    const web = "Gemini 网页";
+    const flows = {
+      ask: [
+        { site: local, title: "准备问题", edge: "问题与必要背景",
+          action: "整理问题并选取回答所需的上下文。", data: "用户的问题和获准发送的最小背景。",
+          check: "核对问题和当前 Gemini 标签页。", example: "请比较这两种 CSV 读取方式。" },
+        { site: web, title: "发送并读取回复", edge: "当前轮可见答复",
+          action: "在已登录的网页发送一次，并等待当前轮完成。", data: "问题正文进入 Gemini 对话。",
+          check: "确认新用户消息已出现，生成结束后读取这条消息的回复。", example: "用户问题 → Gemini 本轮回复" },
+        { site: local, title: "交付答复",
+          action: "整理网页回复，注明页面显示的中断或失败。", data: "将当前轮可见答复交付给用户。",
+          check: "回复来自该问题，内容完整。", example: "已读到答复 · 本轮生成结束" }
+      ],
+      work: [
+        { site: local, title: "读取并选取上下文", edge: "授权的源码、测试或节选",
+          action: "从本地读取用户指定的文件，提取与任务有关的片段。",
+          data: "发出获准的正文、行号和测试摘要。密钥、凭证和私密材料留在本地。",
+          check: "确认来源文件、行范围和发送前的网页草稿。", example: "read_local_text.py --lines 29:58 -- INPUT" },
+        { site: web, title: "提出可验证的下一步", edge: "建议与验收条件",
+          action: "请 Gemini 给一个可执行步骤和预期观察。", data: "该轮提示和选中的上下文进入同一 Gemini 对话。",
+          check: "等待回复生成结束，提取可核验的建议。", example: "先添加失败用例，再用现有行为做对照。" },
+        { site: local, title: "执行并独立核验", edge: "实际改动与测试结果",
+          action: "Codex 对照仓库和权限判断建议，执行适当的修改并跑测试。",
+          data: "源码编辑、命令运行和原始日志在本地处理。",
+          check: "保留真实命令、退出码及用例结果。", example: "python3 -B -m unittest discover -s tests -v" },
+        { site: web, title: "回报到原对话",
+          action: "把实际执行和验收结果发送到同一个 Gemini 对话。需要继续时，请 Gemini 给下一步。",
+          data: "发送必要的改动摘要、测试结果和待解决问题。",
+          check: "核对对话链接与新回报消息，以本地证据判断是否完成。", example: "复测通过 · 12 项测试 · 退出码 0" }
+      ],
+      files: [
+        { site: local, title: "确定文件与发送范围", edge: "正文节选或原始附件",
+          action: "读取指定行、页或正文。需要原件时，可使用已有授权的 Drive 路径。",
+          data: "仅发送这项任务需要且已获准的内容。经 Drive 中转会留下副本。",
+          check: "核对文件身份、原样传输要求和附件范围。", example: "input.csv · 第 61–63 行" },
+        { site: web, title: "处理数据并生成文件", edge: "下载控件或 Drive 成品",
+          action: "发送任务，等待当前回复生成 CSV、XLSX 等产物。",
+          data: "Gemini 收到正文节选或已送达的实际附件。",
+          check: "确认附件在已发消息上，生成文件卡片属于当前轮。", example: "inventory-summary.csv" },
+        { site: local, title: "取回文件并校验",
+          action: "下载文件或经已授权的 Drive 取回原件。仅有代码块时可按任务要求在本地保存原文。",
+          data: "实际产物落盘。网页表格复制可能丢失格内换行。",
+          check: "确认新文件。按任务核对行列、值、类型或 SHA-256。", example: "CSV · 严格解析 · 逐字段比对" }
+      ]
+    };
+    const steps = document.getElementById("steps");
+    const modes = document.querySelectorAll("[data-mode]");
+    const fields = {
+      phase: document.getElementById("phase"),
+      title: document.getElementById("step-title"),
+      action: document.getElementById("action"),
+      data: document.getElementById("data"),
+      check: document.getElementById("check"),
+      example: document.getElementById("example")
+    };
+
+    function selectStep(flow, index) {
+      const step = flow[index];
+      steps.querySelectorAll("button").forEach((button, position) => {
+        button.setAttribute("aria-pressed", String(index === position));
+      });
+      fields.phase.textContent = `${step.site} · ${index + 1}/${flow.length}`;
+      for (const field of ["title", "action", "data", "check", "example"]) {
+        fields[field].textContent = step[field];
+      }
+    }
+
+    function renderMode(mode) {
+      modes.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.mode === mode)));
+      steps.replaceChildren();
+      const flow = flows[mode];
+      flow.forEach((step, index) => {
+        const item = document.createElement("li");
+        item.className = "step";
+        const button = document.createElement("button");
+        button.type = "button";
+        for (const [className, label] of [
+          ["step-number", String(index + 1).padStart(2, "0")],
+          ["step-title", step.title],
+          [step.site === web ? "site web" : "site", step.site]
+        ]) {
+          const span = document.createElement("span");
+          span.className = className;
+          span.textContent = label;
+          button.append(span);
+        }
+        button.addEventListener("click", () => selectStep(flow, index));
+        item.append(button);
+        if (step.edge) {
+          const transfer = document.createElement("div");
+          transfer.className = "transfer";
+          const arrow = document.createElement("span");
+          arrow.setAttribute("aria-hidden", "true");
+          arrow.textContent = "↓";
+          transfer.append(arrow, step.edge);
+          item.append(transfer);
+        }
+        steps.append(item);
+      });
+      selectStep(flow, 0);
+    }
+
+    modes.forEach((button) => button.addEventListener("click", () => renderMode(button.dataset.mode)));
+    renderMode("work");
+  </script>
+</body>
+</html>
