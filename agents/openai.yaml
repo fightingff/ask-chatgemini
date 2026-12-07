@@ -1,4 +1,5 @@
 interface:
   display_name: "Ask Chat Gemini"
-  short_description: "在内置浏览器问 Gemini，或让它安排 Codex 执行并核验下一步"
+  short_description: "在内置浏览器问 Gemini，读取本地文件并在原对话回报执行结果"
+  brand_color: "#175943"
   default_prompt: "用 $ask-chatgemini 在内置浏览器让 Gemini 给这项任务安排下一步，执行后回报核验结果。"
