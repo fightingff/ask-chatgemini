@@ -15,6 +15,7 @@ from pathlib import Path
 MAX_BYTES = 16 * 1024
 MAX_SCAN_BYTES = 8 * 1024 * 1024
 SCAN_CHUNK_BYTES = 64 * 1024
+LINE_ENDING = re.compile(rb"\r\n?|\n")
 
 
 def parse_line_range(value):
@@ -30,31 +31,49 @@ def read_line_range(source, start, end):
     excerpt = bytearray()
     scanned = 0
     line_number = 1
+    line_start = 0
+    pending_cr = b""
+    scan_error = f"requested lines exceed the {MAX_SCAN_BYTES}-byte scan limit"
 
     while True:
-        # Read one byte beyond each limit to distinguish a full result from truncation.
-        limit = min(SCAN_CHUNK_BYTES, MAX_SCAN_BYTES - scanned + 1)
+        # One byte of lookahead distinguishes a CR at the scan limit from a CRLF.
+        remaining = MAX_SCAN_BYTES - scanned + 1 - len(pending_cr)
+        if remaining == 0:
+            raise ValueError(scan_error)
+        chunk = source.read(min(SCAN_CHUNK_BYTES, remaining))
+        block = pending_cr + chunk
+        pending_cr = b""
+        if chunk.endswith(b"\r"):
+            pending_cr = b"\r"
+            block = block[:-1]
+
+        excerpt_start = 0
+        consumed = len(block)
+        found_end = False
+        for separator in LINE_ENDING.finditer(block):
+            boundary = separator.end()
+            if line_number == end:
+                consumed = boundary
+                found_end = True
+                break
+            line_number += 1
+            line_start = scanned + boundary
+            if line_number == start:
+                excerpt_start = boundary
+
+        scanned += consumed
+        if scanned > MAX_SCAN_BYTES:
+            raise ValueError(scan_error)
         if line_number >= start:
-            limit = min(limit, MAX_BYTES - len(excerpt) + 1)
-        chunk = source.readline(limit)
+            if len(excerpt) + consumed - excerpt_start > MAX_BYTES:
+                raise ValueError(f"selected lines exceed the {MAX_BYTES}-byte limit")
+            excerpt.extend(block[excerpt_start:consumed])
+
+        if found_end or (not chunk and line_number == end and scanned > line_start):
+            return bytes(excerpt)
         if not chunk:
             break
 
-        scanned += len(chunk)
-        if scanned > MAX_SCAN_BYTES:
-            raise ValueError(f"requested lines exceed the {MAX_SCAN_BYTES}-byte scan limit")
-        if line_number >= start:
-            if len(excerpt) + len(chunk) > MAX_BYTES:
-                raise ValueError(f"selected lines exceed the {MAX_BYTES}-byte limit")
-            excerpt.extend(chunk)
-
-        if chunk.endswith(b"\n"):
-            if line_number == end:
-                return bytes(excerpt)
-            line_number += 1
-
-    if line_number == end and excerpt and not excerpt.endswith(b"\n"):
-        return bytes(excerpt)
     raise ValueError("requested line range extends past end of file")
 
 
@@ -96,7 +115,7 @@ def main():
         "--lines",
         type=parse_line_range,
         metavar="START:END",
-        help="read the inclusive range of 1-based LF or CRLF lines",
+        help="read the inclusive range of 1-based LF, CRLF, or CR lines",
     )
     args = parser.parse_args()
 

@@ -82,6 +82,28 @@ class ReadLocalTextTest(unittest.TestCase):
         self.assertFalse(excerpt["utf8_bom"])
         self.assertEqual(excerpt["lines"], {"start": 2, "end": 3})
 
+    def test_first_line_selection_with_cr_and_crlf(self):
+        for ending in ("\r", "\r\n"):
+            with self.subTest(ending=repr(ending)):
+                data = f"a{ending}b".encode("utf-8")
+                excerpt = self.read(data, "--lines", "1:1")
+                self.assertEqual(excerpt["lines"], {"start": 1, "end": 1})
+                self.assertEqual(excerpt["text"], f"a{ending}")
+
+    def test_range_preserves_mixed_endings_and_blank_lines(self):
+        data = b"a\rb\r\nc\n\rd"
+        self.assertEqual(self.read(data, "--lines", "2:4")["text"], "b\r\nc\n\r")
+        self.assertEqual(self.read(data, "--lines", "5:5")["text"], "d")
+
+    def test_crlf_split_across_scan_chunks_is_one_ending(self):
+        data = b"x" * (64 * 1024 - 3) + b"\na\r\nb\n"
+        self.assertEqual(self.read(data, "--lines", "2:2")["text"], "a\r\n")
+        self.assertEqual(self.read(data, "--lines", "3:3")["text"], "b\n")
+
+    def test_trailing_cr_does_not_create_an_empty_extra_line(self):
+        self.assertEqual(self.read(b"a\r", "--lines", "1:1")["text"], "a\r")
+        self.assert_rejected(b"a\r", "past end of file", "--lines", "1:2")
+
     def test_small_range_from_large_file(self):
         contents = b"outside " + b"x" * (100 * 1024) + b"\nselected\r\nblank next\n\nexcluded\n"
         self.assert_rejected(contents, "file exceeds")
@@ -103,12 +125,17 @@ class ReadLocalTextTest(unittest.TestCase):
         self.assert_rejected(b"x" * (limit + 1), "selected lines exceed", "--lines", "1:1")
         self.assert_rejected(b"skip\n\xff", "not valid UTF-8", "--lines", "2:2")
         self.assert_rejected(b"skip\n\x00", "binary control characters", "--lines", "2:2")
+        prefix = b"x" * (limit - 1)
+        self.assertEqual(self.read(prefix + b"\ry", "--lines", "1:1")["text"].encode(), prefix + b"\r")
+        self.assert_rejected(prefix + b"\r\ny", "selected lines exceed", "--lines", "1:1")
 
     def test_scan_limit_bounds_even_a_single_skipped_line(self):
         prefix = b"x" * (8 * 1024 * 1024 - 3)
         contents = prefix + b"\nok"
         self.assertEqual(self.read(contents, "--lines", "2:2")["text"], "ok")
         self.assert_rejected(b"x" + contents, "scan limit", "--lines", "2:2")
+        self.assertEqual(self.read(prefix + b"\na\ry", "--lines", "2:2")["text"], "a\r")
+        self.assert_rejected(prefix + b"\na\r\ny", "scan limit", "--lines", "2:2")
 
 
 if __name__ == "__main__":
