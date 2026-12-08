@@ -6,169 +6,232 @@
   <title>Ask Chat Gemini · 信息流</title>
   <style>
     :root {
-      color-scheme: light;
+      color-scheme: dark;
       font-family: Inter, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
-      --paper: #f4f5ec;
-      --ink: #172a24;
-      --muted: #495d53;
-      --line: #d2dccf;
-      --green: #175943;
-      --leaf: #e4f1d8;
-      --cloud: #dce9fa;
-      --white: #fcfdf6;
+      --bg: #090d12;
+      --edge: #263140;
+      --ink: #edeeef;
+      --muted: #a3afbd;
+      --local: #d8fb82;
+      --web: #c5acff;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--paper); color: var(--ink); }
-    button { font: inherit; }
-    button:focus-visible, a:focus-visible { outline: 3px solid #295baa; outline-offset: 4px; }
-    .shell { max-width: 1216px; padding-inline: clamp(20px, 6vw, 84px); margin-inline: auto; }
-    header { border-bottom: 1px solid var(--line); }
-    .topbar {
-      min-height: 67px; display: flex; align-items: center; justify-content: space-between;
-      gap: 20px; font-size: 14px; font-weight: 650;
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse at 12% 0, #242c2455, transparent 42%),
+        radial-gradient(ellipse at 94% 9%, #362a564e, transparent 42%),
+        linear-gradient(#20293540 1px, transparent 1px),
+        linear-gradient(90deg, #20293540 1px, transparent 1px);
+      background-size: auto, auto, 38px 38px, 38px 38px;
     }
-    .wordmark { display: flex; align-items: center; gap: 11px; }
-    .mark { width: 17px; height: 17px; border: 3px solid var(--green); border-radius: 50% 50% 50% 3px; transform: rotate(-35deg); }
-    a { color: var(--green); text-underline-offset: 4px; }
-    .hero { padding-block: clamp(35px, 6vw, 75px) clamp(26px, 4vw, 48px); }
-    .kicker { color: var(--green); font-size: 13px; letter-spacing: .17em; margin: 0 0 14px; font-weight: 700; }
-    h1 { font-size: clamp(36px, 6.1vw, 73px); letter-spacing: -.055em; line-height: 1.15; margin: 0; }
-    .intro { max-width: 670px; color: var(--muted); font-size: clamp(15px, 2vw, 17px); line-height: 1.8; margin: 18px 0 0; }
-    .workspace { padding-bottom: 55px; }
-    .toolbar { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
-    .switch { display: flex; flex-wrap: wrap; gap: 5px; padding: 4px; border: 1px solid var(--line); border-radius: 8px; background: #e9eee2; }
-    .switch button { background: transparent; border: 0; padding: 9px 15px; border-radius: 5px; color: var(--muted); font-weight: 650; cursor: pointer; }
-    .switch button[aria-pressed="true"] { background: var(--green); color: white; }
-    .legend { display: flex; flex-wrap: wrap; gap: 7px 15px; color: var(--muted); font-size: 13px; padding-block: 9px; }
-    .legend span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
-    .dot { display: inline-block; width: 9px; height: 9px; border-radius: 100%; background: #5a8861; }
-    .web-dot { background: #4668a2; }
-    .layout { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); gap: clamp(18px, 3vw, 38px); margin-top: 22px; align-items: start; }
-    .steps { list-style: none; padding: 0; margin: 0; }
+    button { font: inherit; cursor: pointer; }
+    button:focus-visible, a:focus-visible { outline: 2px solid var(--local); outline-offset: 4px; }
+    a { color: var(--local); text-underline-offset: 4px; }
+    .shell { width: min(1260px, 100% - 76px); margin-inline: auto; }
+    header { background: #090d12de; border-bottom: 1px solid var(--edge); }
+    .nav { display: flex; min-height: 51px; align-items: center; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; margin: 0; font-size: 14px; font-weight: 650; }
+    .brand-mark { display: inline-grid; place-items: center; color: var(--bg); background: var(--local);
+      width: 27px; height: 27px; font: 700 16px var(--mono); border-radius: 6px; box-shadow: 0 0 22px #d8fb8238; }
+    .workspace { padding-block: 18px 25px; }
+    .toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 14px; }
+    .switch, .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+    .switch { background: #0b1017; padding: 5px; border: 1px solid var(--edge); border-radius: 10px; }
+    .switch button, .controls button { min-height: 39px; border-radius: 6px; border: 1px solid transparent; padding: 7px 14px; font-weight: 650; }
+    .switch button { background: transparent; color: var(--muted); }
+    .switch button:hover { color: var(--ink); }
+    .switch button[aria-pressed="true"] { background: #232d3a; color: #fff; border-color: #364354; }
+    .controls button { background: #101a20; color: var(--ink); border-color: var(--edge); }
+    .controls button:disabled { opacity: .42; cursor: default; }
+    .controls #play { background: var(--local); border-color: var(--local); color: #14200c; min-width: 98px; }
+    .grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 15px; align-items: start; }
+    .board, .detail { border: 1px solid var(--edge); border-radius: 14px; background: #10161ef5; overflow: hidden; }
+    .board { padding: 14px; }
+    .board-head, .step { display: grid; grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr); column-gap: 8px; }
+    .board-head { margin-bottom: 10px; }
+    .lane { display: flex; align-items: center; gap: 7px; color: var(--local);
+      border-top: 2px solid #4c6335; padding: 8px 9px; font-weight: 750; font-size: 13px; }
+    .lane-web { grid-column: 3; color: var(--web); border-color: #68518d; }
+    .lane i { width: 7px; height: 7px; border-radius: 100%; background: currentColor; box-shadow: 0 0 12px currentColor; }
+    .list-wrap { position: relative; }
+    .list-wrap::before { position: absolute; inset-block: 0; left: calc(50% - .5px); width: 1px;
+      background: linear-gradient(transparent, #627286 10%, #627286 90%, transparent); content: ""; }
+    .steps { position: relative; list-style: none; padding: 0; margin: 0; }
+    .step { --signal: var(--local); grid-template-rows: minmax(48px, auto); align-items: center; }
+    .step.web { --signal: var(--web); }
     .step button {
-      cursor: pointer; width: 100%; min-height: 64px; padding: 10px 17px; display: grid;
-      grid-template-columns: 27px minmax(0, 1fr) max-content; align-items: center; gap: 12px;
-      text-align: left; color: var(--ink); border-radius: 8px; border: 1px solid var(--line); background: var(--white);
+      position: relative; grid-column: 1; grid-row: 1; text-align: left; display: flex; align-items: center; gap: 7px;
+      width: 100%; min-height: 52px; color: var(--ink); background: #141d28; border: 1px solid #2b3746;
+      border-radius: 8px; padding: 9px 11px; font-size: 14px; font-weight: 700;
     }
-    .step button:hover { border-color: var(--green); }
-    .step button[aria-pressed="true"] { border: 2px solid var(--green); padding: 9px 16px; background: #f0f5e7; }
-    .step-number { color: var(--green); font-size: 13px; font-variant-numeric: tabular-nums; }
-    .step-title { font-weight: 700; }
-    .site { padding: 5px 8px; background: var(--leaf); border-radius: 4px; color: #274b32; font-size: 12px; font-weight: 700; }
-    .site.web { background: var(--cloud); color: #2d4b79; }
-    .transfer { color: var(--muted); padding: 4px 12px; font-size: 12px; line-height: 1.45; }
-    .transfer span { font-size: 17px; margin-right: 8px; color: var(--green); }
-    .detail { min-width: 0; background: #1b342a; color: #f5faee; padding: clamp(20px, 3.5vw, 35px); border-radius: 11px; }
-    .phase { color: #c1e5ae; font-size: 13px; font-weight: 700; margin: 0 0 11px; }
-    .detail h2 { font-size: clamp(24px, 3vw, 33px); letter-spacing: -.025em; margin: 0 0 21px; }
-    .detail dl { margin: 0; }
-    .detail dt { font-size: 13px; color: #c1e5ae; margin: 14px 0 5px; }
-    .detail dd { font-size: 15px; line-height: 1.7; margin: 0; }
-    .example {
-      background: #12291f; color: #e7f5df; border: 1px solid #496958; border-radius: 6px;
-      margin: 18px 0 0; padding: 12px; font: 13px/1.6 "IBM Plex Mono", ui-monospace, monospace;
-      white-space: pre-wrap; overflow-wrap: anywhere;
+    .step.web button { grid-column: 3; }
+    .step button:hover, .step button[aria-pressed="true"] { border-color: var(--signal); }
+    .step button[aria-pressed="true"] { background: color-mix(in srgb, var(--signal) 13%, #131c26); box-shadow: inset 0 0 18px #ffffff07, 0 0 17px color-mix(in srgb, var(--signal) 13%, transparent); }
+    .step button::after { display: inline-block; margin-left: auto; content: "↗"; color: var(--muted); }
+    .step button[aria-pressed="true"]::after { color: var(--signal); }
+    .step-index { grid-column: 2; grid-row: 1; justify-self: center; display: grid; place-items: center;
+      width: 26px; height: 26px; border-radius: 100%; background: #10161e; border: 1px solid #4c5a6c;
+      color: var(--muted); font: 650 10px var(--mono); }
+    .step.active .step-index { color: #10161e; background: var(--signal); border-color: var(--signal); box-shadow: 0 0 14px var(--signal); }
+    .step.seen .step-index { color: var(--signal); border-color: var(--signal); }
+    .transfer { grid-column: 1 / -1; position: relative; display: flex; align-items: center; justify-content: center;
+      min-height: 38px; gap: 6px; color: var(--muted); font-size: 11px; }
+    .transfer::before { content: ""; height: 1px; left: 20%; right: 20%; position: absolute; background: #435164; }
+    .transfer .label { position: relative; padding: 3px 8px; border-radius: 4px; border: 1px solid #37475b; background: #121b26; text-align: center; }
+    .step.active .transfer .label { color: var(--signal); border-color: currentColor; }
+    .step.active .transfer::after { content: ""; position: absolute; left: 20%; width: 7px; height: 7px;
+      border-radius: 100%; background: var(--signal); box-shadow: 0 0 14px var(--signal); animation: packet-forward 1.7s ease-in-out infinite; }
+    .step.web.active .transfer::after { animation-name: packet-back; }
+    @keyframes packet-forward { from { left: 20%; opacity: 0; } 20% { opacity: 1; } to { left: 80%; opacity: 0; } }
+    @keyframes packet-back { from { left: 80%; opacity: 0; } 20% { opacity: 1; } to { left: 20%; opacity: 0; } }
+    .detail { --signal: var(--local); min-width: 0; padding: 19px 20px; }
+    .detail.web { --signal: var(--web); }
+    .detail .phase { margin: 0 0 9px; color: var(--signal); font: 700 13px var(--mono); }
+    .detail h2 { margin: 0 0 9px; font-size: clamp(22px, 3.4vw, 31px); letter-spacing: -.025em; }
+    .operation { margin: 0; color: #cad2dd; font-size: 14px; line-height: 1.55; }
+    .detail dl { margin: 14px 0 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 12px; }
+    .detail dt { font-size: 12px; color: var(--signal); padding-top: 2px; }
+    .detail dd { margin: 0; color: #cad2dd; font-size: 14px; line-height: 1.55; }
+    .terminal { background: #080d14; margin-top: 12px; border: 1px solid #2d3a4a; border-radius: 8px; }
+    .example { color: var(--signal); min-height: 40px; white-space: pre-wrap; overflow-wrap: anywhere;
+      margin: 0; padding: 10px 11px; font: 12px/1.6 var(--mono); }
+    .status {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px 15px; margin-top: 13px;
+      font-size: 12px; color: var(--muted);
     }
-    footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; padding: 16px 0 25px; }
-    @media (max-width: 740px) {
-      .layout { grid-template-columns: minmax(0, 1fr); }
-      .toolbar { align-items: flex-start; flex-direction: column; gap: 3px; }
-      .step button { padding-inline: 11px; column-gap: 8px; }
-      .step button[aria-pressed="true"] { padding-inline: 10px; }
+    .status a { margin-left: auto; }
+    .progress { flex: 1; min-width: 70px; height: 3px; background: #253245; border-radius: 3px; }
+    .progress span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--local), var(--web)); transition: width .32s ease; }
+    @media (max-width: 820px) {
+      .shell { width: calc(100% - 34px); }
+      .grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 450px) {
+      .board, .detail { padding: 11px; }
+      .board-head, .step { column-gap: 5px; }
+      .step button { font-size: 13px; padding: 7px; }
+      .step button::after { display: none; }
+      .switch button { padding-inline: 9px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .step.active .transfer::after { animation: none; display: none; }
+      .progress span { transition: none; }
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="shell topbar">
-      <div class="wordmark"><span class="mark" aria-hidden="true"></span>Ask Chat Gemini</div>
-      <a href="https://github.com/fightingff/ask-chatgemini">GitHub 仓库 <span aria-hidden="true">↗</span></a>
+    <div class="shell nav">
+      <h1 class="brand"><span class="brand-mark" aria-hidden="true">⇄</span>Ask Chat Gemini</h1>
     </div>
   </header>
   <main class="shell">
-    <section class="hero">
-      <p class="kicker">技能信息流</p>
-      <h1>从本地读取，到原对话验收</h1>
-      <p class="intro">选择工作模式和步骤，查看数据经过哪里、哪些内容会发送给 Gemini、怎样核验结果。</p>
-    </section>
     <section class="workspace" aria-label="分步信息流">
       <div class="toolbar">
         <div class="switch" role="group" aria-label="工作模式">
           <button type="button" data-mode="ask" aria-pressed="false">问答</button>
           <button type="button" data-mode="work" aria-pressed="true">协作</button>
           <button type="button" data-mode="files" aria-pressed="false">文件往返</button>
+          <button type="button" data-mode="record" aria-pressed="false" hidden>实测</button>
         </div>
-        <div class="legend" aria-label="处理位置图例">
-          <span><i class="dot" aria-hidden="true"></i>Codex 本地</span>
-          <span><i class="dot web-dot" aria-hidden="true"></i>Gemini 网页</span>
+        <div class="controls" role="group" aria-label="回放控制">
+          <button type="button" id="previous">上一步</button>
+          <button type="button" id="play" aria-pressed="false">播放</button>
+          <button type="button" id="next">下一步</button>
         </div>
       </div>
-      <div class="layout">
-        <ol class="steps" id="steps"></ol>
-        <section class="detail" aria-live="polite" aria-atomic="true" aria-labelledby="step-title">
+      <div class="grid">
+        <section class="board" aria-label="处理轨道">
+          <div class="board-head">
+            <span class="lane"><i aria-hidden="true"></i>Codex 本地</span>
+            <span class="lane lane-web"><i aria-hidden="true"></i>Gemini 网页</span>
+          </div>
+          <div class="list-wrap"><ol class="steps" id="steps"></ol></div>
+        </section>
+        <section class="detail" id="detail" aria-live="polite" aria-labelledby="step-title">
           <p class="phase" id="phase"></p>
           <h2 id="step-title"></h2>
+          <p class="operation" id="action"></p>
+          <div class="terminal">
+            <pre class="example" id="example"></pre>
+          </div>
           <dl>
-            <dt>做什么</dt><dd id="action"></dd>
-            <dt>传什么</dt><dd id="data"></dd>
-            <dt>怎样确认</dt><dd id="check"></dd>
+            <dt>数据</dt><dd id="data"></dd>
+            <dt>核验</dt><dd id="check"></dd>
           </dl>
-          <pre class="example" id="example"></pre>
         </section>
       </div>
-      <noscript>启用 JavaScript 后可切换工作模式和步骤。也可在 GitHub 仓库说明中查看静态流程图。</noscript>
+      <div class="status">
+        <span id="status-label" hidden></span>
+        <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+        <a id="conversation-link" hidden>原 Gemini 对话 ↗</a>
+      </div>
+      <noscript>播放需要 JavaScript。</noscript>
     </section>
-    <footer>离线流程演示 · 示例数据</footer>
   </main>
+  <script type="application/json" id="run-evidence">null</script>
   <script>
     const local = "Codex 本地";
     const web = "Gemini 网页";
     const flows = {
       ask: [
-        { site: local, title: "准备问题", edge: "问题与必要背景",
-          action: "整理问题并选取回答所需的上下文。", data: "用户的问题和获准发送的最小背景。",
-          check: "核对问题和当前 Gemini 标签页。", example: "请比较这两种 CSV 读取方式。" },
+        { site: local, title: "定位对话", edge: "问题与必要背景",
+          action: "为新任务开新对话。续聊时用链接或网页搜索。",
+          data: "对话链接或独特关键词",
+          check: "续聊前核对原消息和回复", example: "Search chats → 搜索原消息中的独特编号" },
         { site: web, title: "发送并读取回复", edge: "当前轮可见答复",
-          action: "在已登录的网页发送一次，并等待当前轮完成。", data: "问题正文进入 Gemini 对话。",
-          check: "确认新用户消息已出现，生成结束后读取这条消息的回复。", example: "用户问题 → Gemini 本轮回复" },
+          action: "发送消息并读取网页回复。", data: "本轮问题与回复",
+          check: "消息送达 · 生成结束", example: "用户问题 → Gemini 本轮回复" },
         { site: local, title: "交付答复",
-          action: "整理网页回复，注明页面显示的中断或失败。", data: "将当前轮可见答复交付给用户。",
-          check: "回复来自该问题，内容完整。", example: "已读到答复 · 本轮生成结束" }
+          action: "将本轮答复交付用户。", data: "回复正文",
+          check: "对照本轮消息", example: "已读到答复 · 本轮生成结束" }
       ],
       work: [
         { site: local, title: "读取并选取上下文", edge: "授权的源码、测试或节选",
-          action: "从本地读取用户指定的文件，提取与任务有关的片段。",
-          data: "发出获准的正文、行号和测试摘要。密钥、凭证和私密材料留在本地。",
-          check: "确认来源文件、行范围和发送前的网页草稿。", example: "read_local_text.py --lines 29:58 -- INPUT" },
+          action: "从本地文件提取指定行。",
+          data: "授权的源码和测试 · 凭证留在本地",
+          check: "文件名 · 行区间 · 网页草稿", example: "read_local_text.py --lines 29:58 -- INPUT" },
         { site: web, title: "提出可验证的下一步", edge: "建议与验收条件",
-          action: "请 Gemini 给一个可执行步骤和预期观察。", data: "该轮提示和选中的上下文进入同一 Gemini 对话。",
-          check: "等待回复生成结束，提取可核验的建议。", example: "先添加失败用例，再用现有行为做对照。" },
+          action: "请 Gemini 给一个步骤和验收条件。", data: "代码节选 · 任务约束",
+          check: "确认回复属于本轮", example: "添加失败用例并运行对照测试。" },
         { site: local, title: "执行并独立核验", edge: "实际改动与测试结果",
-          action: "Codex 对照仓库和权限判断建议，执行适当的修改并跑测试。",
-          data: "源码编辑、命令运行和原始日志在本地处理。",
-          check: "保留真实命令、退出码及用例结果。", example: "python3 -B -m unittest discover -s tests -v" },
+          action: "实施补丁并运行测试。",
+          data: "源码补丁 · 本地日志",
+          check: "退出码 · 失败或通过的用例", example: "python3 -B -m unittest discover -s tests -v" },
         { site: web, title: "回报到原对话",
-          action: "把实际执行和验收结果发送到同一个 Gemini 对话。需要继续时，请 Gemini 给下一步。",
-          data: "发送必要的改动摘要、测试结果和待解决问题。",
-          check: "核对对话链接与新回报消息，以本地证据判断是否完成。", example: "复测通过 · 12 项测试 · 退出码 0" }
+          action: "将执行结果发回同一个 Gemini 对话。",
+          data: "改动摘要 · 测试结果",
+          check: "同一对话标识 · 回报已送达", example: "复测通过 · 12 项测试 · 退出码 0" }
       ],
       files: [
         { site: local, title: "确定文件与发送范围", edge: "正文节选或原始附件",
-          action: "读取指定行、页或正文。需要原件时，可使用已有授权的 Drive 路径。",
-          data: "仅发送这项任务需要且已获准的内容。经 Drive 中转会留下副本。",
-          check: "核对文件身份、原样传输要求和附件范围。", example: "input.csv · 第 61–63 行" },
+          action: "读取节选，或经授权的 Drive 添加原件。",
+          data: "正文节选 · Drive 中转副本",
+          check: "文件名 · 行区间或附件", example: "input.csv · 第 61–63 行" },
         { site: web, title: "处理数据并生成文件", edge: "下载控件或 Drive 成品",
-          action: "发送任务，等待当前回复生成 CSV、XLSX 等产物。",
-          data: "Gemini 收到正文节选或已送达的实际附件。",
-          check: "确认附件在已发消息上，生成文件卡片属于当前轮。", example: "inventory-summary.csv" },
+          action: "发送输入并生成 CSV 或 XLSX。",
+          data: "节选或附件 → 生成文件",
+          check: "附件已送达 · 文件卡片属于当前轮", example: "inventory-summary.csv" },
         { site: local, title: "取回文件并校验",
-          action: "下载文件或经已授权的 Drive 取回原件。仅有代码块时可按任务要求在本地保存原文。",
-          data: "实际产物落盘。网页表格复制可能丢失格内换行。",
-          check: "确认新文件。按任务核对行列、值、类型或 SHA-256。", example: "CSV · 严格解析 · 逐字段比对" }
+          action: "下载产物，或从获准的 Drive 取回。",
+          data: "本地副本",
+          check: "行列 · 值 · 文件类型或 SHA-256", example: "CSV · 严格解析 · 逐字段比对" }
       ]
     };
     const steps = document.getElementById("steps");
     const modes = document.querySelectorAll("[data-mode]");
+    const detail = document.getElementById("detail");
+    const playButton = document.getElementById("play");
+    const previousButton = document.getElementById("previous");
+    const nextButton = document.getElementById("next");
+    const progress = document.getElementById("progress");
+    const statusLabel = document.getElementById("status-label");
+    const conversationLink = document.getElementById("conversation-link");
     const fields = {
       phase: document.getElementById("phase"),
       title: document.getElementById("step-title"),
@@ -177,55 +240,101 @@
       check: document.getElementById("check"),
       example: document.getElementById("example")
     };
+    const evidence = JSON.parse(document.getElementById("run-evidence").textContent);
+    if (evidence) {
+      flows.record = evidence.steps;
+      document.querySelector('[data-mode="record"]').hidden = false;
+      if (evidence.conversation) conversationLink.href = evidence.conversation;
+    }
+    let currentMode;
+    let currentStep = 0;
+    let playbackTimer = null;
 
-    function selectStep(flow, index) {
+    function stopPlayback() {
+      if (playbackTimer !== null) window.clearInterval(playbackTimer);
+      playbackTimer = null;
+      playButton.textContent = "播放";
+      playButton.setAttribute("aria-pressed", "false");
+    }
+
+    function selectStep(index) {
+      const flow = flows[currentMode];
+      currentStep = index;
       const step = flow[index];
-      steps.querySelectorAll("button").forEach((button, position) => {
-        button.setAttribute("aria-pressed", String(index === position));
+      Array.from(steps.children).forEach((item, position) => {
+        item.classList.toggle("active", position === index);
+        item.classList.toggle("seen", position < index);
+        item.querySelector("button").setAttribute("aria-pressed", String(index === position));
       });
-      fields.phase.textContent = `${step.site} · ${index + 1}/${flow.length}`;
+      detail.classList.toggle("web", step.site === web);
+      fields.phase.textContent = `${step.site} · ${index + 1}/${flow.length}` + (currentMode === "record" ? "" : " · 示例");
       for (const field of ["title", "action", "data", "check", "example"]) {
         fields[field].textContent = step[field];
       }
+      progress.style.width = `${(index + 1) / flow.length * 100}%`;
+      previousButton.disabled = index === 0;
+      nextButton.disabled = index === flow.length - 1;
+      if (nextButton.disabled) stopPlayback();
     }
 
     function renderMode(mode) {
+      stopPlayback();
+      currentMode = mode;
       modes.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.mode === mode)));
       steps.replaceChildren();
-      const flow = flows[mode];
-      flow.forEach((step, index) => {
+      const isRecording = mode === "record";
+      statusLabel.hidden = !isRecording;
+      statusLabel.textContent = isRecording ? evidence.status : "";
+      conversationLink.hidden = !isRecording || !evidence.conversation;
+      flows[mode].forEach((step, index) => {
         const item = document.createElement("li");
-        item.className = "step";
+        item.className = step.site === web ? "step web" : "step";
+        const number = document.createElement("span");
+        number.className = "step-index";
+        number.setAttribute("aria-hidden", "true");
+        number.textContent = String(index + 1).padStart(2, "0");
         const button = document.createElement("button");
         button.type = "button";
-        for (const [className, label] of [
-          ["step-number", String(index + 1).padStart(2, "0")],
-          ["step-title", step.title],
-          [step.site === web ? "site web" : "site", step.site]
-        ]) {
-          const span = document.createElement("span");
-          span.className = className;
-          span.textContent = label;
-          button.append(span);
-        }
-        button.addEventListener("click", () => selectStep(flow, index));
-        item.append(button);
+        button.textContent = step.title;
+        button.setAttribute("aria-label", `${step.title} · ${step.site}`);
+        button.addEventListener("click", () => {
+          stopPlayback();
+          selectStep(index);
+        });
+        item.append(number, button);
         if (step.edge) {
           const transfer = document.createElement("div");
           transfer.className = "transfer";
-          const arrow = document.createElement("span");
-          arrow.setAttribute("aria-hidden", "true");
-          arrow.textContent = "↓";
-          transfer.append(arrow, step.edge);
+          const label = document.createElement("span");
+          label.className = "label";
+          label.textContent = (step.site === web ? "← " : "→ ") + step.edge;
+          transfer.append(label);
           item.append(transfer);
         }
         steps.append(item);
       });
-      selectStep(flow, 0);
+      selectStep(0);
+    }
+
+    function moveStep(delta) {
+      stopPlayback();
+      selectStep(currentStep + delta);
     }
 
     modes.forEach((button) => button.addEventListener("click", () => renderMode(button.dataset.mode)));
-    renderMode("work");
+    previousButton.addEventListener("click", () => moveStep(-1));
+    nextButton.addEventListener("click", () => moveStep(1));
+    playButton.addEventListener("click", () => {
+      if (playbackTimer !== null) {
+        stopPlayback();
+        return;
+      }
+      if (currentStep === flows[currentMode].length - 1) selectStep(0);
+      playButton.textContent = "暂停";
+      playButton.setAttribute("aria-pressed", "true");
+      playbackTimer = window.setInterval(() => selectStep(currentStep + 1), 2200);
+    });
+    renderMode(evidence ? "record" : "work");
   </script>
 </body>
 </html>
