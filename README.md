@@ -6,13 +6,16 @@
 
 在 Codex 中发送这条安装请求，下一回合即可调用技能。
 
-> 用 `$skill-installer` 安装 `fightingff/ask-chatgemini` 的 `v0.1.0`。技能在仓库根目录（`--path .`），安装名为 `ask-chatgemini`。
+> 用 `$skill-installer` 安装 `fightingff/ask-chatgemini` 的 `v0.1.1`。技能在仓库根目录（`--path .`），安装名为 `ask-chatgemini`。
 
 首次使用时，在 Codex 内置浏览器登录 Gemini。已有登录状态可以复用。
 
 ## 使用
 
+在 Codex 输入框里键入 `$` 并选择 `ask-chatgemini`，或在请求中直接写 `$ask-chatgemini`。
+
 - **问答**。「用 `$ask-chatgemini` 在 Gemini 网页上比较这两种实现。」
+- **接续对话**。「用 `$ask-chatgemini` 在网页上接着聊我在 Mac App 里开始的对话。搜索这个标题或关键词，再把执行结果发回去。」
 - **协作**。「用 `$ask-chatgemini` 读取我指定的本地源码和测试，请 Gemini 给一个可验证的下一步。执行后把证据发回原对话。」
 - **文件**。「用 `$ask-chatgemini` 分析这份本地 CSV。只发指定的行，最后把生成的 CSV 下载并在本地核验。」
 
@@ -29,7 +32,7 @@ flowchart LR
     D --> U2
 ```
 
-从 [GitHub Releases](https://github.com/fightingff/ask-chatgemini/releases) 下载 `flow.html`，用浏览器打开即可切换问答、协作和文件往返，查看每一步在哪里发生、传了什么、怎样确认。仓库版本在 [docs/flow.html](docs/flow.html)。
+用浏览器打开安装目录里的 [docs/flow.html](docs/flow.html)，查看问答、协作和文件往返的操作及数据。可逐步查看或自动播放。发布版页面可从 [GitHub Releases](https://github.com/fightingff/ask-chatgemini/releases) 下载。
 
 ## 适用范围
 
