@@ -14,6 +14,8 @@ description: 通过 Codex 内置浏览器向 Gemini 提问、续聊及传输文�
 
 执行浏览器交互时参照 [Gemini 页面操作](references/ui-reference.md)。用户希望直接读本地文件时，Codex 在本机读取指定文件，把任务所需的正文、行或页交给 Gemini。用户需要原始附件时使用文件传输路径。读取、上传、下载和核验详见[文件传输](references/file-transfer.md)。组织调度提示或回报复杂结果时，参照[提问与回报示例](references/prompt-spec.md)。
 
+浏览器断开时，按[连接恢复](references/ui-reference.md#连接恢复)定位原对话，并用网页上的新消息核对发送结果。工具内核重置后，重新获取标签对象。
+
 用户希望尽量少介入时，优先完成获准的自动步骤，只有剩下必要的人工操作时才发起接管。用户明确要求全程无人干预时，遇到必须本人完成的登录、授权或文件操作，保留已完成部分并说明具体阻塞。
 
 ## Gemini 调度，Codex 执行
