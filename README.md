@@ -6,7 +6,7 @@
 
 在 Codex 中发送这条安装请求，下一回合即可调用技能。
 
-> 用 `$skill-installer` 安装 `fightingff/ask-chatgemini` 的 `v0.1.1`。技能在仓库根目录（`--path .`），安装名为 `ask-chatgemini`。
+> 用 `$skill-installer` 安装 `fightingff/ask-chatgemini` 的 `main` 分支（`--ref main`）。技能在仓库根目录（`--path .`），安装名为 `ask-chatgemini`。
 
 首次使用时，在 Codex 内置浏览器登录 Gemini。已有登录状态可以复用。
 
@@ -34,7 +34,7 @@ flowchart LR
     D --> U2
 ```
 
-用浏览器打开安装目录里的 [docs/flow.html](docs/flow.html)，查看问答、协作和文件往返的操作及数据。可逐步查看或自动播放。发布版页面可从 [GitHub Releases](https://github.com/fightingff/ask-chatgemini/releases) 下载。
+调用技能时，Codex 先在右侧打开本轮信息流，再连接 Gemini。点时间轴或用上一步、下一步和播放按钮切换；下方显示当前阶段的消息、附件或核验状态。[示例回放](docs/flow.html) · [面板工作方式](references/flow-view.md)
 
 ## 适用范围
 

@@ -1,9 +1,13 @@
 ---
 name: ask-chatgemini
-description: 通过 Codex 内置浏览器向 Gemini 提问、续聊及传输文件。可接续从 Gemini Mac App 同步到网页的原对话。用户请 Gemini 给下一步时，由 Codex 在本地执行、核验并回报。
+description: 通过 Codex 内置浏览器向 Gemini 提问、续聊及传输文件，默认打开右侧信息流。可接续从 Gemini Mac App 同步到网页的原对话。用户请 Gemini 给下一步时，由 Codex 在本地执行、核验并回报。
 ---
 
 # Ask Chat Gemini
+
+## 默认打开信息流
+
+每次调用本技能，先按[信息流面板](references/flow-view.md)创建本轮页面并在 Codex 右侧打开，再连接 Gemini 或开展本地操作。简单问答、续聊、协作和文件任务都走这一步。用户只要求展示界面时打开示例回放；明确要求关闭界面时跳过。每条消息送达或答复读到后，把已确认的正文和操作写入面板。
 
 用 Codex 桌面端内置浏览器 `@Browser` 访问 [Gemini 网页版](https://gemini.google.com/app)。沿用浏览器中已登录的 Google 帐号和会话当前模型。用户想接着在 Gemini Mac App 里开始的对话时，从网页找到并核对那条对话后续聊。
 
@@ -14,7 +18,7 @@ description: 通过 Codex 内置浏览器向 Gemini 提问、续聊及传输文�
 
 执行浏览器交互时参照 [Gemini 页面操作](references/ui-reference.md)。用户希望直接读本地文件时，Codex 在本机读取指定文件，把任务所需的正文、行或页交给 Gemini。用户需要原始附件时使用文件传输路径。读取、上传、下载和核验详见[文件传输](references/file-transfer.md)。组织调度提示或回报复杂结果时，参照[提问与回报示例](references/prompt-spec.md)。
 
-浏览器断开时，按[连接恢复](references/ui-reference.md#连接恢复)定位原对话，并用网页上的新消息核对发送结果。工具内核重置后，重新获取标签对象。
+面板开启后，先按[连接核验与恢复](references/ui-reference.md#连接恢复)读到 Gemini 输入框，再写草稿或准备粘贴。浏览器断开时定位原对话，并以网页上的新消息核对发送结果。
 
 用户希望尽量少介入时，优先完成获准的自动步骤，只有剩下必要的人工操作时才发起接管。用户明确要求全程无人干预时，遇到必须本人完成的登录、授权或文件操作，保留已完成部分并说明具体阻塞。
 
