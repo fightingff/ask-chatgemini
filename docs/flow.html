@@ -24,7 +24,7 @@
     button { font: inherit; cursor: pointer; }
     button:focus-visible { outline: 2px solid var(--local); outline-offset: 4px; }
     .shell { width: min(1420px, 100% - 80px); margin-inline: auto; }
-    .workspace { padding-block: 13px calc(96px + env(safe-area-inset-bottom)); }
+    .workspace { padding-block: 13px 8px; }
     .toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 15px; margin-top: 22px; }
     .switch { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 7px; }
     .switch button {
@@ -36,8 +36,8 @@
 
     .replay-dock {
       --dock-accent: var(--local);
-      position: fixed; z-index: 5; inset-inline-end: max(23px, calc((100vw - 1420px) / 2));
-      inset-block-end: max(18px, env(safe-area-inset-bottom));
+      position: relative; width: max-content;
+      margin: 10px max(23px, calc((100vw - 1420px) / 2)) max(18px, env(safe-area-inset-bottom)) auto;
       display: flex; align-items: center; gap: 6px; padding: 6px; border-radius: 999px;
       border: 1px solid color-mix(in srgb, var(--dock-accent) 38%, #384264);
       background: linear-gradient(145deg, #23304fe8, #0b1222f0 47%, #1a1a37f2);
@@ -89,8 +89,9 @@
 
     .signal-deck {
       --channel: #aebbf7;
+      --deck-height: clamp(250px, 32vw, 380px);
       position: relative; isolation: isolate; display: grid; overflow: hidden;
-      grid-template-columns: 1fr minmax(0, 1fr) 1fr; min-height: clamp(250px, 32vw, 380px); align-items: center;
+      grid-template-columns: 1fr minmax(0, 1fr) 1fr; min-height: var(--deck-height); align-items: center;
       background: radial-gradient(ellipse at 50% 46%, #161b354f 0%, transparent 65%);
     }
     .signal-deck[data-stream="outbound"] { --channel: var(--local); }
@@ -132,30 +133,75 @@
       overflow-wrap: anywhere; text-shadow: 0 0 14px #050715, 0 0 14px #050715;
     }
 
-    .rail { min-width: 0; border-bottom: 1px solid #8299c627; }
+    .rail {
+      position: relative; min-width: 0;
+      background: radial-gradient(ellipse at 50% 0, #637fb521, transparent 75%);
+    }
+    .rail::after {
+      content: ""; position: absolute; inset: auto 0 0; height: 1px; pointer-events: none;
+      background: linear-gradient(90deg, transparent, #78f8f05c 21%, #99b8efab 50%, #d6a8ff5c 79%, transparent);
+      box-shadow: 0 3px 13px #829eff21;
+    }
     .steps {
-      display: flex; position: relative; list-style: none; padding: 0; margin: 0; overflow-x: auto;
-      scrollbar-width: thin; scrollbar-color: #6579a46b transparent;
+      --step-size: clamp(155px, 17vw, 205px);
+      display: flex; position: relative; list-style: none; padding: 13px 7px 0; margin: 0; overflow-x: auto;
+      scrollbar-width: thin; scrollbar-color: #7085bd85 transparent; overscroll-behavior-x: contain;
+      scroll-snap-type: x proximity;
     }
-    .step { --signal: var(--local); position: relative; flex: 1 0 140px; min-width: 0; padding: 0 12px 13px; }
+    .step {
+      --signal: var(--local); --track: #465272; --tick: #7288bf38;
+      position: relative; flex: 0 0 var(--step-size); min-width: 0;
+      padding: 0 13px 18px; text-align: center; scroll-snap-align: center;
+    }
+    .step:first-child { margin-inline-start: auto; }
+    .step:last-child { margin-inline-end: auto; }
+    .steps.overflowing .step:first-child { margin-inline-start: calc((100% - var(--step-size)) / 2); }
+    .steps.overflowing .step:last-child { margin-inline-end: calc((100% - var(--step-size)) / 2); }
     .step.web { --signal: var(--web); }
-    .step::before {
-      content: ""; position: absolute; top: 11px; left: 0; right: 0; height: 1px; background: #7890bd51;
+    .step.seen {
+      --track: color-mix(in srgb, var(--signal) 58%, #3f4c70);
+      --tick: color-mix(in srgb, var(--signal) 42%, transparent);
     }
-    .step.seen::before { background: color-mix(in srgb, var(--signal) 35%, #1e263b); }
-    .step:first-child::before { left: 15px; }
-    .step:last-child::before { right: calc(100% - 20px); }
+    .step.active { --track: var(--signal); --tick: color-mix(in srgb, var(--signal) 75%, transparent); }
+    .step::before {
+      content: ""; position: absolute; top: 13px; inset-inline: 0; height: 10px; pointer-events: none;
+      border-block: 2px solid var(--track);
+      background: repeating-linear-gradient(90deg, var(--tick) 0 1px, transparent 1px 7px), #10182d;
+      box-shadow: inset 0 0 5px #111726;
+    }
+    .step:first-child::before { inset-inline-start: 50%; }
+    .step:last-child::before { inset-inline-end: 50%; }
+    .step:only-child::before { display: none; }
+    .step.active::before { box-shadow: 0 0 15px color-mix(in srgb, var(--signal) 55%, transparent); }
+    .steps.is-transmitting .step.active.has-transfer::before {
+      background-image: linear-gradient(90deg, transparent, var(--signal), #fff, transparent),
+        repeating-linear-gradient(90deg, var(--tick) 0 1px, transparent 1px 7px);
+      background-repeat: no-repeat, repeat; background-size: 48% 100%, auto;
+      animation: track-pulse 1.5s linear infinite;
+    }
+    .steps.is-transmitting .step.web.active.has-transfer::before { animation-direction: reverse; }
+    @keyframes track-pulse { from { background-position: -95% 0, 0 0; } to { background-position: 195% 0, 0 0; } }
     .step button {
-      text-align: left; position: relative; display: block; background: transparent; border: 0; padding: 22px 0 0; width: 100%;
+      text-align: center; position: relative; display: block; background: transparent; border: 0; padding: 41px 0 0; width: 100%;
       color: var(--muted); font-size: 13px; line-height: 1.45; font-weight: 620; overflow-wrap: anywhere;
     }
-    .step button::before {
-      content: ""; position: absolute; left: 0; top: 8px; width: 7px; height: 7px; border-radius: 50%;
-      background: #222e4c; outline: 3px solid var(--bg); box-shadow: 0 0 0 1px #6f81a8 inset;
+    .step button:focus-visible { outline-offset: -2px; border-radius: 6px; }
+    .step-junction {
+      position: absolute; left: 50%; top: 8px; transform: translateX(-50%); display: grid; place-items: center;
+      width: 37px; height: 24px; border: 1px dashed #7282a2; border-radius: 999px;
+      background: #10182a; color: #9aacc9; font: 800 15px/1 var(--mono);
+      box-shadow: 0 0 0 3px #0b0f1d;
     }
     .step button:hover, .step.active button { color: var(--ink); }
-    .step.active button::before { background: var(--signal); box-shadow: 0 0 13px 3px var(--signal); }
-    .step.seen button::before { color: var(--signal); box-shadow: 0 0 0 1px var(--signal) inset; }
+    .step.seen .step-junction {
+      border: 1px solid var(--track); color: var(--signal);
+      background: color-mix(in srgb, var(--signal) 15%, #10182a);
+    }
+    .step.active .step-junction {
+      border: 1px solid #e8faff; color: #0b1629; transform: translateX(-50%) scale(1.08);
+      background: linear-gradient(120deg, var(--signal), #c3cbff);
+      box-shadow: inset 0 1px #fff9, 0 0 0 3px #0e1627, 0 0 19px color-mix(in srgb, var(--signal) 80%, transparent);
+    }
     .transfer {
       margin-top: 4px; color: var(--muted); font-size: 11px; line-height: 1.4; overflow-wrap: anywhere;
     }
@@ -163,40 +209,60 @@
 
     .current-stage {
       --signal: var(--local);
-      margin-top: 18px; padding-left: 14px; border-left: 1px solid var(--signal);
+      width: min(100%, 92ch); margin: clamp(18px, 3vw, 34px) auto 0;
+      padding: 4px clamp(12px, 2vw, 24px) 10px; border-inline-start: 2px solid var(--signal);
+      background: linear-gradient(110deg, color-mix(in srgb, var(--signal) 5%, transparent), transparent 68%);
     }
     .current-stage.web { --signal: var(--web); }
+    .current-stage:focus-visible { outline: 1px solid var(--signal); outline-offset: -1px; }
     .stage-label { margin: 0 0 6px; color: var(--signal); font-size: 13px; font-weight: 700; overflow-wrap: anywhere; }
     .stage-body {
       width: min(100%, 100ch); margin: 0; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere;
-      font-size: 14px; line-height: 1.63; tab-size: 4;
+      font-size: 15px; line-height: 1.72; tab-size: 4;
     }
     .attachments { display: flex; flex-wrap: wrap; gap: 10px 18px; list-style: none; margin: 9px 0 0; padding: 0; }
     .attachments li { display: grid; gap: 5px; max-width: min(100%, 540px); color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
     .attachments img { display: block; max-width: 100%; max-height: 300px; object-fit: contain; object-position: left; border-radius: 5px; }
     @media (max-width: 710px) {
       .shell { width: calc(100% - 30px); }
-      .signal-deck { min-height: 240px; }
-      .step { flex-basis: 113px; padding-inline: 9px; }
+      .signal-deck { --deck-height: 240px; }
+      .steps {
+        --step-size: 124px;
+        mask-image: linear-gradient(90deg, transparent, #000 8px, #000 calc(100% - 8px), transparent);
+      }
+      .steps:focus-within { mask-image: none; }
+      .steps:has(> :nth-child(3):last-child) { --step-size: clamp(103px, 33.3333%, 124px); }
+      .step { padding-inline: 9px; }
     }
     @media (max-width: 620px) {
-      .replay-dock { inset-inline-start: 50%; inset-inline-end: auto; transform: translateX(-50%); }
+      .replay-dock { margin-inline: auto; }
     }
     @media (max-width: 430px) {
-      .signal-deck { min-height: 208px; }
+      .signal-deck { --deck-height: 208px; }
       .switch button { min-height: 34px; padding-inline: 7px; font-size: 12px; }
       .endpoint { gap: 7px; padding-top: 18px; }
       .endpoint-icon { width: 40px; }
       .endpoint-icon::before { inset: -4px; }
       .bridge-core { width: 27px; font-size: 15px; }
     }
-    @media (max-height: 440px) {
-      .workspace { padding-bottom: 24px; }
-      .replay-dock { position: static; width: max-content; margin: 0 auto 14px; transform: none; }
+    @media (min-height: 560px) {
+      body {
+        height: 100dvh; min-height: 0; display: grid;
+        grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+      }
+      .shell { min-width: 0; min-height: 0; }
+      .workspace { height: 100%; display: flex; flex-direction: column; }
+      .signal-deck { flex: none; min-height: min(var(--deck-height), 39dvh); }
+      .rail { flex: none; max-height: 24dvh; overflow-y: auto; }
+      .current-stage {
+        flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior-y: contain;
+        scrollbar-width: thin; scrollbar-color: #7085bd85 transparent;
+      }
+      .toolbar { flex: none; margin-top: 8px; }
     }
     @media (prefers-reduced-motion: reduce) {
       .dock-button { transition: none; }
-      .dock-play[aria-pressed="true"]::after { animation: none; }
+      .dock-play[aria-pressed="true"]::after, .steps.is-transmitting .step.active.has-transfer::before { animation: none; }
     }
   </style>
 </head>
@@ -219,7 +285,7 @@
         </div>
       </section>
       <nav class="rail" aria-label="操作时间轴"><ol class="steps" id="steps"></ol></nav>
-      <section class="current-stage" id="current-stage" aria-live="polite" aria-labelledby="stage-label">
+      <section class="current-stage" id="current-stage" aria-live="polite" aria-labelledby="stage-label" tabindex="0">
         <h2 class="stage-label" id="stage-label"></h2>
         <p class="stage-body" id="stage-body"></p>
         <ul class="attachments" id="attachments" aria-label="当前阶段附件" hidden></ul>
@@ -272,7 +338,7 @@
           action: "读取 Gemini 的建议和验收条件。", data: "代码节选 · 任务约束",
           message: "用含一行空白的 CSV 写一个回归测试。导入后断言只留下两条有效记录，并检查它们的顺序。",
           check: "确认回复属于本轮", example: "添加失败用例并运行对照测试。" },
-        { site: local, title: "执行并独立核验", edge: "实际改动与测试结果",
+        { site: local, title: "执行并独立核验",
           action: "实施补丁并运行测试。",
           data: "源码补丁 · 本地日志",
           check: "退出码 · 失败或通过的用例", example: "python3 -B -m unittest discover -s tests -v" },
@@ -323,12 +389,14 @@
     let currentMode;
     let currentStep = 0;
     let playbackTimer = null;
+    let transferTimer = null;
+    let transferStarted = 0;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     function createSignalScene() {
       const canvas = document.getElementById("signal-canvas");
       const ctx = canvas.getContext("2d");
       if (!ctx) return () => {};
-      const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
       const leftIcon = localEndpoint.querySelector(".endpoint-icon");
       const rightIcon = webEndpoint.querySelector(".endpoint-icon");
       const turn = Math.PI * 2;
@@ -341,6 +409,7 @@
       });
       let geometry;
       let frame;
+      let inView = true;
 
       function draw(time) {
         const { width, height, left, right, center, y, radius } = geometry;
@@ -349,7 +418,8 @@
         const active = Boolean(stream);
         const inbound = stream === "inbound";
         const accent = inbound ? "#dfa9ff" : "#7afff0";
-        const phase = active ? (motion.matches ? 421 : time) : 0;
+        const moving = steps.classList.contains("is-transmitting");
+        const phase = moving ? time - transferStarted : 0;
         ctx.clearRect(0, 0, width, height);
 
         for (const [x, ys, lum] of stars) {
@@ -421,7 +491,7 @@
           ctx.globalAlpha = active ? 0.57 - Math.abs(strand) * 0.08 : 0.22;
           ctx.lineWidth = strand === 0 ? 1.2 : 0.75;
           trace(pointAt);
-          if (!active) continue;
+          if (!moving) continue;
           const head = (phase / 2250 + strand * 0.13 + 1) % 1;
           const sign = inbound ? -1 : 1;
           const position = inbound ? 1 - head : head;
@@ -444,10 +514,14 @@
 
       function update() {
         cancelAnimationFrame(frame);
-        if (!geometry) return;
+        if (!geometry || !inView || document.hidden) return;
+        let lastPaint = -Infinity;
         function tick(time) {
-          draw(time);
-          if (deck.dataset.stream && !motion.matches && !document.hidden) frame = requestAnimationFrame(tick);
+          if (time - lastPaint >= 32) {
+            draw(time);
+            lastPaint = time;
+          }
+          if (steps.classList.contains("is-transmitting")) frame = requestAnimationFrame(tick);
         }
         tick(performance.now());
       }
@@ -467,17 +541,31 @@
         update();
       }
       new ResizeObserver(resize).observe(deck);
-      motion.addEventListener("change", update);
-      document.addEventListener("visibilitychange", update);
+      new IntersectionObserver(([entry]) => {
+        inView = entry.isIntersecting;
+        update();
+      }).observe(deck);
       return update;
     }
     const updateScene = createSignalScene();
+
+    function setTransferMotion(animate) {
+      window.clearTimeout(transferTimer);
+      const active = Boolean(animate && deck.dataset.stream && !motion.matches && !document.hidden);
+      steps.classList.toggle("is-transmitting", active);
+      if (active) {
+        transferStarted = performance.now();
+        if (playbackTimer === null) transferTimer = window.setTimeout(() => setTransferMotion(false), 1500);
+      }
+      updateScene();
+    }
 
     function stopPlayback() {
       if (playbackTimer !== null) window.clearInterval(playbackTimer);
       playbackTimer = null;
       playLabel.textContent = "播放";
       playButton.setAttribute("aria-pressed", "false");
+      setTransferMotion(false);
     }
 
     function renderAttachments(items = []) {
@@ -498,8 +586,26 @@
       }
     }
 
-    function selectStep(index) {
+    function sizeTrack() {
+      const first = steps.firstElementChild;
+      if (!first) return;
+      const available = steps.clientWidth - 2 * parseFloat(getComputedStyle(steps).paddingInlineStart);
+      steps.classList.toggle("overflowing", first.getBoundingClientRect().width * steps.childElementCount > available + 0.5);
+    }
+
+    function centerCurrentStep() {
+      const marker = steps.children[currentStep];
+      if (marker && steps.scrollWidth > steps.clientWidth) {
+        steps.scrollLeft = marker.offsetLeft - (steps.clientWidth - marker.offsetWidth) / 2;
+      }
+    }
+
+    function selectStep(index, animate = false) {
       const flow = flows[currentMode];
+      const previousIndex = currentStep;
+      const previousMarker = steps.children[previousIndex];
+      const hadSelection = previousMarker?.classList.contains("active");
+      const changed = currentStep !== index;
       currentStep = index;
       const step = flow[index];
       const fromWeb = step.site === web;
@@ -513,63 +619,79 @@
       caption.hidden = !step.edge;
       caption.textContent = step.edge || "";
       caption.setAttribute("aria-label", `${fromWeb ? "Gemini 发往 Codex" : "Codex 发往 Gemini"} ${step.edge || ""}`);
-      Array.from(steps.children).forEach((item, position) => {
-        item.classList.toggle("active", position === index);
-        item.classList.toggle("seen", position < index);
-        item.querySelector("button").setAttribute("aria-pressed", String(index === position));
-      });
-      const marker = steps.children[index];
-      if (marker.offsetLeft < steps.scrollLeft || marker.offsetLeft + marker.offsetWidth > steps.scrollLeft + steps.clientWidth) {
-        steps.scrollLeft = marker.offsetLeft - (steps.clientWidth - marker.offsetWidth) / 2;
+      if (hadSelection) {
+        previousMarker.classList.remove("active");
+        previousMarker.firstElementChild.setAttribute("aria-pressed", "false");
       }
+      const start = hadSelection ? previousIndex : 0;
+      for (let i = Math.min(start, index); i < Math.max(start, index); i++) {
+        steps.children[i].classList.toggle("seen", i < index);
+      }
+      const marker = steps.children[index];
+      marker.classList.add("active");
+      marker.firstElementChild.setAttribute("aria-pressed", "true");
+      centerCurrentStep();
       const hasMessage = typeof step.message === "string" && step.message.trim() !== "";
       stage.classList.toggle("web", fromWeb);
       stageLabel.textContent = hasMessage ? (fromWeb ? "Gemini → Codex" : "Codex → Gemini") : step.title;
       stageBody.textContent = hasMessage ? step.message : step.check || step.action || step.data || "";
       stageBody.hidden = !stageBody.textContent;
       renderAttachments(step.attachments);
-      updateScene();
-      previousButton.disabled = index === 0;
-      nextButton.disabled = index === flow.length - 1;
-      playButton.disabled = flow.length < 2;
-      if (nextButton.disabled) stopPlayback();
+      if (changed) stage.scrollTop = 0;
+      updateControls(flow.length);
+      const atLiveTail = currentMode === "record" && evidence.state === "running" && playbackTimer === null;
+      if (nextButton.disabled && !atLiveTail) stopPlayback();
+      else setTransferMotion(animate);
     }
 
-    function renderMode(mode, index) {
-      if (mode !== currentMode || index === undefined) stopPlayback();
+    function updateControls(count) {
+      previousButton.disabled = currentStep === 0;
+      nextButton.disabled = currentStep === count - 1;
+      playButton.disabled = count < 2;
+    }
+
+    function appendStep(step, index) {
+      const item = document.createElement("li");
+      const fromWeb = step.site === web;
+      item.className = fromWeb ? "step web" : "step";
+      item.classList.toggle("has-transfer", Boolean(step.edge));
+      const button = document.createElement("button");
+      button.type = "button";
+      button.setAttribute("aria-pressed", "false");
+      const junction = document.createElement("span");
+      junction.className = "step-junction";
+      junction.setAttribute("aria-hidden", "true");
+      junction.textContent = step.edge ? (fromWeb ? "←" : "→") : "·";
+      button.append(junction, step.title);
+      button.setAttribute("aria-label", `${step.title} · ${step.site}`);
+      button.addEventListener("click", () => {
+        stopPlayback();
+        if (index !== currentStep) selectStep(index, true);
+      });
+      item.append(button);
+      if (step.edge) {
+        const transfer = document.createElement("div");
+        transfer.className = "transfer";
+        transfer.textContent = step.edge;
+        item.append(transfer);
+      }
+      steps.append(item);
+    }
+
+    function renderMode(mode) {
+      stopPlayback();
       currentMode = mode;
       modes.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.mode === mode)));
       steps.replaceChildren();
-      const isRecording = mode === "record";
-      flows[mode].forEach((step, index) => {
-        const item = document.createElement("li");
-        item.className = step.site === web ? "step web" : "step";
-        const button = document.createElement("button");
-        button.type = "button";
-        button.textContent = step.title;
-        button.setAttribute("aria-label", `${step.title} · ${step.site}`);
-        button.addEventListener("click", () => {
-          stopPlayback();
-          selectStep(index);
-        });
-        item.append(button);
-        if (step.edge) {
-          const transfer = document.createElement("div");
-          transfer.className = "transfer";
-          const label = document.createElement("span");
-          label.className = "label";
-          label.textContent = (step.site === web ? "← " : "→ ") + step.edge;
-          transfer.append(label);
-          item.append(transfer);
-        }
-        steps.append(item);
-      });
-      selectStep(index ?? (isRecording && evidence.live ? flows.record.length - 1 : 0));
+      flows[mode].forEach(appendStep);
+      sizeTrack();
+      selectStep(mode === "record" && evidence.live ? flows.record.length - 1 : 0);
+      stage.scrollTop = 0;
     }
 
     function moveStep(delta) {
       stopPlayback();
-      selectStep(currentStep + delta);
+      selectStep(currentStep + delta, true);
     }
 
     modes.forEach((button) => button.addEventListener("click", () => renderMode(button.dataset.mode)));
@@ -583,28 +705,96 @@
       if (currentStep === flows[currentMode].length - 1) selectStep(0);
       playLabel.textContent = "暂停";
       playButton.setAttribute("aria-pressed", "true");
-      playbackTimer = window.setInterval(() => selectStep(currentStep + 1), 2200);
+      playbackTimer = window.setInterval(() => selectStep(currentStep + 1, true), 2200);
+      setTransferMotion(true);
     });
+    motion.addEventListener("change", () => setTransferMotion(playbackTimer !== null));
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stopPlayback();
+      else updateScene();
+    });
+    new ResizeObserver(() => {
+      sizeTrack();
+      centerCurrentStep();
+    }).observe(steps);
     renderMode(evidence ? "record" : "work");
     replayDock.hidden = false;
 
     if (evidence?.live && evidence.state === "running" && location.protocol === "file:") {
-      window.receiveFlowEvidence = (updated) => {
-        if (updated.steps.length <= evidence.steps.length) return;
-        const isFollowing = currentStep === flows.record.length - 1 && playbackTimer === null;
-        evidence = updated;
-        flows.record = updated.steps;
-        if (currentMode === "record") renderMode("record", isFollowing ? updated.steps.length - 1 : currentStep);
+      let availableSteps;
+      let hasDelta;
+      let refreshTimer;
+      let refreshing = false;
+      window.receiveFlowVersion = (count, delta) => {
+        if (!Number.isSafeInteger(count) || count < 1) return;
+        availableSteps = count;
+        hasDelta = delta === true;
       };
-      function refreshRun() {
-        const file = document.createElement("script");
-        file.src = `./flow.js?updated=${Date.now()}`;
-        file.onload = file.onerror = () => {
-          file.remove();
-          if (evidence.state === "running") window.setTimeout(refreshRun, 1600);
-        };
-        document.head.append(file);
+      function appendEvidence(additions, updated) {
+        const previousCount = evidence.steps.length;
+        const selection = window.getSelection();
+        const readingSelection = selection && !selection.isCollapsed && selection.containsNode(stage, true);
+        const isFollowing = currentStep === previousCount - 1 && playbackTimer === null && !readingSelection;
+        evidence.state = updated.state;
+        evidence.status = updated.status;
+        if (updated.pollVersion) evidence.pollVersion = true;
+        for (const step of additions) evidence.steps.push(step);
+        if (currentMode !== "record") return;
+        additions.forEach((step, index) => appendStep(step, previousCount + index));
+        const alreadyOverflowing = steps.classList.contains("overflowing");
+        sizeTrack();
+        if (isFollowing) selectStep(evidence.steps.length - 1, true);
+        else {
+          updateControls(evidence.steps.length);
+          if (!alreadyOverflowing && steps.classList.contains("overflowing")) centerCurrentStep();
+        }
       }
+      window.receiveFlowStep = (count, updated) => {
+        if (!hasDelta || count !== availableSteps || count !== evidence.steps.length + 1) return;
+        const step = updated?.step;
+        if (!step || ![local, web].includes(step.site) || typeof step.title !== "string" ||
+          !["running", "done", "blocked"].includes(updated.state) ||
+          (step.attachments && !Array.isArray(step.attachments))) return;
+        appendEvidence([step], updated);
+      };
+      window.receiveFlowEvidence = (updated) => {
+        if (Array.isArray(updated?.steps) && updated.steps.length > evidence.steps.length) {
+          appendEvidence(updated.steps.slice(evidence.steps.length), updated);
+        }
+      };
+      function readSidecar(name) {
+        return new Promise(resolve => {
+          const file = document.createElement("script");
+          file.src = `./${name}?updated=${Date.now()}`;
+          file.onload = file.onerror = event => {
+            file.remove();
+            resolve(event.type === "load");
+          };
+          document.head.append(file);
+        });
+      }
+      async function refreshRun() {
+        if (refreshing || document.hidden || evidence.state !== "running") return;
+        refreshing = true;
+        try {
+          availableSteps = 0;
+          hasDelta = false;
+          if (evidence.pollVersion) await readSidecar("flow-version.js");
+          if (document.hidden || (availableSteps && availableSteps <= evidence.steps.length)) return;
+          if (hasDelta && availableSteps === evidence.steps.length + 1) {
+            await readSidecar("flow-step.js");
+            if (document.hidden || evidence.steps.length === availableSteps) return;
+          }
+          await readSidecar("flow.js");
+        } finally {
+          refreshing = false;
+          if (!document.hidden && evidence.state === "running") refreshTimer = window.setTimeout(refreshRun, 1600);
+        }
+      }
+      document.addEventListener("visibilitychange", () => {
+        window.clearTimeout(refreshTimer);
+        if (!document.hidden) refreshRun();
+      });
       refreshRun();
     }
   </script>

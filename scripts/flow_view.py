@@ -3,35 +3,84 @@
 
 import argparse
 from base64 import b64encode
+from contextlib import contextmanager
 import json
 import mimetypes
 import os
 from pathlib import Path
-import re
 import sys
 import tempfile
 
 
 TEMPLATE = Path(__file__).resolve().parents[1] / "docs" / "flow.html"
-EVIDENCE = re.compile(r'(<script type="application/json" id="run-evidence">)(.*?)(</script>)', re.S)
+EVIDENCE_TAG = '<script type="application/json" id="run-evidence">'
+STEPS_PREFIX = b',"steps":[\n'
 SITES = {"codex": "Codex 本地", "gemini": "Gemini 网页"}
 STATUSES = {"running": "进行中", "done": "已完成", "blocked": "受阻"}
 IMAGE_TYPES = {"image/png", "image/jpeg", "image/webp", "image/gif"}
 MAX_PREVIEW_BYTES = 4 * 1024 * 1024
 
 
+def evidence_bounds(page):
+    start_tag, end_tag = EVIDENCE_TAG, "</script>"
+    if isinstance(page, bytes):
+        start_tag, end_tag = start_tag.encode(), end_tag.encode()
+    try:
+        start = page.index(start_tag) + len(start_tag)
+        return start, page.index(end_tag, start)
+    except ValueError as error:
+        raise ValueError("Missing run-evidence script in flow page") from error
+
+
 def evidence_from(page):
-    return EVIDENCE.search(page).group(2)
+    start, end = evidence_bounds(page)
+    return page[start:end]
+
+
+def read_history(path):
+    # Each new step fits on one JSON line. Decode those lines separately so one
+    # emoji doesn't expand the entire screenshot history to four-byte characters.
+    with path.open("rb") as source:
+        opening = EVIDENCE_TAG.encode()
+        for line in source:
+            if opening not in line:
+                continue
+            header = line.partition(opening)[2]
+            if header.endswith(STEPS_PREFIX):
+                try:
+                    evidence = json.loads(header[:-len(STEPS_PREFIX)] + b"}")
+                    steps = []
+                    for row in source:
+                        if row.startswith(b"]}</script>"):
+                            evidence["steps"] = steps
+                            return evidence
+                        if steps:
+                            if not row.startswith(b","):
+                                break
+                            row = row[1:]
+                        steps.append(json.loads(row))
+                except json.JSONDecodeError:
+                    pass
+            break
+    # Earlier and externally formatted recordings use ordinary JSON.
+    return json.loads(evidence_from(path.read_bytes()))
+
+
+@contextmanager
+def lock_run(page):
+    # The recorder replaces flow.html on every update. Lock a stable file instead.
+    with (page.parent / ".flow.lock").open("a+b") as lock:
+        if os.name == "nt":
+            import msvcrt
+            lock.seek(0)
+            msvcrt.locking(lock.fileno(), msvcrt.LK_LOCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(lock, fcntl.LOCK_EX)
+        yield
 
 
 def record(args):
-    if args.page.exists():
-        evidence = json.loads(evidence_from(args.page.read_text(encoding="utf-8")))
-    else:
-        evidence = {"steps": []}
-    evidence["status"] = STATUSES[args.status]
-    evidence["live"] = True
-    evidence["state"] = args.status
     step = {
         "site": SITES[args.site],
         "title": args.title,
@@ -44,8 +93,17 @@ def record(args):
     attachments.extend({"name": name} for name in args.attachment_name)
     if attachments:
         step["attachments"] = attachments
-    evidence["steps"].append(step)
-    write_evidence(args.page, evidence)
+    with lock_run(args.page):
+        evidence = None
+        if args.page.exists():
+            evidence = read_history(args.page)
+        if evidence is None:
+            evidence = {"steps": []}
+        if not isinstance(evidence, dict) or not isinstance(evidence.get("steps"), list):
+            raise ValueError("Invalid steps in existing flow page")
+        evidence.update(status=STATUSES[args.status], live=True, state=args.status)
+        evidence["steps"].append(step)
+        write_evidence(args.page, evidence)
 
 
 def describe_attachment(path):
@@ -61,22 +119,53 @@ def describe_attachment(path):
     return attachment
 
 
+def json_bytes(value):
+    text = json.dumps(value, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
+    return text.encode("utf-8", errors="backslashreplace")
+
+
 def write_evidence(path, evidence):
-    payload = json.dumps(evidence, ensure_ascii=False).replace("<", r"\u003c")
-    page = EVIDENCE.sub(lambda match: match[1] + payload + match[3], TEMPLATE.read_text(encoding="utf-8"), count=1)
-    write_local(path.with_suffix(".js"), f"window.receiveFlowEvidence({payload});\n")
-    write_local(path, page)
+    header = {**evidence, "pollVersion": True}
+    steps = header.pop("steps")
+    # Keep large image previews in separate byte strings while writing both snapshots.
+    payload = [json_bytes(header)[:-1], STEPS_PREFIX]
+    for index, step in enumerate(steps):
+        if index:
+            payload.append(b"\n,")
+        payload.append(json_bytes(step))
+    latest = payload[-1] if steps else b""
+    payload.append(b"\n]}")
+    template = TEMPLATE.read_bytes()
+    start, end = evidence_bounds(template)
+    # Commit the independent replay first. A failed live refresh must not lose a recorded step.
+    write_local(path, template[:start], *payload, template[end:])
+    try:
+        write_local(path.with_suffix(".js"), b"window.receiveFlowEvidence(", *payload, b");\n")
+        revision = len(steps)
+        # A one-step update is worthwhile once it is smaller than half the snapshot.
+        incremental = revision > 1 and 2 * len(latest) < sum(map(len, payload))
+        if incremental:
+            state = json_bytes({"state": header.get("state"), "status": header.get("status")})
+            try:
+                write_local(path.with_name("flow-step.js"), f"window.receiveFlowStep({revision},".encode(),
+                            state[:-1], b',"step":', latest, b"});\n")
+            except OSError:
+                incremental = False  # The full snapshot is already available.
+        flag = ",true" if incremental else ""
+        write_local(path.with_name("flow-version.js"), f"window.receiveFlowVersion({revision}{flag});\n".encode())
+    except OSError as error:
+        print(f"Step saved to {path}. Reload the page to see it. Live refresh failed: {error}", file=sys.stderr)
 
 
-def write_local(path, text):
-    with tempfile.NamedTemporaryFile(dir=path.parent, mode="w", encoding="utf-8", delete=False) as output:
-        pending = Path(output.name)
-        try:
-            output.write(text)
-            output.flush()
-            os.replace(pending, path)
-        finally:
-            pending.unlink(missing_ok=True)
+def write_local(path, *parts):
+    output = tempfile.NamedTemporaryFile(dir=path.parent, delete=False)
+    pending = Path(output.name)
+    try:
+        with output:
+            output.writelines(parts)
+        os.replace(pending, path)
+    finally:
+        pending.unlink(missing_ok=True)
 
 
 def main():
