@@ -1,10 +1,12 @@
 # Ask Chat Gemini
 
-[**交互演示**](https://fightingff.github.io/ask-chatgemini/#review) · [**完整回放**](https://fightingff.github.io/ask-chatgemini/flow.html) · [**English demo**](https://fightingff.github.io/ask-chatgemini/?lang=en) · [**安装**](#安装)
+[**3D 语音互动**](https://fightingff.github.io/ask-chatgemini/flow.html) · [**交互演示**](https://fightingff.github.io/ask-chatgemini/#review) · [**English demo**](https://fightingff.github.io/ask-chatgemini/?lang=en) · [**安装**](#安装)
 
-让 Codex 和 Gemini 各自判断，带着分歧回到同一个对话，再用本地测试核对结果。
+在 **Codex 或 Antigravity** 里请 **Gemini 网页版** 看图、审代码、互相挑刺，把分歧和本地验证放在一起回看。
 
-A Codex desktop skill for second opinions from Gemini Web. Review screenshots, challenge a decision, test a change locally and bring evidence back to the same chat. [Try an interactive case](https://fightingff.github.io/ask-chatgemini/?lang=en#review) without signing in.
+**Gemini 网页版和 Antigravity 的基础额度分开计算。** 网页端回答按 Gemini 的使用限额计算。Antigravity 调用浏览器代理和执行任务仍可能消耗自己的额度。超额 AI 点数另计，请检查账号设置。[Google One 用量说明](https://support.google.com/googleone/answer/16287445?hl=zh-Hans) · [Antigravity 方案](https://antigravity.google/docs/plans/)
+
+A skill for Codex desktop and Antigravity App. Get second opinions from Gemini Web. Review screenshots, challenge a decision, test a change locally and bring evidence back to the same chat. [Try an interactive case](https://fightingff.github.io/ask-chatgemini/?lang=en#review) without signing in.
 
 [![Ask Chat Gemini 交互展示站](docs/site/preview.png)](https://fightingff.github.io/ask-chatgemini/)
 
@@ -16,6 +18,8 @@ A Codex desktop skill for second opinions from Gemini Web. Review screenshots, c
 
 ## 安装
 
+### Codex
+
 将以下请求发送给 **Codex 桌面端**。已安装旧版时，请先让 Codex 备份本地改动并对照新版更新。
 
 ```text
@@ -25,6 +29,20 @@ A Codex desktop skill for second opinions from Gemini Web. Review screenshots, c
 安装完成后开新对话，输入 `$ask-chatgemini`。如果尚未出现，重启 Codex。在线使用需要内置浏览器和 Gemini 网页登录。录制与导出需要 Python 3。两端用量按各自产品规则计算。
 
 **First run** — In Codex desktop, ask `$skill-installer` to install `fightingff/ask-chatgemini` with `--ref main --path . --name ask-chatgemini`. Start a new chat, restart Codex if needed, then sign in to Gemini Web inside the built-in browser. Only share material you are authorized to send.
+
+### Antigravity
+
+在[下载的源码](https://github.com/fightingff/ask-chatgemini/releases/latest)根目录执行。安装程序只复制技能运行所需文件，不覆盖已有目录。
+
+```sh
+python3 scripts/install_antigravity.py
+```
+
+在 Antigravity App 新对话输入以下内容。
+
+> /ask-chatgemini 只用内置浏览器问 Gemini 网页版「自动保存应该显示保存还是已保存？」只发送这一个问题。把两种文案的利弊带回来。
+
+全局安装位置为 `~/.gemini/config/skills/ask-chatgemini/`。个人账号的 App v2.30.0+ 逐步开放内置浏览器代理，请在 Settings → Browser 核对。若只提供个人 Chrome 或无法确认，技能保留提示词供手动使用。IDE 和 CLI 不会自动连接个人 Chrome。[安装与执行说明](references/antigravity.md) · [Google 浏览器文档](https://antigravity.google/docs/browser/)
 
 ### 直接试用
 
@@ -49,11 +67,17 @@ A Codex desktop skill for second opinions from Gemini Web. Review screenshots, c
 
 双模型可以意见一致。第二轮会检查双方共同遗漏的情况。只想听意见时不需要让 Codex 改项目。[评审流程](references/review.md) · [更多提示词](references/prompt-spec.md)
 
-## 可视化回放
+## 3D 语音互动
+
+拖动转动双星，滚轮或双指缩放，双击复位。点麦克风说一句，或在指令栏打字。点问号可以开始连续对话，最多 90 秒。说「结束对话」或按 Esc 退出。
+
+试试「播放第二轮」「只看 Gemini 的回复」「下一步」「朗读当前消息」「最后选了什么」。面板用内置短句训练一个轻量 TF-IDF 最近邻分类器，支持 28 种操作。听不明白时会要求换个说法。所有动作都限定在当前面板，真实提问仍通过宿主技能发送。
+
+意图分类在本机完成。浏览器语音识别可能需要联网，页面会先询问。朗读只用本机音色，缺少支持时可以继续用文字。
 
 [![交叉评审的信息流和回放控制](docs/site/flow.png)](https://fightingff.github.io/ask-chatgemini/flow.html)
 
-青色代表 Codex，紫色代表 Gemini。两端的光点沿消息方向移动。阅读长回复时点「专注阅读」收起动效，回看时点「最新」跳回当前进度。也可以拖动进度、按空格暂停或调节倍速。若桌面端不支持打开本地文件，可从输出路径手动打开。在线任务遇到连接中断时，会优先核对原对话里的发送状态，避免重复提交。[信息流](references/flow-view.md) · [连接恢复](references/ui-reference.md#连接恢复)
+青色代表 Codex 或 Antigravity，紫色代表 Gemini。两端的光点沿消息方向移动。阅读长回复时点「专注阅读」收起动效，回看时点「最新」跳回当前进度。也可以拖动进度、按空格暂停或调节倍速。若桌面端不支持打开本地文件，可从输出路径手动打开。在线任务遇到连接中断时，会优先核对原对话里的发送状态，避免重复提交。[信息流](references/flow-view.md) · [连接恢复](references/ui-reference.md#连接恢复)
 
 ## 隐私和分享
 
@@ -70,10 +94,11 @@ python3 scripts/share_review.py ./run/flow.html ./review-public.html
 ## 本地验证
 
 ```sh
+python3 -B scripts/build_panel.py --check
 python3 -B -m unittest discover -s tests
 node --test tests/*.cjs
 ```
 
-网页回归测试需要 Node.js、Playwright 和独立 Chromium 环境。测试使用本地页面和虚构数据，不会登录 Gemini。
+修改 `ui/*.js` 后运行 `python3 scripts/build_panel.py` 更新独立的 `docs/flow.html`。网页回归测试需要 Node.js、Playwright 和独立 Chromium 环境。测试使用本地页面和虚构数据，不会登录 Gemini。
 
 项目保留与 [cjlworld/ask-chatglm](https://github.com/cjlworld/ask-chatglm) 的 Fork 关系。由社区独立维护，与 OpenAI 和 Google 无官方关联。

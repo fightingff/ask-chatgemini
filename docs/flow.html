@@ -147,7 +147,7 @@
       max-width: 96%; color: var(--channel); text-align: center; font-size: clamp(12px, 1.2vw, 15px);
       font-weight: 560; text-overflow: ellipsis; overflow: hidden; bottom: 5%;
     }
-    #signal-deck[hidden] + .rail { margin-top: 10px; }
+    #signal-deck[hidden] + .command-zone { margin-top: 12px; }
     .rail { position: relative; min-width: 0; }
     .steps {
       --step-size: clamp(145px, 17vw, 204px);
@@ -333,6 +333,82 @@
       .dock-button { transition: none; }
       .steps.is-transmitting .step.active.has-transfer::before { animation: none; }
     }
+    /* The command bar is part of the recording, including the narrow side panel. */
+    #signal-canvas { cursor: grab; touch-action: none; pointer-events: auto; }
+    #signal-canvas:active { cursor: grabbing; }
+    .endpoint,.bridge { pointer-events: none; user-select: none; }
+    .scene-tools { position: absolute; left: 50%; top: 5%; transform: translateX(-50%); display: flex;
+      gap: 5px; align-items: center; color: #aab5d1; font: 12px var(--mono); }
+    .scene-tools span { margin-right: 4px; letter-spacing: .12em; }
+    .scene-tools button,.command-zone button { display: grid; place-items: center; padding: 0;
+      height: 32px; width: 32px; border-radius: 50%; flex-shrink: 0; color: #bfc8e2; }
+    .scene-tools button:hover,.command-zone button:hover { color: white; background: #a9baff21; }
+    #spin[aria-pressed=true] { color: var(--local); }
+    .command-zone svg,.scene-tools svg { width: 18px; height: 18px; stroke: currentColor;
+      stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .command-zone { display: flex; position: relative; z-index: 2; align-items: center; gap: 8px;
+      width: min(494px,100%); margin: 5px auto 2px; flex: none; }
+    #command-form { display: flex; flex: 1; min-width: 0; align-items: center; padding: 5px 9px 5px 6px;
+      gap: 4px; border-radius: 30px; border: 1px solid transparent;
+      background: linear-gradient(105deg,#0d202d,#101425 40%,#1b1530) padding-box,
+        linear-gradient(105deg,#4ca4bf,#354366 45%,#9067cf) border-box;
+      box-shadow: -12px 0 36px #13deff0b, 16px 0 36px #a855ff12; }
+    #command-form:focus-within { box-shadow: 0 0 0 1px #9baeff, 0 0 28px #6f6dff36; }
+    #command { flex: 1; min-width: 0; background: transparent; color: white; border: none;
+      line-height: 1.35; font-family: inherit; font-size: 15px; outline: none; padding: 2px 3px 2px 8px; }
+    #command::placeholder { color: #aeb9d3; }
+    #mic { width: 35px; height: 35px; color: #071829; background: linear-gradient(120deg,#88ffec,#81caff);
+      box-shadow: 0 0 14px #5afffe3b; }
+    #mic:hover { background: #b1fff5; }
+    #mic[aria-pressed=true],#read[aria-pressed=true] { color: #fff; background: #a0407d; box-shadow: 0 0 0 4px #ec6cff40; }
+    #send-command { color: var(--local); }
+    #response { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(100% + 5px);
+      text-align: center; border-radius: 15px; padding: 7px 13px; background: #101628f7;
+      border: 1px solid #617196; font-size: 13px; width: max-content; max-width: 100%;
+      box-shadow: 0 6px 22px #0007; white-space: pre-wrap; overflow-wrap: anywhere; }
+    #signal-deck[hidden] + .command-zone #response { top: calc(100% + 4px); bottom: auto; }
+    #clear-filter { font-size: 12px; background: #282540; color: #ebccff; padding: 0 10px; width: auto; border-radius: 16px; }
+    #guide { background: linear-gradient(130deg,#102031,#0f1223 50%,#211938); color: var(--ink);
+      border: 1px solid #404c6a; width: min(490px,94%); padding: 22px; border-radius: 21px; }
+    #guide::backdrop { background: #010415bd; backdrop-filter: blur(9px); }
+    #guide h2 { margin: 0; font-size: 21px; }
+    #guide p { font-size: 14px; color: #b5bfd4; line-height: 1.65; margin: 13px 0; }
+    #dismiss { float: right; font-size: 24px; }
+    #samples { display: flex; flex-wrap: wrap; gap: 7px; }
+    #samples button { font-size: 14px; color: var(--local); padding: 8px 12px;
+      border: 1px solid #435275; border-radius: 30px; background: #141b2f; }
+    #samples button:nth-child(even) { color: var(--web); }
+    #talk { background: linear-gradient(120deg,var(--local),#c3bdff); color: #07132a;
+      padding: 9px 14px; border-radius: 25px; margin-top: 20px; font-weight: 600; }
+    #hangup { width: auto; padding: 0 10px; background: #833259; color: white; border-radius: 22px; font-size: 12px; }
+    #hangup:not([hidden]) ~ #clear-filter { display: none; }
+    #samples button:hover { border-color: currentColor; }
+    @media (min-width: 830px) and (min-height: 661px) {
+      .signal-deck { min-height: clamp(210px,36dvh,360px); }
+      #signal-deck:not([hidden]) + .command-zone { margin-top: -54px; width: min(39vw,486px); margin-bottom: 6px; }
+      .signal-caption { bottom: auto; top: 56%; padding: 3px 9px; border-radius: 12px;
+        background: #090e20b5; text-shadow: 0 0 5px black; }
+    }
+    @media (max-width: 829px), (max-height: 660px) {
+      .scene-tools { top: 0; }
+      .command-zone { margin: 4px auto; }
+      .scene-tools button { width: 29px; height: 29px; }
+      .scene-tools span { font-size: 10px; }
+      #command { font-size: 14px; }
+      .endpoint-label small { font-size: 10px; }
+      body.antigravity .endpoint-label small { display:none; }
+      #command-form { padding: 3px 4px; gap: 0; }
+      #mic { width: 31px; height: 31px; }
+      #clear-filter { padding-inline: 6px; }
+      .signal-caption { max-width: 92%; }
+    }
+    @media (max-height: 590px) {
+      .mast { gap: 2px; }
+      .signal-deck { min-height: 109px; }
+      .scene-tools { top: -3px; }
+      .current-stage { margin-top: 5px; }
+      .steps button { padding-top: 34px; }
+    }
   </style>
 </head>
 <body>
@@ -367,13 +443,22 @@
       </header>
       <section class="signal-deck" id="signal-deck" aria-label="Codex 与 Gemini 的数据方向">
         <canvas id="signal-canvas" aria-hidden="true"></canvas>
+        <div class="scene-tools">
+          <span>3D</span>
+          <button type="button" id="spin" title="自转" aria-pressed="false" aria-label="双星自转">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M20 7c2 1 2 4-1 6-5 4-14 6-17 3-2-3 5-8 12-9m-3-3 4 3-3 4"/></svg>
+          </button>
+          <button type="button" id="home-view" title="重置视角" aria-label="重置视角">
+            <svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>
+          </button>
+        </div>
         <div class="endpoint" id="endpoint-local">
           <span class="endpoint-icon" aria-hidden="true">
             <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6">
               <path d="m5 8 10 10L5 28m14-1h12"/>
             </svg>
           </span>
-          <span class="endpoint-label">Codex <small>本地</small></span>
+          <span class="endpoint-label"><span id="host-name">Codex</span> <small>本地</small></span>
         </div>
         <div class="bridge">
           <span class="bridge-core" id="bridge-direction" aria-hidden="true" hidden></span>
@@ -388,6 +473,35 @@
           <span class="endpoint-label">Gemini <small>网页</small></span>
         </div>
       </section>
+      <section class="command-zone" aria-label="互动指令">
+        <form id="command-form" autocomplete="off">
+          <button type="button" id="mic" aria-label="语音输入" title="点击说一句" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3"/></svg>
+          </button>
+          <input id="command" type="text" aria-label="语音或文字指令" maxlength="100" placeholder="试试「播放第二轮」" spellcheck="false">
+          <button type="submit" id="send-command" aria-label="执行面板指令" title="执行指令" hidden>
+            <svg viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+          </button>
+          <button type="button" id="read" title="朗读这一步" aria-label="朗读这一步" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9H3Zm13-1a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg>
+          </button>
+          <button type="button" id="help" aria-label="指令示例" title="指令示例" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.6 2.5Q12 12.5 12 14m0 2.7v.1"/></svg>
+          </button>
+        </form>
+        <button type="button" id="hangup" hidden>结束对话</button>
+        <button id="clear-filter" type="button" hidden></button>
+        <output id="response" aria-live="polite" hidden></output>
+      </section>
+      <dialog id="guide" aria-labelledby="guide-title">
+        <button type="button" id="dismiss" aria-label="关闭指令示例">×</button>
+        <h2 id="guide-title">说一句，或点一下</h2>
+        <p>按麦克风说一句话，或输入后按回车。也可以拖动双星，滚轮或双指缩放，双击复位。</p>
+        <div id="samples"></div>
+        <button type="button" id="talk">开始连续对话</button>
+        <p>开启后，每次语音回复结束会再次听你说话。最多 90 秒。说「结束对话」、按 Esc 或离开页面即可停止。</p>
+        <p>本地小模型只控制当前面板，不会给 Gemini 发消息。语音识别优先用本机，需联网时先征求同意。朗读使用设备上的音色。</p>
+      </dialog>
       <nav class="rail" aria-label="操作时间轴"><ol class="steps" id="steps"></ol></nav>
       <section class="current-stage" id="current-stage" aria-live="polite" aria-labelledby="stage-title" tabindex="0">
         <div class="reading">
@@ -437,7 +551,9 @@
   </div>
   <script type="application/json" id="run-evidence">null</script>
   <script>
-    const local = "Codex 本地";
+    const evidence = JSON.parse(document.getElementById("run-evidence").textContent);
+    const hostName = evidence?.host === "antigravity" ? "Antigravity" : "Codex";
+    const local = hostName + " 本地";
     const web = "Gemini 网页";
     const flows = {
       review: [
@@ -524,7 +640,12 @@
     const caption = document.getElementById("signal-caption");
     const localEndpoint = document.getElementById("endpoint-local");
     const webEndpoint = document.getElementById("endpoint-web");
-    let evidence = JSON.parse(document.getElementById("run-evidence").textContent);
+    if (hostName === "Antigravity") {
+      document.body.classList.add("antigravity");
+      deck.setAttribute("aria-label",hostName+" 与 Gemini 的数据方向");
+      document.getElementById("host-name").textContent=hostName;
+      localEndpoint.querySelector("path").setAttribute("d","M4 27Q12 26 15 13Q18 3 21 13Q24 26 32 27");
+    }
     if (evidence) {
       flows.record = evidence.steps;
       document.getElementById("demo-tools").hidden = true;
@@ -538,221 +659,970 @@
     let transferStarted = 0;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    function createSignalScene() {
-      const canvas = document.getElementById("signal-canvas");
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return () => {};
-      const leftIcon = localEndpoint.querySelector(".endpoint-icon");
-      const rightIcon = webEndpoint.querySelector(".endpoint-icon");
-      // Cache the dense filaments once per size. The recorder embeds this whole
-      // template, so even a copied file has the same display without site assets.
-      const layer = document.createElement("canvas");
-      const ink = layer.getContext("2d");
-      if (!ink) return () => {};
-      const turn = Math.PI * 2;
-      const colors = [
-        ["#185eff", "#08cdfa", "#5afff6", "#ccfffb"],
-        ["#6733ff", "#ac43ff", "#e195ff", "#ffdcff"]
-      ];
-      let geometry;
-      let frame;
-      let inView = true;
-      let seed;
-      const rand = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
+// start embedded space
+// A software 3D renderer. Project both hemispheres and orbit planes separately
+// so the foreground rings and marks pass in front of an opaque planet.
+function createSignalScene() {
+  const canvas = document.getElementById("signal-canvas");
+  const ctx = canvas.getContext("2d");
+  const spin = document.getElementById("spin");
+  const reset = document.getElementById("home-view");
+  const tau = Math.PI * 2;
+  const { sin, cos, sqrt, min, max } = Math;
+  const palette = [
+    ["#0645bc", "#00baff", "#42fff6", "#c5fffc"],
+    ["#511ebe", "#973aff", "#f28cff", "#ffe3ff"],
+  ];
+  let w,
+    h,
+    r,
+    cy,
+    dpr,
+    frame,
+    inView = true,
+    last = 0;
+  let yaw = 0,
+    pitch = 0,
+    zoom = 1,
+    clock = 0;
+  let rotating = !motion.matches;
+  const pointers = new Map();
+  let seed = 4278;
+  const random = () => (seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296;
+  const stars = Array.from({ length: 490 }, () => [random(), random(), random()]);
+  const dust = Array.from({ length: 1100 }, () => [random() * tau, random() ** 2, random(), random()]);
+  const skyColor = ["#81a6ff", "#98d7ff", "#e0ceff", "#edfeff"];
+  const clamp = (x, a, b) => min(b, max(a, x));
+  if (!ctx) {
+    spin.disabled = reset.disabled = true;
+    return Object.assign(() => {}, { act: () => false });
+  }
 
-      function halo(x, y, r, color, alpha) {
-        const gradient = ink.createRadialGradient(x, y, 0, x, y, r);
-        gradient.addColorStop(0, color);
-        gradient.addColorStop(1, color + "00");
-        ink.fillStyle = gradient;
-        ink.globalAlpha = alpha;
-        ink.fillRect(x - r, y - r, r * 2, r * 2);
-      }
+  function dot(x, y, size, color, alpha) {
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = color;
+    ctx.fillRect(x - size / 2, y - size / 2, size, size);
+  }
+  function glow(x, y, r, color, a) {
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, color);
+    g.addColorStop(0.32, color + "70");
+    g.addColorStop(1, color + "00");
+    ctx.globalAlpha = a;
+    ctx.fillStyle = g;
+    ctx.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+  function disc(x, y, r, color, a = 1) {
+    ctx.globalAlpha = a;
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, tau);
+    ctx.fill();
+  }
 
-      function drawOrb(side) {
-        const {left, right, y, radius: r} = geometry;
-        const p = colors[side];
-        ink.save();
-        ink.translate(side ? right : left, y);
-        ink.rotate(side ? -.36 : .36);
-        halo(0, 0, r * 1.85, p[0], .25);
-        halo(0, 0, r * 1.32, p[1], .18);
-        ink.globalCompositeOperation = "lighter";
-        const count = r < 72 ? 88 : 152;
-        for (let i = 0; i < count; i++) {
-          const phase = turn * i / count;
-          const tilt = 1.35 * Math.sin(phase + .44);
-          const cos = Math.cos(tilt), sin = Math.sin(tilt);
-          ink.strokeStyle = p[i % 7 ? i % 2 : 2];
-          ink.lineWidth = i % 17 ? .48 : .88;
-          ink.beginPath();
-          for (let j = 0; j <= 140; j++) {
-            const a = j * turn / 140;
-            const v = phase + .7 * Math.sin(3 * a + side) + .45 * Math.cos(2 * a);
-            const d = r * (.838 + .104 * Math.cos(v + a * 2) + .05 * Math.sin(3 * v - a * 2));
-            const u = d * Math.cos(a);
-            const b = d * Math.sin(a) * (.8 + .17 * Math.cos(v)) + .115 * r * Math.sin(2 * a + v);
-            ink.lineTo(u * cos - b * sin, u * sin + b * cos);
-          }
-          ink.globalAlpha = i % 17 ? .078 : .47;
-          ink.stroke();
-        }
-        for (let k = 0; k < 5; k++) {
-          ink.beginPath();
-          ink.ellipse(0, 0, r * (1.28 + .059 * k), r * (.36 + .046 * k), (side ? -.23 : .23) + .022 * k, 0, turn);
-          ink.globalAlpha = k === 1 ? .7 : .31;
-          ink.strokeStyle = p[1 + k % 2];
-          ink.lineWidth = k === 1 ? .93 : .5;
-          ink.stroke();
-        }
-        for (let i = 0; i < r * 16; i++) {
-          const a = rand() * turn, d = r * (.64 + rand() ** 2 * .84 + .09 * Math.cos(a * 6));
-          const size = .35 + rand() ** 3 * 1.3;
-          ink.globalAlpha = rand() * .87;
-          ink.fillStyle = p[Math.floor(rand() * 4)];
-          ink.fillRect(Math.cos(a) * d, Math.sin(a) * d, size, size);
-        }
-        ink.globalCompositeOperation = "source-over";
-        halo(0, 0, r * .8, "#06091c", .94);
-        halo(0, 0, r * .55, "#06091c", .94);
-        ink.restore();
-      }
-
-      function strand(t, f) {
-        const {left, right, radius: r, y} = geometry;
-        const amp = Math.sin(Math.PI * t);
-        const twist = Math.sin(turn * t) * (.32 + .55 * f);
-        const ripple = .19 * Math.sin(turn * t * 2 + f * 4);
-        return [left + (right - left) * t, y + amp * r * (twist + ripple)];
-      }
-
-      function buildField(scale) {
-        const {width, height, left, right} = geometry;
-        layer.width = canvas.width;
-        layer.height = canvas.height;
-        ink.setTransform(scale, 0, 0, scale, 0, 0);
-        seed = 213;
-        for (let i = 0; i < width * .61; i++) {
-          ink.globalAlpha = .12 + rand() ** 2 * .68;
-          ink.fillStyle = rand() < .5 ? "#92ddff" : "#d1bcff";
-          const size = .4 + rand() ** 5 * 1.26;
-          ink.fillRect(rand() * width, rand() * height, size, size);
-        }
-        const gradient = ink.createLinearGradient(left, 0, right, 0);
-        gradient.addColorStop(0, "#55fcff");
-        gradient.addColorStop(.32, "#16c8ff");
-        gradient.addColorStop(.5, "#878bff");
-        gradient.addColorStop(.68, "#ad61ff");
-        gradient.addColorStop(1, "#f7abff");
-        ink.save();
-        ink.globalCompositeOperation = "lighter";
-        ink.strokeStyle = ink.fillStyle = gradient;
-        for (let j = 0; j < 70; j++) {
-          ink.beginPath();
-          for (let k = 0; k <= 156; k++) {
-            const [x, y] = strand(k / 156, j / 35 - 1);
-            ink.lineTo(x, y);
-            if (rand() < .039) {
-              ink.globalAlpha = rand() ** 2;
-              ink.fillRect(x, y + (rand() - .5) * 24, 1.4, 1.4);
-            }
-          }
-          ink.globalAlpha = j % 11 ? .115 : .52;
-          ink.lineWidth = j % 11 ? .54 : 1;
-          ink.stroke();
-        }
-        ink.restore();
-        drawOrb(0);
-        drawOrb(1);
-      }
-
-      function draw(time) {
-        const {width, height, left, right, radius: r, y} = geometry;
-        const moving = steps.classList.contains("is-transmitting");
-        const phase = moving ? (time - transferStarted) / 1500 : 0;
-        const inbound = deck.dataset.stream === "inbound";
-        ctx.clearRect(0, 0, width, height);
-        ctx.drawImage(layer, 0, 0, width, height);
-        ctx.save();
-        ctx.globalCompositeOperation = "lighter";
-        for (let side = 0; side < 2; side++) {
-          ctx.save();
-          ctx.translate(side ? right : left, y);
-          ctx.rotate(side ? -.57 : .61);
-          ctx.shadowColor = colors[side][1];
-          ctx.shadowBlur = 8;
-          for (let k = 0; k < 28; k++) {
-            const a = k * 2.4 + (side ? -1 : 1) * phase * (.45 + .3 * (k % 4));
-            const ring = k % 4 === 0;
-            const u = r * (ring ? 1.34 : .8) * Math.cos(a);
-            const v = r * (ring ? .41 : .84) * Math.sin(a);
-            ctx.globalAlpha = .65 + .32 * Math.cos(4 * a);
-            ctx.fillStyle = colors[side][2 + k % 2];
-            ctx.beginPath();
-            ctx.arc(u, v, ring ? Math.min(2.45, r * .028) : .94, 0, turn);
-            ctx.fill();
-          }
-          ctx.restore();
-        }
-        if (moving) {
-          ctx.shadowColor = colors[Number(inbound)][1];
-          ctx.shadowBlur = 9;
-          ctx.lineCap = "round";
-          ctx.strokeStyle = colors[Number(inbound)][3];
-          for (let j = 0; j < 7; j++) {
-            const head = ((phase + j * .146) % 1) * .8 + .1;
-            for (let k = 0; k < 12; k++) {
-              const t = head - k * .007;
-              if (t < .1) break;
-              ctx.lineWidth = 2.4 - .14 * k;
-              ctx.globalAlpha = (1 - k / 12) * Math.sin(head * Math.PI);
-              ctx.beginPath();
-              ctx.moveTo(...strand(inbound ? 1 - t : t, j / 3 - 1));
-              ctx.lineTo(...strand(inbound ? 1 - t + .007 : t - .007, j / 3 - 1));
-              ctx.stroke();
-            }
-          }
-        }
-        ctx.restore();
-      }
-
-      function update() {
-        cancelAnimationFrame(frame);
-        if (!geometry || !inView || document.hidden || deck.hidden) return;
-        let lastPaint = -Infinity;
-        function tick(time) {
-          if (time - lastPaint >= 32) {
-            draw(time);
-            lastPaint = time;
-          }
-          if (steps.classList.contains("is-transmitting")) frame = requestAnimationFrame(tick);
-        }
-        tick(performance.now());
-      }
-
-      function resize() {
-        const { width, height, left: origin, top } = deck.getBoundingClientRect();
-        if (!width || !height) { geometry = null; cancelAnimationFrame(frame); return; }
-        const start = leftIcon.getBoundingClientRect();
-        const end = rightIcon.getBoundingClientRect();
-        const scale = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = Math.round(width * scale);
-        canvas.height = Math.round(height * scale);
-        ctx.setTransform(scale, 0, 0, scale, 0, 0);
-        geometry = {
-          width, height, left: start.x + start.width / 2 - origin, right: end.x + end.width / 2 - origin,
-          y: start.y + start.height / 2 - top, radius: Math.min(width * 0.137, height * 0.391)
-        };
-        buildField(scale);
-        update();
-      }
-      new ResizeObserver(resize).observe(deck);
-      new IntersectionObserver(([entry]) => {
-        inView = entry.isIntersecting;
-        update();
-      }).observe(deck);
-      return update;
+  function planet(side, active) {
+    const p = palette[side],
+      sign = side ? -1 : 1;
+    const radius = r * zoom * (active ? 1.035 : 0.965);
+    const cx = side ? (w * 5) / 6 : w / 6;
+    const angle = yaw + clock * 0.17 * sign;
+    const tilt = 0.23 + pitch;
+    const ca = cos(angle),
+      sa = sin(angle),
+      ct = cos(tilt),
+      st = sin(tilt);
+    const bank = sign * -0.46 + 0.09 * sin(clock * 0.23) + yaw * 0.16;
+    const cb = cos(bank),
+      sb = sin(bank);
+    // Cartesian rotation + perspective. The camera is six radii from the center.
+    function project(x, y, z) {
+      const u = x * ca + z * sa,
+        v = z * ca - x * sa;
+      const b = y * ct - v * st,
+        depth = v * ct + y * st;
+      const scale = (radius * 6) / (6 - depth);
+      return [(u * cb - b * sb) * scale, (u * sb + b * cb) * scale, depth];
     }
+    ctx.save();
+    ctx.translate(cx, cy);
+    glow(0, 0, radius * 2.26, p[0], active ? 0.62 : 0.4);
+    glow(0, 0, radius * 1.62, p[1], 0.52);
+    const front = [],
+      back = [];
+    const moons = [];
+    for (let j = 0; j < 22; j++) {
+      const plane = j < 13 ? 0.09 + 0.012 * j : j < 19 ? -0.55 + 0.018 * (j - 13) : 1.1 + 0.01 * j;
+      const inclination = plane + 0.1 * sin(clock * 0.43 + j * 0.16);
+      const co = cos(inclination),
+        si = sin(inclination);
+      const distance = j < 13 ? 1.18 + j * 0.041 : j < 19 ? 1.26 + 0.083 * (j - 13) : 1.29 + 0.03 * (j - 19);
+      const near = new Path2D(),
+        far = new Path2D();
+      let prev;
+      for (let i = 0; i <= 116; i++) {
+        const a = (tau * i) / 116;
+        const pt = project(cos(a) * distance, sin(a) * si * distance, sin(a) * co * distance);
+        if (prev) {
+          const part = pt[2] > 0 ? near : far;
+          if (prev[2] > 0 !== pt[2] > 0 || i === 1) part.moveTo(prev[0], prev[1]);
+          part.lineTo(pt[0], pt[1]);
+        }
+        prev = pt;
+      }
+      const bright = j === 2 || j === 9 || j === 16;
+      const line = [p[1 + (j % 2)], bright ? 0.91 : 0.27, bright ? 1.14 : 0.58];
+      front.push([near, ...line]);
+      back.push([far, ...line]);
+      if (bright || j % 4 === 0) {
+        const a = j * 2.4 + side * 1.75 + clock * (0.24 + j * 0.013) * sign;
+        moons.push([...project(cos(a) * distance, sin(a) * si * distance, sin(a) * co * distance), bright]);
+      }
+    }
+    function rings(lines, near) {
+      ctx.globalCompositeOperation = "lighter";
+      for (const [path, color, a, size] of lines) {
+        ctx.globalAlpha = a * (near ? 0.84 : 0.47);
+        ctx.lineWidth = size;
+        ctx.strokeStyle = color;
+        ctx.stroke(path);
+      }
+      for (const [x, y, z, bright] of moons) {
+        if (z > 0 !== near) continue;
+        const size = max(1, radius * (bright ? 0.033 : 0.018));
+        glow(x, y, size * 5, p[1], 0.9);
+        disc(x, y, size, p[3]);
+      }
+      ctx.globalCompositeOperation = "source-over";
+    }
+    rings(back, false);
+    for (const [a, k, f, b] of dust) {
+      const d = 1.01 + k * 0.88,
+        t = a + clock * (0.07 + 0.07 * f);
+      const [x, y] = project(d * cos(t), d * sin(t), 0.68 * (f - 0.5));
+      dot(x, y, 0.55 + 1.18 * b, p[1 + (f > 0.6 ? 1 : 0)], (0.22 + 0.77 * b) * (1 - k));
+    }
+    const surface = ctx.createRadialGradient(
+      -0.16 * radius,
+      -0.21 * radius,
+      0.04 * radius,
+      0,
+      0,
+      radius * 1.014,
+    );
+    surface.addColorStop(0, side ? "#32165a" : "#042e4c");
+    surface.addColorStop(0.5, side ? "#170c38" : "#061636");
+    surface.addColorStop(0.82, side ? "#311059" : "#063368");
+    surface.addColorStop(0.945, p[0]);
+    surface.addColorStop(0.994, p[2]);
+    surface.addColorStop(1, p[3]);
+    disc(0, 0, radius * 1.014, surface);
+    ctx.globalCompositeOperation = "lighter";
+    // A Fibonacci lattice with a moving density wave on the sphere surface.
+    const points = r < 58 ? 980 : 2350;
+    for (let i = 0; i < points; i++) {
+      const ly = 1 - (2 * i) / points,
+        a = i * 2.39996323;
+      const d = sqrt(1 - ly * ly),
+        x = d * cos(a),
+        z = d * sin(a);
+      const [u, v, depth] = project(x, ly, z);
+      if (depth < 0.165) continue;
+      const intensity = 0.5 + 0.5 * cos(8 * ly + sin(4 * x + clock * 0.35) * 2 + z * 4);
+      const lum = (0.14 + 0.86 * intensity ** 3) * (1.25 - depth);
+      dot(u, v, 0.74 + intensity * 0.96, p[i % 7 === 0 ? 3 : 2], lum);
+    }
+    for (let j = 0; j < 30; j++) {
+      const path = new Path2D();
+      let open = false;
+      for (let i = 0; i <= 100; i++) {
+        const a = (tau * i) / 100;
+        const lat = 0.85 * sin(j * 0.21) + 0.13 * sin(a * 3 + j * 0.28 + 0.32 * clock);
+        const [x, y, z] = project(cos(a) * cos(lat), sin(lat), sin(a) * cos(lat));
+        if (z < 0.165) {
+          open = false;
+          continue;
+        }
+        if (!open) path.moveTo(x, y);
+        else path.lineTo(x, y);
+        open = true;
+      }
+      ctx.globalAlpha = j % 5 ? 0.18 : 0.45;
+      ctx.strokeStyle = p[1 + (j % 2)];
+      ctx.lineWidth = j % 5 ? 0.5 : 0.88;
+      ctx.stroke(path);
+    }
+    ctx.globalCompositeOperation = "source-over";
+    rings(front, true);
+    glow(0, 0, radius * 0.87, "#04051a", 0.96);
+    glow(0, 0, radius * 0.59, "#06051a", 0.94);
+    // Orbital sunrise follows camera angle.
+    const sun = sign * 0.62 - 0.21 * yaw;
+    const sx = sin(sun) * radius,
+      sy = -cos(sun) * radius;
+    ctx.globalCompositeOperation = "lighter";
+    glow(sx, sy, 0.55 * radius, p[1], 0.81);
+    ctx.translate(sx, sy);
+    ctx.rotate(sun);
+    ctx.scale(1, 0.11);
+    glow(0, 0, 0.68 * radius, p[2], 0.95);
+    glow(0, 0, 0.24 * radius, p[3], 1);
+    ctx.restore();
+  }
+
+  function bridge() {
+    const grad = ctx.createLinearGradient(w / 6, 0, (w * 5) / 6, 0);
+    grad.addColorStop(0, "#76fff6");
+    grad.addColorStop(0.25, "#20d7ff");
+    grad.addColorStop(0.5, "#8d9cff");
+    grad.addColorStop(0.72, "#b761ff");
+    grad.addColorStop(1, "#ffc6ff");
+    const direction = deck.dataset.stream === "inbound" ? -1 : 1;
+    const amplitude = r * min(zoom, 1.3);
+    const roll = pitch + yaw * 0.54 + clock * 0.22;
+    const wave = (u, f) => {
+      const phi = u * 2.7 * tau + f * 0.95 + roll;
+      const k = sin(u * Math.PI) * amplitude * (0.24 + 0.075 * f);
+      const dz = k * cos(phi);
+      return [w * (1 / 6 + (u * 2) / 3) + 0.2 * dz, cy + sin(phi) * k + f * amplitude * 0.03, dz];
+    };
+    ctx.save();
+    ctx.globalCompositeOperation = "lighter";
+    ctx.strokeStyle = grad;
+    for (let j = 0; j < 33; j++) {
+      const f = (j - 16) / 8;
+      ctx.beginPath();
+      for (let i = 0; i <= 110; i++) {
+        const [x, y] = wave(i / 110, f);
+        ctx.lineTo(x, y);
+      }
+      ctx.globalAlpha = j % 8 ? 0.16 : 0.67;
+      ctx.lineWidth = j % 8 ? 0.52 : 1.05;
+      ctx.stroke();
+    }
+    if (deck.dataset.stream && !motion.matches && steps.classList.contains("is-transmitting")) {
+      for (let j = 0; j < 7; j++) {
+        const t = ((performance.now() - transferStarted) / 1550 + j * 0.143) % 1;
+        for (let k = 0; k < 15; k++) {
+          const u = t - k * 0.004;
+          if (u < 0) break;
+          const [x, y, z] = wave(direction === 1 ? u : 1 - u, j * 0.57 - 1.7);
+          if (k === 0) glow(x, y, 13, direction === 1 ? "#3affff" : "#eaaaff", 0.86);
+          disc(x, y, 1.6 + z / (r * 2), "#eaffff", 1 - k / 15);
+        }
+      }
+    }
+    ctx.restore();
+  }
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    for (const [x, y, z] of stars) {
+      const u = (x * w + yaw * 29 * z + w) % w,
+        v = (y * h + pitch * 29 * z + h) % h;
+      dot(u, v, 0.5 + 1.26 * z, skyColor[Math.floor(4 * z)], 0.16 + 0.56 * z ** 3);
+    }
+    ctx.globalAlpha = 1;
+    bridge();
+    const inbound = webEndpoint.classList.contains("active");
+    planet(0, !inbound);
+    planet(1, inbound);
+  }
+  function tick(t) {
+    if (!inView || document.hidden || deck.hidden || !r) return;
+    if (!last || t - last >= 39) {
+      if (rotating && !pointers.size && last) clock += min(70, t - last) * 0.001;
+      last = t;
+      draw();
+    }
+    if (rotating || steps.classList.contains("is-transmitting")) frame = requestAnimationFrame(tick);
+  }
+  function update() {
+    cancelAnimationFrame(frame);
+    last = 0;
+    frame = requestAnimationFrame(tick);
+  }
+  function act(action) {
+    if (action === "spin") rotating = true;
+    if (action === "freeze") rotating = false;
+    if (action === "reset") {
+      yaw = pitch = clock = 0;
+      zoom = 1;
+    }
+    if (action === "zoomIn" || action === "zoomOut")
+      zoom = clamp(zoom + (action === "zoomIn" ? 0.16 : -0.16), 0.67, 1.65);
+    spin.setAttribute("aria-pressed", String(rotating));
+    spin.title = rotating ? "停止自转" : "开始自转";
+    canvas.dataset.view = [yaw, pitch, zoom].map((n) => n.toFixed(3)).join(",");
+    update();
+    return true;
+  }
+  spin.onclick = () => act(rotating ? "freeze" : "spin");
+  reset.onclick = () => act("reset");
+  motion.addEventListener("change", () => act(motion.matches ? "freeze" : "spin"));
+  canvas.onpointerdown = (e) => {
+    if (e.button !== 0) return;
+    canvas.setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId, [e.clientX, e.clientY]);
+  };
+  canvas.onpointermove = (e) => {
+    const old = pointers.get(e.pointerId);
+    if (!old) return;
+    if (pointers.size === 2) {
+      const other = [...pointers.entries()].find(([id]) => id !== e.pointerId)[1];
+      const distance = (x, y) => Math.hypot(x - other[0], y - other[1]);
+      zoom = clamp((zoom * distance(e.clientX, e.clientY)) / max(1, distance(...old)), 0.67, 1.65);
+    } else {
+      yaw = (yaw + (e.clientX - old[0]) * 0.012) % (2 * tau);
+      pitch = clamp(pitch + (e.clientY - old[1]) * 0.012, -1.5, 1.5);
+    }
+    pointers.set(e.pointerId, [e.clientX, e.clientY]);
+    act("drag");
+  };
+  canvas.onlostpointercapture = (e) => pointers.delete(e.pointerId);
+  canvas.addEventListener(
+    "wheel",
+    (e) => {
+      if (e.ctrlKey || e.metaKey) return;
+      e.preventDefault();
+      zoom = clamp(zoom * Math.exp(-e.deltaY * 0.0019), 0.67, 1.65);
+      act("wheel");
+    },
+    { passive: false },
+  );
+  canvas.ondblclick = reset.onclick;
+  new ResizeObserver(() => {
+    if (deck.hidden) return;
+    w = canvas.clientWidth;
+    h = canvas.clientHeight;
+    dpr = min(2, window.devicePixelRatio || 1);
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cy = h * 0.43;
+    r = min(w * 0.099, h * 0.315);
+    update();
+  }).observe(deck);
+  new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    update();
+  }).observe(deck);
+  act("reset");
+  return Object.assign(update, { act });
+}
+// end embedded space
+// start embedded intent
+// Offline, closed-set speech intent model. Train once from the bundled utterances.
+// No microphone, history, network or command execution is used here.
+const interpretIntent = (() => {
+  const corpus = {
+    play: '播放|放一遍|播一遍|开始|继续|播一下|接着放|继续播放|开始播放|开始回放|继续回放|继续刚才的讨论|往下播|自动播放|播放记录|play|continue|resume|start replay',
+    pause: '暂停|停|停止|停下|等一下|稍等|先停一下|暂停播放|暂停回放|停一下播放|停止播放|暂停一下|pause|stop|hold on',
+    next: '下一步|下个|下一条消息|下一个|播放下一步|下一条|下一页|下条消息|下条回复|下一段|下一轮|往下翻|往后走|看后一个|继续下一步|跳到下一步|next|next step|next message|go forward',
+    prev: '上一步|上个|上一条消息|上一个|上一条|上一页|上条消息|上条回复|上一段|上一轮|上轮|往上翻|退一步|往回走|回到上一条|看上一个|previous|back|go back|previous step',
+    first: '从头开始|从头开始播放|从头播放|从头回放|从头再播|回到开头|从头来|回到最开始|第一条消息|从头再来|回到起点|最前面|first|first step|start over|restart',
+    last: '最后一步|最后一条|最后一轮|跳到末尾|跳到结尾|看最后|最新|回到最新|跟上最新消息|最新一条|最新一条消息|跳到最后一步|last|last step|latest|go to end',
+    step: '第#步|第#条|第#段|第#个步骤|第#条消息|看第#步|回到第#步|跳到第#条|跳到第#步|切换到第#步|播放第#条|播放第#步|播放第#段|step #|go to step #|message #',
+    round: '第#轮|第#回合|第#轮讨论|看第#轮|重播第#轮|播放第#轮|跳到第#轮|回到第#轮|第#轮评审|round #|play round #|play the # round',
+    speed: '#倍|#倍速|#倍速度|调成#倍速|用#倍播放|播放速度#倍|开#倍速|切换到#倍|#倍速播放|# x|# x speed|play at # x|speed #',
+    gemini: 'gemini|只看gemini|只看gemini的回复|筛选gemini|切到gemini|只显示gemini|gemini说了什么|gemini怎么说|看gemini的回答|只看网页端|只看网页回复|show me only gemini|gemini only|show gemini replies|what did gemini say',
+    codex: 'codex|只看codex|只看codex的回复|筛选codex|切到codex|只显示codex|codex说了什么|codex怎么说|看codex的回答|只看本地操作|只看本地|show me only codex|codex only|show codex replies|what did codex say',
+    all: '全部|全部显示|显示所有|所有消息|显示全部回复|双方都看|两个都看|看完整对话|恢复全部|取消筛选|清除过滤|看所有步骤|显示所有记录|show all|show both|all messages|clear filter',
+    read: '朗读|开始读|开始朗读|读|读出来|读给我听|帮我念一下|念一遍|读一下当前内容|朗读当前消息|朗读这条消息|开始读这一条|念出这条回复|读这一段|把这条读出来|把这条读一下|把这段话读出来|语音播报|read|read aloud|read this|read this message|speak',
+    stopVoice: '结束对话|关闭连续对话|退出对话|结束语音对话|停止对话|停止朗读|停止语音|退出语音|暂停朗读|停读|安静|闭嘴|关掉朗读|关闭朗读|停止读|静音|关闭声音|把声音关掉|停止说话|停止播报|暂停语音播报|关掉语音|暂停语音|stop reading|mute|stop speaking|silence',
+    focus: '专注|专注阅读|专注模式|阅读模式|开启专注阅读|进入阅读模式|收起双星|隐藏动画|隐藏3d|关闭3d|收起星球|只看文字|只看正文|focus|reading mode|hide scene',
+    scene: '双星|显示双星|双星界面|返回双星画面|展开双星|打开3d|显示3d场景|恢复3d模式|恢复3d|打开立体视图|回到3d|显示动画|退出专注|退出专注阅读|退出专注模式|退出阅读模式|退出专注阅读模式|关闭专注阅读|关闭阅读模式|显示星球|恢复双星|show scene|show 3d|exit focus|show orbits',
+    reset: '复位|重置|视角复位|重置视角|还原视角|恢复默认视角|恢复视角|把视角恢复|回正|镜头归位|重置镜头|恢复初始位置|reset|reset view|reset camera',
+    spin: '旋转|旋转双星|继续旋转|转起来|转一圈|旋转起来|开始旋转|自动旋转|让双星转起来|让双星旋转|让星球转动|动起来|开始自转|spin|rotate|start spinning|spin the orbs',
+    freeze: '停止旋转|停下旋转|关掉旋转|暂停旋转|暂停转动|关闭动画|关掉自动旋转|停止自动旋转|关闭旋转|关闭自动旋转|停止转动|停止自转|暂停动画|固定视角|静止|定住|冻结画面|freeze|stop rotation|stop spinning|stop rotating',
+    zoomIn: '放大|放大一点|拉近|镜头拉近|放大画面|靠近一点|放大星球|放大双星|把双星拉近|近一点|zoom in|closer|move closer',
+    zoomOut: '缩小|缩小一点|拉远|镜头拉远|缩小画面|退远一点|缩小星球|缩小双星|把双星拉远|远一点|zoom out|further away|move away',
+    review: '评审|交叉评审|进入交叉评审|评审模式|切换到评审示例|设计评审|看评审回放|模型互评|双方互评|battle模式|review|cross review|design review',
+    ask: '问答|切换到问答|打开问答模式|进入问答示例|看问答演示|问答回放|提问模式|question mode|q and a|ask mode',
+    work: '协作|协作模式|看协作示例|切换到协作|协作回放|进入协作演示|一起工作|work|work mode|collaboration',
+    files: '文件往返|文件|文件模式|打开文件往返|看文件传输示例|切换到文件示例|文件传输|文件回放|files|file transfer|file demo',
+    help: '帮助|怎么用|玩法|怎么玩|能干什么|能做什么|有哪些指令|支持哪些命令|有哪些语音口令|我能说什么|给我提示|help|commands|what can i say',
+    status: '进度|现在在哪|现在到哪一步了|现在第几步|当前步骤|谁在说话|谁在发言|谁在讲|现在是谁|这是谁的回复|轮到谁了|播放到哪了|status|who is speaking|where are we',
+    summary: '总结|结论|最后的结论|最终结果|最后结果是什么|最终答案是什么|结论是什么|最后选了什么|最后怎么决定的|最终方案|最终结论是什么|最后的决定|summary|conclusion|what was decided',
+    unknown: '今天天气怎么样|播放新闻|播放音乐|播放视频|下载文件|打开网页|打开文件管理器|文件是啥|放大镜|下一个问题是什么|发消息给gemini|问问gemini|让codex写代码|播放下一首歌|我不确定|这是什么|你好|hello|play music|read this document|open file|run code|send to gemini'
+  };
+  // An explicit veto precedes classification. Never infer multiple operations.
+  const veto = /不|别|没|禁止|取消(?!筛选)|或者|和|还是|然后|接着再|同时|(?<!从头)再(?:播|看|读|放|转|切|暂停|跳)|播放暂停|放大缩小|缩小放大|上一步下一步|下一步上一步|并且|并(?:播|切|读|转|朗|停|跳|放|缩)|以及|之后|完了|如果|假如|能否取消|打开网站|发送|上传|转发|发给|下载|删除|执行|命令行|终端|脚本|代码|密码|音乐|歌曲|电影|视频|\b(?:no|not|never|don'?t|do not|or|then|and|send|upload|download|delete|execute|run|music|video|code)\b/i;
+  const reject = () => ({action: 'unknown', confidence: 0});
+  function normalize(s) {
+    return s.normalize('NFKC').trim().toLowerCase().replace(/[’‘]/g, "'")
+      .replace(/^(?:你好[,， ]*|麻烦(?:你)?|请问|请(?:你)?|帮我|给我|可以|能不能|能帮我|我想(?:要)?|能否|please\b|could you\b|can you\b|would you\b|\s)+/i, '')
+      .replace(/(?:一下子?|一点点|好吗|行吗|谢谢|可以吗|吧|呀|啊|呢|啦|吗|please\b|[。.?!！？，,\s])+$/i, '')
+      .replace(/(?:杰米尼|吉米尼|双子座|gemini)/g, ' gemini ').replace(/(?:科德克斯|扣得克斯|codex)/g, ' codex ')
+      .replace(/3\s*d\b|三维|三[滴弟迪]/g, '立体').replace(/q\s*(?:&|and)\s*a\b/g,'qa')
+      .replace(/\s+/g, ' ').trim();
+  }
+  function slots(s) {
+    const digits = '零一二三四五六七八九';
+    const names = {first:1, second:2, third:3, fourth:4, fifth:5};
+    const values = [];
+    s = s.replace(/(round|step|message) (one|two|three|four|five)\b/g, (_,kind,n) =>
+      kind + ' ' + ['','one','two','three','four','five'].indexOf(n))
+      .replace(/(?:正常速度|正常倍速|原速|标准速度)/g,'1倍').replace(/半速/g, '0.5倍').replace(/双倍/g,'2倍')
+      .replace(/(?:一点五|一倍半)(?:倍速?)?/g,'1.5倍').replace(/零点五|半(?=倍)/g,'0.5')
+      .replace(/两(?=[轮条步段倍])/g,'二')
+      .replace(/\d+(?:\.\d+)?|[零一二三四五六七八九十]+(?=(?:个步骤|轮|条|段|步|回合|倍))|\b(?:first|second|third|fourth|fifth)(?= (?:round|step|message)\b)/g, (raw, offset, source) => {
+        // “下一步”, “最后一条” and “哪一轮” are not numbered commands.
+        if (raw === '一' && source[offset - 1] !== '第' && source[offset + 1] !== '倍') return raw;
+        const [a,b] = raw.split('十');
+        let n = names[raw] ?? Number(raw);
+        if (Number.isNaN(n) && /^(?:[一二三四五六七八九]|[一二三四五六七八九]?十[一二三四五六七八九]?)$/.test(raw)) {
+          n = b === undefined ? digits.indexOf(raw)
+            : (a ? digits.indexOf(a) : 1) * 10 + (b ? digits.indexOf(b) : 0);
+        }
+        values.push(n);
+        return ' # ';
+      });
+    return {text:s.trim(), values};
+  }
+
+  // Sparse, L2-normalized TF-IDF. Han characters and Latin words share a
+  // token stream, so "只看 Gemini" and "只看Gemini" have identical features.
+  function features(s) {
+    const tokens = s.match(/[a-z]+|[\u3400-\u9fff]|#/g) || [];
+    const grams = [];
+    for (let size = 1; size <= 3; size++) {
+      for (let i = 0; i + size <= tokens.length; i++) grams.push(tokens.slice(i, i + size).join(' '));
+    }
+    return new Set(grams);
+  }
+  function train() {
+    const rows = [], df = new Map();
+    for (const [action, phrases] of Object.entries(corpus)) {
+      for (const phrase of phrases.split('|')) {
+        const grams = features(normalize(phrase));
+        if (!grams.size) continue;
+        rows.push({action, grams});
+        for (const g of grams) df.set(g, (df.get(g) || 0) + 1);
+      }
+    }
+    const idf = g => 1 + Math.log((rows.length + 1) / (1 + (df.get(g) || 0)));
+    function vector(grams) {
+      const weights = new Map();
+      let norm = 0;
+      for (const g of grams) {
+        const w = df.has(g) ? idf(g) : 3.5;
+        weights.set(g, w);
+        norm += w*w;
+      }
+      for (const [g,w] of weights) weights.set(g, w / Math.sqrt(norm));
+      return weights;
+    }
+    const examples = rows.map(({action, grams}) => ({action, weights:vector(grams)}));
+    return s => {
+      const grams = features(s);
+      const terms = [...grams].filter(g => !g.includes(' '));
+      if (terms.filter(t => df.has(t)).length < terms.length * .66) return reject();
+      const query = vector(grams);
+      const scores = new Map();
+      for (const {action, weights} of examples) {
+        let cosine = 0;
+        for (const [key, weight] of weights) cosine += weight * (query.get(key) || 0);
+        if (cosine > (scores.get(action) || 0)) scores.set(action, cosine);
+      }
+      const [[action,score=0]=[], [,other=0]=[]] = [...scores].sort((a,b) => b[1]-a[1]);
+      if (action === 'unknown' || score < .51 || score - other < .09) return reject();
+      return {action, confidence: Math.min(1, Math.round(score*1000) / 1000)};
+    };
+  }
+
+  let classify;
+  return input => {
+    if (typeof input !== 'string' || input.length > 100) return reject();
+    const s = normalize(input);
+    if (!s || s.length > 48 || veto.test(s) || /[^a-z0-9.\u3400-\u9fff\s]|\.(?!\d)/.test(s)) return reject();
+    const {text, values} = slots(s);
+    if (/^\.|[^0-9]\./.test(s) || values.length > 1 || (/gemini/.test(s) && /codex/.test(s))) return reject();
+    if (!classify) classify = train();
+    const result = classify(text);
+    const value = values[0];
+    if (/关掉|关闭|停止|退出|取消|暂停/.test(s) && !['stopVoice','freeze','scene','focus','pause','all'].includes(result.action)) return reject();
+    if (result.action === 'speed') {
+      if (![.5,1,1.5,2].includes(value) || !/倍|\bx\b|speed/.test(text)) return reject();
+    } else if (result.action === 'step' || result.action === 'round') {
+      if (!Number.isSafeInteger(value) || value < 1 || !/(步|轮|条|段|回合|step|message|round)/.test(text)) return reject();
+    } else if (values.length) return reject();
+    return values.length ? {...result, value} : result;
+  };
+})();
+// end embedded intent
+// start embedded voice
+// Embedded in the standalone replay. No network calls, microphone activation,
+// language pack installation or speech until an explicit action.
+function createVoice({ onText, onState, onError, confirmOnline = text => window.confirm(text) }) {
+  const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const synth = window.speechSynthesis;
+  const supported = typeof Recognition === "function";
+  const canSpeak = Boolean(synth?.getVoices && synth.speak && synth.cancel && window.SpeechSynthesisUtterance);
+  const lang = "zh-CN";
+  const noSpeech = "没有听清，请再说一次或输入文字。";
+  const noVoice = "未找到合适的本机音色，请先在系统中安装语音包。";
+  const onlineNotice = "本机中文识别不可用。允许浏览器使用可能联网的语音识别吗？" +
+    "开启麦克风后，说话内容可能会传给浏览器的语音服务。连续对话会多次识别。仅本页有效，取消后可直接打字。";
+  let onlineAllowed = false;
+  let failedLocal = false;
+  let active = null;
+
+  // Retire callbacks before aborting. Some engines synchronously fire onend
+  // during cancellation, others deliver stale results after a new turn starts.
+  function stop() {
+    const old = active;
+    if (!old) return;
+    active = null;
+    clearTimeout(old.timer);
+    old.cleanup?.();
+    try {
+      if (old.started) old.input?.abort();
+      if (old.output) synth.cancel();
+    } catch { /* the engine may already have stopped */ }
+    onState("idle");
+  }
+
+  function begin(state) {
+    stop();
+    const turn = { state };
+    active = turn;
+    onState(state);
+    return turn;
+  }
+
+  function fail(turn, text) {
+    if (active !== turn) return;
+    stop();
+    onError(text);
+  }
+
+  async function listen() {
+    if (document.hidden) return false;
+    if (!supported) {
+      onError("此浏览器不支持语音识别，请输入文字。");
+      return false;
+    }
+    const turn = begin("listening");
+    try {
+      const input = turn.input = new Recognition();
+      input.lang = lang;
+      input.continuous = false;
+      input.interimResults = false;
+      input.maxAlternatives = 1;
+      let local = !failedLocal && "processLocally" in input;
+      if (local && typeof Recognition.available === "function") {
+        try {
+          turn.timer = setTimeout(() => fail(turn, "检查本地语音服务超时，请重试。"), 6000);
+          local = await Recognition.available({ langs: [lang], processLocally: true }) === "available";
+        } catch {
+          local = false;
+        } finally {
+          clearTimeout(turn.timer);
+        }
+      }
+      if (active !== turn || document.hidden) return false;
+      if (local) {
+        input.processLocally = true;
+        local = input.processLocally === true;
+      }
+      if (!local && !onlineAllowed) {
+        const approved = await confirmOnline(onlineNotice);
+        if (active !== turn || document.hidden) return false;
+        if (approved !== true) {
+          fail(turn, "未开启联网识别，可以直接输入指令。");
+          return false;
+        }
+        onlineAllowed = true;
+      }
+      input.onresult = event => {
+        if (active !== turn || document.hidden) return;
+        const result = event.results[event.resultIndex ?? 0];
+        if (!result?.isFinal) return;
+        const text = result[0]?.transcript?.trim();
+        stop();
+        if (text) onText(text);
+        else onError(noSpeech);
+      };
+      input.onend = () => fail(turn, noSpeech);
+      input.onnomatch = input.onend;
+      input.onerror = event => {
+        if (active !== turn) return;
+        if (local && event.error === "language-not-supported") {
+          failedLocal = true;
+          fail(turn, "本机缺少中文识别包。再次点击麦克风可选择联网识别。");
+          return;
+        }
+        const message = {
+          "no-speech": noSpeech,
+          "not-allowed": "未获麦克风权限，请允许访问或输入文字。",
+          "service-not-allowed": "浏览器不允许使用语音服务，请输入文字。",
+          "audio-capture": "无法使用麦克风，请检查输入设备。",
+          "language-not-supported": "浏览器不支持中文识别，请输入文字。",
+          network: "语音识别服务连接失败，请重试或输入文字。"
+        };
+        fail(turn, message[event.error] || "语音识别中断，请再试一次。");
+      };
+      turn.timer = setTimeout(() => fail(turn, noSpeech), 20000);
+      turn.started = true;
+      input.start();
+      return true;
+    } catch {
+      fail(turn, "无法启动语音识别，请检查浏览器权限或输入文字。");
+      return false;
+    }
+  }
+
+  function speak(text) {
+    if (document.hidden || !text?.trim()) return false;
+    if (!canSpeak) {
+      onError("此浏览器不支持朗读。");
+      return false;
+    }
+    const turn = begin("speaking");
+    // Keep utterances short enough for engines with per-utterance limits.
+    const chunks = text.trim().match(/[^。！？!?\n]{1,96}[。！？!?\n]?|[。！？!?\n]{1,96}/gu)
+      .map(part => part.trim()).filter(Boolean);
+    let index = 0;
+    function next() {
+      if (active !== turn) return;
+      if (document.hidden || index === chunks.length) return stop();
+      try {
+        const utterance = new window.SpeechSynthesisUtterance(chunks[index++]);
+        utterance.voice = turn.voice;
+        utterance.lang = turn.voice.lang;
+        if (!utterance.voice?.localService) return fail(turn, noVoice);
+        turn.output = utterance;
+        utterance.onend = () => {
+          if (active !== turn || turn.output !== utterance) return;
+          turn.output = null;
+          clearTimeout(turn.timer);
+          next();
+        };
+        utterance.onerror = () => {
+          if (turn.output === utterance) fail(turn, "本机朗读中断，请重试。");
+        };
+        turn.timer = setTimeout(utterance.onerror, 60000);
+        synth.speak(utterance);
+      } catch {
+        fail(turn, "无法启动本机朗读。");
+      }
+    }
+    function chooseVoice() {
+      if (active !== turn || turn.voice) return;
+      try {
+        const voices = synth.getVoices().filter(voice => voice.localService === true);
+        const zh = voices.find(v => /^zh[-_]CN/i.test(v.lang)) ||
+          voices.find(v => /^(zh|cmn)([-_]|$)/i.test(v.lang));
+        const en = voices.find(v => /^en([-_]|$)/i.test(v.lang));
+        turn.voice = /\p{Script=Han}/u.test(text) ? zh : en || zh;
+        if (!turn.voice) return;
+        clearTimeout(turn.timer);
+        turn.cleanup();
+        next();
+      } catch {
+        fail(turn, noVoice);
+      }
+    }
+    // Some browsers populate the voice list only after the first call.
+    turn.cleanup = () => synth.removeEventListener?.("voiceschanged", chooseVoice);
+    turn.timer = setTimeout(() => fail(turn, noVoice), 1600);
+    synth.addEventListener?.("voiceschanged", chooseVoice);
+    chooseVoice();
+    return active === turn;
+  }
+
+  document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); });
+  window.addEventListener("pagehide", stop);
+  return { supported, canSpeak, listen, speak, stop, get state() { return active?.state || "idle"; } };
+}
+// end embedded voice
+// start embedded console
+// Shared by the text bar, the command samples and final speech transcripts.
+// The model has no access to executable code or to a host/browser bridge.
+const command = document.getElementById("command");
+const mic = document.getElementById("mic");
+const read = document.getElementById("read");
+const send = document.getElementById("send-command");
+const guide = document.getElementById("guide");
+const response = document.getElementById("response");
+const clearFilter = document.getElementById("clear-filter");
+let responseTimer;
+let filtered = null,
+  actor = null;
+function visibleFlow() {
+  return filtered || flows[currentMode];
+}
+function say(message, audible = false, spoken = message) {
+  clearTimeout(responseTimer);
+  response.textContent = message;
+  response.hidden = false;
+  responseTimer = setTimeout(() => (response.hidden = true), message.length > 24 ? 5800 : 3200);
+  if (audible) voice.speak(spoken);
+}
+const talk = document.getElementById("talk");
+const hangup = document.getElementById("hangup");
+let talking = false,
+  listenTimer,
+  deadline;
+function endConversation() {
+  clearTimeout(listenTimer);
+  clearTimeout(deadline);
+  talking = false;
+  hangup.hidden = true;
+  voice.stop();
+}
+function listenAgain() {
+  clearTimeout(listenTimer);
+  if (!talking || document.hidden) return;
+  listenTimer = setTimeout(() => {
+    if (talking && !document.hidden && voice.state === "idle") voice.listen();
+  }, 550);
+}
+const voice = createVoice({
+  onText: (text) => executeCommand(text, true),
+  onError: (message) => {
+    endConversation();
+    say(message);
+  },
+  onState(state) {
+    if (state === "idle") listenAgain();
+    mic.setAttribute("aria-pressed", String(state === "listening"));
+    mic.title = state === "listening" ? "停止听写" : "点击说一句";
+    read.setAttribute("aria-pressed", String(state === "speaking"));
+    read.title = state === "speaking" ? "停止朗读" : "朗读这一步";
+    command.placeholder =
+      state === "listening"
+        ? "正在听，请说一句…"
+        : state === "speaking"
+          ? "正在朗读，点喇叭停止"
+          : "试试「播放第二轮」";
+  },
+});
+
+talk.onclick = () => {
+  guide.close();
+  if (!voice.supported || !voice.canSpeak) {
+    say("当前浏览器不支持双向语音，可以直接输入指令。");
+    command.focus();
+    return;
+  }
+  talking = true;
+  hangup.hidden = false;
+  deadline = setTimeout(() => {
+    endConversation();
+    say("本次连续对话已结束");
+  }, 90000);
+  voice.listen();
+};
+hangup.onclick = () => {
+  endConversation();
+  say("连续对话已结束");
+};
+window.addEventListener("pagehide", endConversation);
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) endConversation();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") endConversation();
+});
+function applyFilter(site) {
+  const previous = visibleFlow()[currentStep];
+  const list = flows[currentMode];
+  const subset = site ? list.filter((s) => s.site === site) : null;
+  if (subset && !subset.length) return false;
+  stopPlayback();
+  actor = site;
+  filtered = subset;
+  clearFilter.hidden = !actor;
+  clearFilter.textContent = (site === web ? "Gemini" : hostName) + " ×";
+  clearFilter.setAttribute("aria-label", "恢复全部步骤");
+  rebuildTrack(Math.max(0, visibleFlow().indexOf(previous)));
+  return true;
+}
+function jump(index) {
+  stopPlayback();
+  selectStep(index, true);
+}
+function currentText() {
+  return stageBody.textContent || stageTitle.textContent;
+}
+function executeCommand(raw, audible = false) {
+  if (!audible && talking) endConversation();
+  voice.stop();
+  const text = raw.trim();
+  if (!text) return;
+  const { action, value } = interpretIntent(text.replace(/antigravity|安提格拉维蒂/gi, "Codex"));
+  const reply = (message, spoken = message) =>
+    say(audible ? "「" + text.slice(0, 28) + "」 " + message : message, audible, spoken);
+  const flow = visibleFlow();
+  const describe = () => visibleFlow()[currentStep].site + " · " + stageTitle.textContent;
+  switch (action) {
+    case "help":
+      endConversation();
+      stopPlayback();
+      guide.showModal();
+      return;
+    case "read":
+      stopPlayback();
+      voice.speak(currentText());
+      return;
+    case "stopVoice":
+      endConversation();
+      say("已停止语音");
+      return;
+    case "pause":
+      stopPlayback();
+      return reply("已暂停");
+    case "play":
+      if (playButton.disabled) return reply("当前只有一步");
+      if (playbackTimer === null) playButton.click();
+      return reply("正在播放");
+    case "first":
+    case "last":
+    case "next":
+    case "prev":
+    case "step": {
+      const i =
+        action === "first"
+          ? 0
+          : action === "last"
+            ? flow.length - 1
+            : action === "next"
+              ? currentStep + 1
+              : action === "prev"
+                ? currentStep - 1
+                : value - 1;
+      if (i < 0 || i >= flow.length) return reply(i < 0 ? "已经是第一步" : "当前只有 " + flow.length + " 步");
+      jump(i);
+      if (action === "first" && /播放|再播/.test(text) && !playButton.disabled) playButton.click();
+      return reply(describe());
+    }
+    case "round": {
+      // A round begins at a confirmed outgoing message, excluding preparation
+      // and local verification steps, which have no transfer edge.
+      const source = flows[currentMode];
+      const starts = source.filter((s) => s.site === local && s.edge);
+      if (!starts[value - 1]) return reply("当前记录有 " + starts.length + " 轮已发送的问题");
+      if (actor) applyFilter(null);
+      jump(source.indexOf(starts[value - 1]));
+      const playing = /(播|放|play)/i.test(text) && !nextButton.disabled;
+      if (playing) playButton.click();
+      return reply((playing ? "开始播放第" : "已跳到第") + value + " 轮");
+    }
+    case "speed":
+      rateIndex = rates.indexOf(value);
+      showSpeed();
+      return reply("已切换到 " + value + " 倍速");
+    case "all":
+      applyFilter(null);
+      return reply("显示全部步骤");
+    case "gemini":
+    case "codex": {
+      const name = action === "gemini" ? "Gemini" : hostName;
+      if (!applyFilter(action === "gemini" ? web : local)) return reply("还没有 " + name + " 的记录");
+      return reply(
+        "只看 " + name + " · " + visibleFlow().length + " 步",
+        /怎么说|说了什么|什么意见|what did/i.test(text) ? currentText() : "现在只看 " + name,
+      );
+    }
+    case "status":
+      return reply("第 " + (currentStep + 1) + " 步，共 " + flow.length + " 步 · " + describe());
+    case "summary": {
+      if (evidence?.state === "running") return reply("任务进行中，还没有最终结论");
+      if (evidence?.state === "blocked") return reply("任务受阻，最后一步记录了原因");
+      if (actor) applyFilter(null);
+      jump(visibleFlow().length - 1);
+      return reply(
+        currentMode === "review" ? "最终方案 · " + stageTitle.textContent : "已打开最后一步",
+        currentText(),
+      );
+    }
+    case "focus":
+    case "scene":
+      if (deck.hidden !== (action === "focus")) focusMode.click();
+      return reply(deck.hidden ? "已进入专注阅读" : "已显示双星");
+    case "spin":
+    case "freeze":
+    case "zoomIn":
+    case "zoomOut":
+    case "reset": {
+      if (deck.hidden) focusMode.click();
+      if (!updateScene.act(action)) return reply("此环境无法绘制 3D 场景");
+      return reply(
+        {
+          spin: "已开启自转",
+          freeze: "已固定视角",
+          zoomIn: "已拉近",
+          zoomOut: "已拉远",
+          reset: "视角已复位",
+        }[action],
+      );
+    }
+    case "ask":
+    case "work":
+    case "files":
+    case "review":
+      if (evidence) return reply("正在查看本地记录，不能切换到演示");
+      renderMode(action);
+      return reply("已打开" + document.querySelector('[data-mode="' + action + '"]').textContent + "示例");
+    default:
+      return reply("没听懂，试试「下一步」或「帮助」");
+  }
+}
+
+document.getElementById("command-form").onsubmit = (e) => {
+  e.preventDefault();
+  if (e.isComposing) return;
+  const text = command.value;
+  command.value = "";
+  send.hidden = true;
+  executeCommand(text);
+};
+command.oninput = () => (send.hidden = !command.value.trim());
+mic.onclick = () => {
+  if (talking || voice.state === "listening") {
+    endConversation();
+    return;
+  }
+  stopPlayback();
+  response.hidden = true;
+  if (!voice.supported) command.focus();
+  voice.listen();
+};
+read.onclick = () => executeCommand(voice.state === "speaking" ? "停止朗读" : "朗读");
+clearFilter.onclick = () => executeCommand("显示所有");
+document.getElementById("help").onclick = () => {
+  endConversation();
+  stopPlayback();
+  guide.showModal();
+};
+document.getElementById("dismiss").onclick = () => guide.close();
+for (const text of [
+  "播放第二轮",
+  "只看 Gemini 的回复",
+  "显示所有",
+  "最终结论是什么",
+  "现在到哪一步了",
+  "朗读当前消息",
+  "一点五倍速",
+  "下一步",
+  "专注阅读",
+  "显示双星",
+  "放大",
+  "缩小",
+  "停止旋转",
+  "转起来",
+  "重置视角",
+]) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = text;
+  button.onclick = () => {
+    guide.close();
+    executeCommand(text);
+  };
+  document.getElementById("samples").append(button);
+}
+// end embedded console
     const updateScene = createSignalScene();
     const focusMode = document.getElementById("focus-mode");
     const latest = document.getElementById("latest");
@@ -765,6 +1635,7 @@
     });
     latest.addEventListener("click", () => {
       stopPlayback();
+      if(actor) applyFilter(null);
       selectStep(flows.record.length - 1, true);
       stage.focus({preventScroll: true});
     });
@@ -839,11 +1710,12 @@
     }
 
     function selectStep(index, animate = false) {
-      const flow = flows[currentMode];
+      const flow = visibleFlow();
       const previousIndex = currentStep;
       const previousMarker = steps.children[previousIndex];
       const hadSelection = previousMarker?.classList.contains("active");
       const changed = currentStep !== index;
+      if (changed) voice.stop();
       currentStep = index;
       const step = flow[index];
       const fromWeb = step.site === web;
@@ -858,7 +1730,7 @@
       caption.textContent = step.edge || (fromWeb ? "网页操作" : "本地操作");
       caption.title = caption.textContent;
       caption.setAttribute("aria-label", step.edge
-        ? `${fromWeb ? "Gemini 发往 Codex" : "Codex 发往 Gemini"} ${step.edge}` : step.site);
+        ? `${fromWeb ? "Gemini 发往 "+hostName : hostName+" 发往 Gemini"} ${step.edge}` : step.site);
       if (hadSelection) {
         previousMarker.classList.remove("active");
         previousMarker.firstElementChild.setAttribute("aria-pressed", "false");
@@ -874,7 +1746,7 @@
       const hasMessage = typeof step.message === "string" && step.message.trim() !== "";
       stage.classList.toggle("web", fromWeb);
       const reviewing = currentMode === "review";
-      const role = step.edge ? (fromWeb ? "Gemini → Codex" : "Codex → Gemini") : step.site;
+      const role = step.edge ? (fromWeb ? "Gemini → "+hostName : hostName+" → Gemini") : step.site;
       stageLabel.textContent = role + (reviewing ? "　·　脱敏讨论摘要" : step.edge ? "　·　" + step.edge : "");
       stageTitle.textContent = reviewing ? step.heading : step.title;
       compare.hidden = !reviewing;
@@ -935,12 +1807,19 @@
 
     function renderMode(mode) {
       stopPlayback();
+      voice.stop();
       currentMode = mode;
+      filtered = actor = null;
+      clearFilter.hidden = true;
       modes.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.mode === mode)));
+      rebuildTrack(mode === "record" && evidence.live ? flows.record.length - 1 : 0);
+    }
+
+    function rebuildTrack(index) {
       steps.replaceChildren();
-      flows[mode].forEach(appendStep);
+      visibleFlow().forEach(appendStep);
       sizeTrack();
-      selectStep(mode === "record" && evidence.live ? flows.record.length - 1 : 0);
+      selectStep(index);
       stage.scrollTop = 0;
     }
 
@@ -963,13 +1842,16 @@
     });
     speed.addEventListener("click", () => {
       rateIndex = (rateIndex + 1) % rates.length;
+      showSpeed();
+    });
+    function showSpeed() {
       speed.textContent = rates[rateIndex] + "×";
       speed.setAttribute("aria-label", `播放速度 ${rates[rateIndex]} 倍`);
       if (playbackTimer !== null) schedulePlayback();
-    });
+    }
     document.addEventListener("keydown", event => {
       if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.isComposing ||
-          event.target === progress || !window.getSelection().isCollapsed) return;
+          event.target === progress || event.target === command || guide.open || !window.getSelection().isCollapsed) return;
       if (event.key === " " && !event.target.closest("button,summary")) playButton.click();
       else if (event.key === "ArrowLeft" && !previousButton.disabled) moveStep(-1);
       else if (event.key === "ArrowRight" && !nextButton.disabled) moveStep(1);
@@ -981,7 +1863,7 @@
         stopPlayback();
         return;
       }
-      if (currentStep === flows[currentMode].length - 1) selectStep(0);
+      if (currentStep === visibleFlow().length - 1) selectStep(0);
       playLabel.textContent = "暂停";
       playButton.setAttribute("aria-pressed", "true");
       schedulePlayback();
@@ -1012,21 +1894,26 @@
         hasDelta = delta === true;
       };
       function appendEvidence(additions, updated) {
-        const previousCount = evidence.steps.length;
+        const previousCount = visibleFlow().length;
         const selection = window.getSelection();
         const readingSelection = selection && !selection.isCollapsed && selection.containsNode(stage, true);
-        const isFollowing = currentStep === previousCount - 1 && playbackTimer === null && !readingSelection && !inspection.open;
+        const isFollowing = currentStep === previousCount - 1 && playbackTimer === null && !readingSelection && !inspection.open && voice.state === "idle";
         evidence.state = updated.state;
         evidence.status = updated.status;
         if (updated.pollVersion) evidence.pollVersion = true;
         for (const step of additions) evidence.steps.push(step);
         if (currentMode !== "record") return;
+        if (actor) {
+          additions = additions.filter(step => step.site === actor);
+          filtered.push(...additions);
+          if (!additions.length) { updateControls(filtered.length); return; }
+        }
         additions.forEach((step, index) => appendStep(step, previousCount + index));
         const alreadyOverflowing = steps.classList.contains("overflowing");
         sizeTrack();
-        if (isFollowing) selectStep(evidence.steps.length - 1, true);
+        if (isFollowing) selectStep(visibleFlow().length - 1, true);
         else {
-          updateControls(evidence.steps.length);
+          updateControls(visibleFlow().length);
           if (!alreadyOverflowing && steps.classList.contains("overflowing")) centerCurrentStep();
         }
       }

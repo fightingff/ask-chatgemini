@@ -23,6 +23,8 @@ test("offline demo, prompt choices, keyboard controls, languages and narrow view
   );
   const go = async (file) => page.goto(pathToFileURL(path.resolve(repo, "docs", file)).href);
   await go("index.html");
+  assert.equal(await page.locator(".ctas a.demo").getAttribute("href"), "flow.html");
+  assert.equal(await page.locator(".ctas a:not(.demo)").getAttribute("href"), "#install");
   await page.locator("button.primary").click();
   assert.match(await page.evaluate(() => window.pasted), /fightingff\/ask-chatgemini/);
   await page.locator(".choice").last().click();
@@ -55,7 +57,27 @@ test("offline demo, prompt choices, keyboard controls, languages and narrow view
       prompts.push(v);
     }
     assert.equal(new Set(prompts).size, 4);
+    await page.click("#recipes [data-host=antigravity]");
+    assert.equal(await page.locator("[data-host=antigravity][aria-pressed=true]").count(), 2);
+    assert.equal(await page.locator("#command").textContent(), "/ask-chatgemini");
+    await page.locator("[data-copy=task]").click();
+    assert.match(await page.evaluate(() => window.pasted), /^\/ask-chatgemini /);
+    await page.locator("button.primary").click();
+    const request = await page.evaluate(() => window.pasted);
+    assert.equal(request, await page.locator("#installtext").textContent());
+    assert.match(request, /python3 scripts\/install_antigravity\.py/);
+    assert.match(request, /v0\.3\.0/);
+    assert.match(request, /Chrome/);
+    assert.match(await page.locator("#browser-help").textContent(), /Settings → Browser/);
+    for (const width of [320, 390, 820, 1440]) {
+      await page.setViewportSize({ width, height: 840 });
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+    }
     await page.click("#lang");
+    assert.equal(await page.locator("#command").textContent(), "/ask-chatgemini");
+    await page.click("#install [data-host=codex]");
+    assert.equal(await page.locator("#command").textContent(), "$ask-chatgemini");
+    assert.equal(await page.locator("#app-guide").isVisible(), false);
   }
   await go("review.html");
   await page.locator(".option").first().press("Enter");

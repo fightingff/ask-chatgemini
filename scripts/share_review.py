@@ -21,6 +21,8 @@ def step_type(step):
     message = isinstance(step.get("message"), str) and bool(step["message"])
     if step.get("site") == SITES["codex"]:
         return ("codex", "Codex", "发送消息" if message else "本地操作")
+    if step.get("site") == SITES["antigravity"]:
+        return ("local", "Antigravity", "发送消息" if message else "本地操作")
     if step.get("site") == SITES["gemini"]:
         return ("gemini", "Gemini", "收到回复" if message else "网页操作")
     return ("other", "记录", "其他步骤")
@@ -66,7 +68,7 @@ header i{color:var(--mint);font-style:normal}
 h1{font-size:clamp(28px,5vw,44px);line-height:1.25;letter-spacing:-.025em;margin:38px 0 6px}
 small,p,footer{color:var(--muted);font-size:14px}
 p{margin:0 0 20px}
-.codex{--accent:var(--mint)}.gemini{--accent:var(--purple)}.other{--accent:var(--muted)}
+.codex,.local{--accent:var(--mint)}.gemini{--accent:var(--purple)}.other{--accent:var(--muted)}
 #focus{border:1px solid #494662;border-radius:22px;overflow:hidden;margin-bottom:24px;
   background:linear-gradient(120deg,#161a2c,#1e1931)}
 #focus>div,nav{padding:20px clamp(16px,4vw,32px)}
@@ -86,7 +88,7 @@ button:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
 ol{padding:0;margin:0;list-style:none}
 li{border-bottom:1px solid var(--line)}
 .step{text-align:left;width:100%;display:grid;gap:10px;align-items:center;
-  grid-template-columns:3em 6em auto 1fr;background:transparent;border:1px solid transparent;padding:13px 10px}
+  grid-template-columns:3em 7em auto 1fr;background:transparent;border:1px solid transparent;padding:13px 10px}
 .step[aria-current=step]{background:#1c1d31;border-left:3px solid var(--accent)}
 .step:disabled{opacity:1}.number{color:var(--muted)}
 .caption{color:#cfd4ea;overflow-wrap:anywhere}
@@ -152,7 +154,8 @@ byId('focus').hidden = false;
 """
 
 
-def replay(steps, captions):
+def replay(steps, captions, host=None):
+    label = "Antigravity" if host == "antigravity" else "Codex"
     rows = []
     for i, step in enumerate(steps, 1):
         color, actor, kind = step_type(step)
@@ -174,7 +177,7 @@ def replay(steps, captions):
 [hidden]{{display:none!important}}</style></head>
 <body><main>
 <header><strong><i>▰▰</i> ASK CHAT GEMINI</strong><span>离线回放</span></header>
-<h1>Codex × Gemini</h1>
+<h1>{label} × Gemini</h1>
 <p>共 {len(rows)} 个步骤 · {summary} · 未附原始对话或文件</p>
 <section id="focus" hidden aria-label="回放">
 <div aria-live="polite" aria-atomic="true"><div class="row">
@@ -201,7 +204,7 @@ def export(page, output, captions_path=None):
     if not isinstance(steps, list) or not steps or not all(isinstance(s, dict) for s in steps):
         raise ValueError("Expected a recording with at least one step.")
     captions = read_captions(captions_path, len(steps))
-    payload = replay(steps, captions).encode("utf-8")
+    payload = replay(steps, captions, data.get("host")).encode("utf-8")
     # Only create new files. Never replace the recording or an existing link.
     with open(output, "xb", opener=private_output) as target:
         target.write(payload)

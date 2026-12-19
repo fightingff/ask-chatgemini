@@ -4,15 +4,15 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#050711" />
-    <title>Ask Chat Gemini · 让 Codex 和 Gemini 互相挑刺</title>
+    <title>Ask Chat Gemini · 在 Codex 和 Antigravity 里用 Gemini 网页版</title>
     <meta
       name="description"
-      content="在 Codex 桌面端与 Gemini 网页版协作。两轮交叉评审、截图复查、同一对话追问、本地验证和脱敏回放。无需登录即可体验真实案例。"
+      content="在 Codex 或 Antigravity 发起 Gemini 网页版交叉评审。用语音或文字控制 3D 回放，体验真实设计讨论，无需登录。"
     />
-    <meta property="og:title" content="Ask Chat Gemini — Codex × Gemini" />
+    <meta property="og:title" content="Ask Chat Gemini · Gemini Web for Codex and Antigravity" />
     <meta
       property="og:description"
-      content="两位评审，一次对照。试试真实设计案例，再把这套工作流带进 Codex。"
+      content="在 3D 语音台回看真实设计讨论，把交叉评审带进 Codex 或 Antigravity。"
     />
     <meta property="og:image" content="https://fightingff.github.io/ask-chatgemini/site/preview.png" />
     <meta property="og:url" content="https://fightingff.github.io/ask-chatgemini/" />
@@ -56,8 +56,7 @@
         <a class="brand" href="./"><img src="mark.svg" alt="" />Ask Chat Gemini</a>
         <div class="menus">
           <a href="#review" data-en="Interactive demo">交互演示</a
-          ><a href="#recipes" data-en="Workflows">工作流</a
-          ><a href="#install" data-en="Install">安装指南</a>
+          ><a href="#recipes" data-en="Workflows">工作流</a><a href="#install" data-en="Install">安装指南</a>
         </div>
         <div class="aux">
           <button id="lang" aria-label="Switch language">
@@ -93,27 +92,33 @@
           </svg>
         </div>
         <div class="intro">
-          <a class="version" href="https://github.com/fightingff/ask-chatgemini/releases/tag/v0.2.1"
-            ><i></i>CODEX SKILL <em>/</em> v0.2.1 <svg><use href="#up" /></svg
+          <a class="version" href="https://github.com/fightingff/ask-chatgemini/releases/tag/v0.3.0"
+            ><i></i>AGENT SKILL <em>/</em> v0.3.0 <svg><use href="#up" /></svg
           ></a>
           <h1>
-            <span class="pair"
-              ><strong>Codex</strong><span class="cross">×</span><strong>Gemini</strong></span
+            <span class="pair"><strong>Codex</strong><span class="cross">×</span><strong>Gemini</strong></span
             ><span class="lead" data-en="Two takes. One decision.">让两个 AI 互相挑刺</span>
           </h1>
           <p
-            data-en="Get a second opinion from Gemini Web inside Codex. Challenge each answer, check the result locally and replay the exchange."
+            data-en="Review designs and code with Gemini Web. Gemini Web and Antigravity have separate base usage limits."
           >
-            在 Codex 里请 Gemini 一起看设计、审代码。<br />各自判断，带着反例追问，再由 Codex 本地验证。
+            在 Codex 或 Antigravity 里请 Gemini 网页版评审。<br />Gemini 网页版与 Antigravity 的基础额度分开算。
           </p>
           <div class="ctas">
-            <button class="pill primary" data-copy="install">
-              <svg><use href="#copy" /></svg><span data-en="Copy install prompt">复制安装指令</span>
-            </button>
-            <a class="pill demo" href="#review"
-              ><svg><use href="#play" /></svg><span data-en="Try the demo">体验交叉评审</span></a
-            >
+            <a class="pill primary demo" href="flow.html">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2 10v4m5-9v14m5-17v20m5-15v10m5-7v4" stroke-width="2.3" />
+              </svg>
+              <span data-en="Try 3D voice">玩转 3D 语音台</span>
+            </a>
+            <a class="pill" href="#install">
+              <span data-en="Install skill">安装技能</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6" /></svg>
+            </a>
           </div>
+          <span class="voice-tip" data-en="Type “play round two” or speak in Mandarin."
+            >试着说「播放第二轮」，也可以打字</span
+          >
         </div>
       </section>
       <div class="wrap">
@@ -162,14 +167,22 @@
         </section>
         <section id="recipes">
           <div class="kicker">01 &nbsp; / &nbsp; WORKFLOWS</div>
-          <h2 data-en="Start with a question.">从一句话开始协作</h2>
+          <div class="section-title">
+            <h2 data-en="Start with a question.">从一句话开始协作</h2>
+            <div class="hosts" role="group" aria-label="工作流 · Workflow app">
+              <button data-host="codex" aria-pressed="true">Codex</button>
+              <button data-host="antigravity" aria-pressed="false">Antigravity</button>
+            </div>
+          </div>
           <div class="deck">
             <div class="presets"></div>
             <div class="prompt">
-              <div class="minor"><span id="scenario"></span><span class="tiny">CODEX</span></div>
+              <div class="minor">
+                <span id="scenario"></span><span class="tiny" id="app-name">CODEX</span>
+              </div>
               <div class="editor">
                 <span class="caret">›</span>
-                <p><strong>$ask-chatgemini</strong> <span id="words"></span></p>
+                <p><strong id="command">$ask-chatgemini</strong> <span id="words"></span></p>
               </div>
               <div class="bottom">
                 <span id="requires"></span
@@ -182,34 +195,51 @@
         </section>
         <section id="install">
           <div class="kicker">02 &nbsp; / &nbsp; QUICK START</div>
-          <h2 data-en="Bring it into Codex.">在 Codex 里装好就能试</h2>
+          <div class="section-title">
+            <h2 data-en="Install the skill.">安装 Ask Chat Gemini</h2>
+            <div class="hosts" role="group" aria-label="安装 · Installation app">
+              <button data-host="codex" aria-pressed="true">Codex</button>
+              <button data-host="antigravity" aria-pressed="false">Antigravity</button>
+            </div>
+          </div>
           <div class="installbox">
             <div>
-              <h3 data-en="01　Send this prompt in Codex desktop">01　复制到 Codex 桌面端，发送安装请求</h3>
+              <h3 id="install-title"></h3>
               <p id="installtext"></p>
             </div>
-            <button class="small" data-copy="install">
+            <button class="small primary" data-copy="install">
               <svg><use href="#copy" /></svg><span data-en="Copy install prompt">复制安装指令</span>
             </button>
           </div>
           <div class="steps">
             <div>
-              <h3 data-en="02　Start a new chat">02　新对话里调用技能</h3>
-              <p
-                data-en="Restart Codex if the skill is missing. Type $ask-chatgemini or start with an offline replay."
-              >
-                安装完成后输入 $ask-chatgemini。未识别时重启 Codex。想先看看效果，可以选择离线复盘。
-              </p>
+              <h3 data-en="02　Invoke the skill">02　调用技能</h3>
+              <p id="invoke"></p>
             </div>
             <div>
-              <h3 data-en="03　Sign in for a live review">03　在线评审时登录 Gemini</h3>
-              <p
-                data-en="Use Gemini Web in the built-in browser. Each product meters usage separately under its own terms."
-              >
-                首次在线使用需在内置浏览器登录 Gemini 网页版。两端用量按各自产品规则计算。
-              </p>
+              <h3 data-en="03　Use the built-in browser">03　通过内置浏览器登录</h3>
+              <p id="browser-help"></p>
+              <a id="app-guide" href="https://antigravity.google/docs/browser/" hidden>
+                <span data-en="Check browser availability">查看内置浏览器支持范围</span> ↗
+              </a>
             </div>
           </div>
+          <details>
+            <summary data-en="Which quota does the review use?">网页和 Antigravity 怎么扣额度？</summary>
+            <p data-en="Gemini Web and Antigravity have separate base usage limits. The host still runs the browser agent and local tasks. Overage credits are separate from these base limits. Check your account settings.">
+              Gemini 网页版和 Antigravity 的基础使用限额分别计算。用 Antigravity 操作网页、整理上下文或执行任务，仍可能消耗它的额度。超额 AI 点数另计，具体看你的方案和设置。
+            </p>
+            <a href="https://support.google.com/googleone/answer/16287445" data-en="Google One usage rules ↗">查看 Google One 用量说明 ↗</a>
+          </details>
+          <details>
+            <summary data-en="How does voice control work?">语音能做什么？</summary>
+            <p
+              data-en="Tap the mic for a Mandarin command, or type a command in English or Chinese. A small local model interprets commands for this panel only. Speech recognition may need an online browser service with your consent. You can always use text."
+            >
+              在 3D
+              语音台点麦克风说一句「播放第二轮」或「朗读当前消息」，也能直接打字。本地小模型判断意图，指令只控制面板。语音识别可能需要你同意浏览器联网处理音频。无法使用麦克风时，文字指令仍然可用。
+            </p>
+          </details>
           <details>
             <summary data-en="What gets sent to Gemini?">什么内容会发到 Gemini？</summary>
             <p
@@ -222,10 +252,10 @@
           <details>
             <summary data-en="Do I need to log in for this demo?">网站会自动调用两个模型吗？</summary>
             <p
-              data-en="No. This site replays a prior design discussion. Your vote stays on this page. For a new review, install the skill in Codex desktop."
+              data-en="No. This site replays a prior design discussion. Your vote stays on this page. For a new review, install the skill in Codex or Antigravity."
             >
-              这里复盘的是一次已经发生的设计讨论，选择只在当前页面生效。实际发起新一轮评审需要安装技能并使用
-              Codex 桌面端。
+              这里复盘的是一次已经发生的设计讨论，选择只在当前页面生效。要发起新一轮评审，请在 Codex 或
+              Antigravity 中安装技能。
             </p>
           </details>
         </section>

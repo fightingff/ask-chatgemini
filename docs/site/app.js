@@ -3,11 +3,55 @@ const one = (s) => document.querySelector(s),
   all = (s) => [...document.querySelectorAll(s)];
 let english = new URLSearchParams(location.search).get("lang") === "en";
 const tr = (zh, en) => (english ? en : zh);
+let antigravity = new URLSearchParams(location.search).get("host") === "antigravity";
+const host = () => (antigravity ? "Antigravity" : "Codex");
+const command = () => (antigravity ? "/ask-chatgemini" : "$ask-chatgemini");
 const install = () =>
-  tr(
-    "用 $skill-installer 从 https://github.com/fightingff/ask-chatgemini 安装技能，分支 main，路径 .，安装名 ask-chatgemini。",
-    "Use $skill-installer to install https://github.com/fightingff/ask-chatgemini with --ref main --path . --name ask-chatgemini.",
+  antigravity
+    ? tr(
+        "从 https://github.com/fightingff/ask-chatgemini 下载 v0.3.0 源码，核对仓库、版本和安装脚本，在源码根目录运行 python3 scripts/install_antigravity.py。检查技能可用性，保留已有安装，不连接个人 Chrome。",
+        "Download the v0.3.0 source from https://github.com/fightingff/ask-chatgemini. Verify the repository, tag and installer, then run python3 scripts/install_antigravity.py in the source root. Check skill availability. Preserve existing installations and do not connect to my personal Chrome.",
+      )
+    : tr(
+        "用 $skill-installer 从 https://github.com/fightingff/ask-chatgemini 安装技能，版本 v0.3.0，路径 .，安装名 ask-chatgemini。",
+        "Use $skill-installer to install https://github.com/fightingff/ask-chatgemini with --ref v0.3.0 --path . --name ask-chatgemini.",
+      );
+function renderHost() {
+  all("[data-host]").forEach((b) =>
+    b.setAttribute("aria-pressed", String(b.dataset.host === host().toLowerCase())),
   );
+  one("#app-name").textContent = host().toUpperCase();
+  one("#command").textContent = command();
+  one("#install-title").textContent = antigravity
+    ? tr("01　复制到 Antigravity App 发送", "01　Send this prompt in Antigravity App")
+    : tr("01　复制到 Codex 桌面端发送", "01　Send this prompt in Codex desktop");
+  one("#installtext").textContent = install();
+  one("#invoke").textContent = antigravity
+    ? tr(
+        "在新对话中输入 /ask-chatgemini。未识别时检查 ~/.gemini/config/skills/ask-chatgemini/ 下是否有 SKILL.md。",
+        "Type /ask-chatgemini in a new chat. If it’s missing, check for SKILL.md in ~/.gemini/config/skills/ask-chatgemini/.",
+      )
+    : tr(
+        "新对话里输入 $ask-chatgemini。未识别时重启 Codex。可以先试试离线复盘。",
+        "Type $ask-chatgemini in a new chat. Restart Codex if the skill is missing. Try an offline replay first.",
+      );
+  one("#browser-help").textContent = antigravity
+    ? tr(
+        "个人账号的 App v2.30.0+ 正逐步开放内置浏览器代理。在 Settings → Browser 核对后登录 Gemini。若提示需要 Chrome，或使用 IDE、CLI，技能会给出可手动发送的提示词。",
+        "Built-in browser automation is rolling out to personal accounts in App v2.30.0+. Check Settings → Browser before signing in to Gemini. If Chrome is required, or you use the IDE or CLI, the skill provides a prompt to send manually.",
+      )
+    : tr(
+        "首次在线使用时在内置浏览器登录 Gemini 网页版。用量以各自产品页面为准。",
+        "Sign in to Gemini Web in the built-in browser for your first live review. Check each product for usage details.",
+      );
+  one("#app-guide").hidden = !antigravity;
+}
+for (const button of all("[data-host]")) {
+  button.onclick = () => {
+    antigravity = button.dataset.host === "antigravity";
+    renderHost();
+  };
+}
 const recipes = [
   [
     ["两轮交叉评审", "Cross-review"],
@@ -152,15 +196,15 @@ const text = all("[data-en]").map((n) => [n, n.innerHTML]);
 function render() {
   document.documentElement.lang = english ? "en" : "zh-CN";
   document.title = tr(
-    "Ask Chat Gemini · 让 Codex 和 Gemini 互相挑刺",
-    "Ask Chat Gemini · A second opinion in Codex",
+    "Ask Chat Gemini · 在 Codex 和 Antigravity 里用 Gemini 网页版",
+    "Ask Chat Gemini · Gemini Web for Codex and Antigravity",
   );
   text.forEach(([n, zh]) => {
     if (english) n.textContent = n.dataset.en;
     else n.innerHTML = zh;
   });
   one("#lang span").textContent = tr("EN", "中");
-  one("#installtext").textContent = install();
+  renderHost();
   all(".choice").forEach((b, i) => {
     b.querySelector(".gpus")?.remove();
     const g = document.createElement("div");
@@ -221,13 +265,14 @@ let toast;
 for (const b of all("[data-copy]"))
   b.onclick = async () => {
     const isInstall = b.dataset.copy === "install";
-    const message = isInstall ? install() : "$ask-chatgemini " + tr(...recipes[pick][2]);
+    const target = host();
+    const message = isInstall ? install() : command() + " " + tr(...recipes[pick][2]);
     try {
       await navigator.clipboard.writeText(message);
       clearTimeout(toast);
       one(".toast").textContent = tr(
-        "已复制，粘贴到 Codex 对话框发送",
-        "Copied. Paste into Codex to continue.",
+        "已复制，粘贴到 " + target + " 对话框发送",
+        "Copied. Paste into " + target + " to continue.",
       );
       one(".toast").classList.add("show");
       toast = setTimeout(() => one(".toast").classList.remove("show"), 3100);

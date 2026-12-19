@@ -15,7 +15,7 @@ import tempfile
 TEMPLATE = Path(__file__).resolve().parents[1] / "docs" / "flow.html"
 EVIDENCE_TAG = '<script type="application/json" id="run-evidence">'
 STEPS_PREFIX = b',"steps":[\n'
-SITES = {"codex": "Codex 本地", "gemini": "Gemini 网页"}
+SITES = {"codex": "Codex 本地", "antigravity": "Antigravity 本地", "gemini": "Gemini 网页"}
 STATUSES = {"running": "进行中", "done": "已完成", "blocked": "受阻"}
 IMAGE_TYPES = {"image/png", "image/jpeg", "image/webp", "image/gif"}
 MAX_PREVIEW_BYTES = 4 * 1024 * 1024
@@ -80,9 +80,16 @@ def lock_run(page):
         yield
 
 
+def default_host():
+    parents = Path(__file__).resolve().parents
+    if (Path.home() / ".gemini" / "config" / "skills" in parents or
+            any(parent.parts[-2:] == (".agents", "skills") for parent in parents)):
+        return "antigravity"
+    return "codex"
+
+
 def record(args):
     step = {
-        "site": SITES[args.site],
         "title": args.title,
         **{key: getattr(args, key) for key in ("action", "data", "check", "example", "edge")},
     }
@@ -101,6 +108,16 @@ def record(args):
             evidence = {"steps": []}
         if not isinstance(evidence, dict) or not isinstance(evidence.get("steps"), list):
             raise ValueError("Invalid steps in existing flow page")
+        local = args.site if args.site in ("codex", "antigravity") else None
+        requested = args.host or local
+        # No host field in recordings through v0.2.1. They were always Codex.
+        previous = evidence.get("host", "codex") if evidence["steps"] else None
+        host = previous or requested or default_host()
+        if host not in ("codex", "antigravity") or any(
+                value and value != host for value in (local, requested)):
+            raise ValueError("Recording host mismatch. Use a separate directory for each host.")
+        evidence["host"] = host
+        step["site"] = SITES["gemini" if args.site == "gemini" else host]
         evidence.update(status=STATUSES[args.status], live=True, state=args.status)
         evidence["steps"].append(step)
         write_evidence(args.page, evidence)
@@ -171,7 +188,8 @@ def write_local(path, *parts):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("page", type=Path, help="Path to flow.html in this run's directory")
-    parser.add_argument("site", choices=SITES)
+    parser.add_argument("site", choices=[*SITES, "local"])
+    parser.add_argument("--host", choices=("codex", "antigravity"), help="Host of the new recording")
     parser.add_argument("title")
     parser.add_argument("--status", choices=STATUSES, default="running")
     for key in ("action", "data", "check", "example", "edge"):
