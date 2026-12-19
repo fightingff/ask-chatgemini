@@ -59,3 +59,31 @@ test('extra details are readable without replacing the original message', async 
   await page.locator('#next').click();
   assert.equal(await page.locator('#inspection').getAttribute('open'), null);
 });
+
+test('reading mode keeps the selected message and leaves room for a longer reply', async t => {
+  const browser = await chromium.launch({executablePath: process.env.CHROME_BIN || undefined});
+  t.after(() => browser.close());
+  const page = await browser.newPage({viewport: {width: 390, height: 810}});
+  await page.goto(url);
+  const focus = page.locator('#focus-mode');
+  const stage = page.locator('#current-stage');
+  const deck = page.locator('#signal-deck');
+  await page.locator('#next').click();
+  const before = await stage.boundingBox();
+  const message = await page.locator('#stage-body').textContent();
+  await page.locator('#play').click();
+  await focus.click();
+  assert.ok(await deck.isHidden());
+  assert.equal(await page.locator('#play').getAttribute('aria-pressed'), 'false');
+  assert.equal(await page.locator('#stage-body').textContent(), message);
+  assert.ok((await stage.boundingBox()).height > before.height + 100);
+  await page.locator('#next').click();
+  await focus.click();
+  assert.ok(await deck.isVisible());
+  assert.equal(await deck.getAttribute('data-stream'), 'outbound');
+  assert.equal(await page.locator('#progress').inputValue(), '3');
+  assert.equal(await page.locator('#latest').isVisible(), false);
+  await page.locator('#progress').press('End');
+  assert.equal(await page.locator('#bridge-direction').isVisible(), false);
+  assert.equal(await page.locator('#steps.is-transmitting').count(), 0);
+});

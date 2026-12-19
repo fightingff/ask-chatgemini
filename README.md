@@ -53,7 +53,7 @@ A Codex desktop skill for second opinions from Gemini Web. Review screenshots, c
 
 [![交叉评审的信息流和回放控制](docs/site/flow.png)](https://fightingff.github.io/ask-chatgemini/flow.html)
 
-在信息流里检查发送、回复和本地验证。可以切换步骤、拖动进度、按空格暂停或调节倍速。若桌面端不支持打开本地文件，可从输出路径手动打开。在线任务遇到连接中断时，会优先核对原对话里的发送状态，避免重复提交。[信息流](references/flow-view.md) · [连接恢复](references/ui-reference.md#连接恢复)
+青色代表 Codex，紫色代表 Gemini。两端的光点沿消息方向移动。阅读长回复时点「专注阅读」收起动效，回看时点「最新」跳回当前进度。也可以拖动进度、按空格暂停或调节倍速。若桌面端不支持打开本地文件，可从输出路径手动打开。在线任务遇到连接中断时，会优先核对原对话里的发送状态，避免重复提交。[信息流](references/flow-view.md) · [连接恢复](references/ui-reference.md#连接恢复)
 
 ## 隐私和分享
 

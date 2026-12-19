@@ -1,13 +1,95 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>长线还是短线？ · Ask Chat Gemini</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f5f3ec;color:#101527;font:16px/1.65 system-ui,"PingFang SC",sans-serif}main{max-width:1040px;padding:24px clamp(18px,4vw,48px) 64px;margin:auto}
-header,footer{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font:700 14px/1.6 Menlo,monospace;padding:12px 0;border-bottom:2px solid}a,.eyebrow{color:#593ad4}h1{font-size:clamp(32px,5vw,60px);letter-spacing:-.04em;line-height:1.16;margin:34px 0 15px}h2{line-height:1.35;font-size:26px}p{margin:8px 0 20px}button{font:inherit;font-weight:650;cursor:pointer;border-radius:13px;padding:10px 20px;background:#593ad4;color:white;border:2px solid transparent}button:focus-visible,a:focus-visible{outline:3px solid #119479;outline-offset:4px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.option{background:#101520;padding:5px;overflow:hidden;transition:transform .16s}.option:hover{transform:translateY(-2px)}.option[aria-pressed=true]{background:#593ad4}.option svg{display:block;width:100%;height:auto}.option span{display:block;padding:6px}.meta{font-size:14px;color:#55566b;margin:12px 0}section{border-top:1px solid #c8c6bf;padding:4px 0 18px;margin-top:24px}article{padding:17px 20px;margin:10px 0;background:white;border-radius:15px}b{color:#593ad4}.sample{background:#101520;color:#f5f3ec;overflow-wrap:anywhere}pre{white-space:pre-wrap;font:16px/1.7 Menlo,monospace;margin:0 0 14px;user-select:all}.sample button{color:#101520;background:#5ffab6;font-size:14px;padding:7px 14px}footer{border-top:2px solid;border-bottom:0}.dim{color:#575375}summary{cursor:pointer;font-weight:650}[hidden]{display:none}@media(max-width:660px){.grid{grid-template-columns:1fr}main{padding-top:8px}h1{margin-top:22px}article{padding:14px}.option span{padding:2px}.meta{font-size:13px}}@media(prefers-reduced-motion:reduce){.option{transition:none}}
-</style><main><header><a href="https://github.com/fightingff/ask-chatgemini">ASK CHAT GEMINI ↗</a><span>交互复盘　01</span></header>
-<h1>哪一版能让你更快找到空闲卡？</h1>
-<p>绿色代表空闲。先选你想留下的那一版，再看 Gemini 和 Codex 各自的理由。</p>
-<div class="grid"><button class="option" aria-pressed="false" aria-controls="result"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 944 364" width="944" height="364"><rect x="0" y="0" width="944" height="364" rx="26" fill="#101520"/><rect x="27" y="24" width="438" height="151" rx="13" fill="#1c2432"/><rect x="27" y="32" width="9" height="135" rx="4" fill="#5ffab6"/><text x="53" y="69" font-family="Menlo" font-weight="700" font-size="34" fill="#5ffab6">GPU 00</text><text x="306" y="67" font-family="Menlo" font-weight="400" font-size="29" fill="#b0bbcf">39 °C</text><text x="53" y="113" font-family="PingFang SC" font-weight="600" font-size="26" fill="#bdc5d4">算力</text><text x="53" y="153" font-family="PingFang SC" font-weight="600" font-size="26" fill="#bdc5d4">显存</text><text x="352" y="113" font-family="Menlo" font-weight="600" font-size="27" fill="#eeeefe">9%</text><rect x="130" y="93" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="144" y="93" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="158" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="172" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="186" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="200" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="214" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="228" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="242" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="256" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="270" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="284" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="298" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="312" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="326" y="93" width="10" height="17" rx="1" fill="#3d485b"/><text x="352" y="153" font-family="Menlo" font-weight="600" font-size="27" fill="#eeeefe">10%</text><rect x="130" y="133" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="144" y="133" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="158" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="172" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="186" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="200" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="214" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="228" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="242" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="256" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="270" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="284" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="298" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="312" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="326" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="478" y="24" width="438" height="151" rx="13" fill="#1c2432"/><rect x="478" y="32" width="9" height="135" rx="4" fill="#5ffab6"/><text x="504" y="69" font-family="Menlo" font-weight="700" font-size="34" fill="#5ffab6">GPU 01</text><text x="757" y="67" font-family="Menlo" font-weight="400" font-size="29" fill="#b0bbcf">41 °C</text><text x="504" y="113" font-family="PingFang SC" font-weight="600" font-size="26" fill="#bdc5d4">算力</text><text x="504" y="153" font-family="PingFang SC" font-weight="600" font-size="26" fill="#bdc5d4">显存</text><text x="803" y="113" font-family="Menlo" font-weight="600" font-size="27" fill="#eeeefe">5%</text><rect x="581" y="93" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="595" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="609" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="623" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="637" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="651" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="665" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="679" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="693" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="707" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="721" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="735" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="749" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="763" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="777" y="93" width="10" height="17" rx="1" fill="#3d485b"/><text x="803" y="153" font-family="Menlo" font-weight="600" font-size="27" fill="#eeeefe">2%</text><rect x="581" y="133" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="595" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="609" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="623" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="637" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="651" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="665" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="679" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="693" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="707" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="721" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="735" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="749" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="763" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="777" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="27" y="189" width="438" height="151" rx="13" fill="#1c2432"/><rect x="27" y="197" width="9" height="135" rx="4" fill="#464c5f"/><text x="53" y="234" font-family="Menlo" font-weight="700" font-size="34" fill="#f9fbff">GPU 02</text><text x="306" y="232" font-family="Menlo" font-weight="400" font-size="29" fill="#b0bbcf">62 °C</text><text x="53" y="278" font-family="PingFang SC" font-weight="600" font-size="26" fill="#bdc5d4">算力</text><text x="53" y="318" font-family="PingFang SC" font-weight="600" font-size="26" fill="#bdc5d4">显存</text><text x="352" y="278" font-family="Menlo" font-weight="600" font-size="27" fill="#eeeefe">86%</text><rect x="130" y="258" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="144" y="258" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="158" y="258" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="172" y="258" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="186" y="258" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="200" y="258" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="214" y="258" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="228" y="258" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="242" y="258" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="256" y="258" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="270" y="258" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="284" y="258" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="298" y="258" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="312" y="258" width="10" height="17" rx="1" fill="#3d485b"/><rect x="326" y="258" width="10" height="17" rx="1" fill="#3d485b"/><text x="352" y="318" font-family="Menlo" font-weight="600" font-size="27" fill="#eeeefe">78%</text><rect x="130" y="298" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="144" y="298" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="158" y="298" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="172" y="298" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="186" y="298" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="200" y="298" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="214" y="298" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="228" y="298" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="242" y="298" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="256" y="298" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="270" y="298" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="284" y="298" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="298" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="312" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="326" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="478" y="189" width="438" height="151" rx="13" fill="#1c2432"/><rect x="478" y="197" width="9" height="135" rx="4" fill="#5ffab6"/><text x="504" y="234" font-family="Menlo" font-weight="700" font-size="34" fill="#5ffab6">GPU 03</text><text x="757" y="232" font-family="Menlo" font-weight="400" font-size="29" fill="#b0bbcf">42 °C</text><text x="504" y="278" font-family="PingFang SC" font-weight="600" font-size="26" fill="#bdc5d4">算力</text><text x="504" y="318" font-family="PingFang SC" font-weight="600" font-size="26" fill="#bdc5d4">显存</text><text x="803" y="278" font-family="Menlo" font-weight="600" font-size="27" fill="#eeeefe">2%</text><rect x="581" y="258" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="595" y="258" width="10" height="17" rx="1" fill="#3d485b"/><rect x="609" y="258" width="10" height="17" rx="1" fill="#3d485b"/><rect x="623" y="258" width="10" height="17" rx="1" fill="#3d485b"/><rect x="637" y="258" width="10" height="17" rx="1" fill="#3d485b"/><rect x="651" y="258" width="10" height="17" rx="1" fill="#3d485b"/><rect x="665" y="258" width="10" height="17" rx="1" fill="#3d485b"/><rect x="679" y="258" width="10" height="17" rx="1" fill="#3d485b"/><rect x="693" y="258" width="10" height="17" rx="1" fill="#3d485b"/><rect x="707" y="258" width="10" height="17" rx="1" fill="#3d485b"/><rect x="721" y="258" width="10" height="17" rx="1" fill="#3d485b"/><rect x="735" y="258" width="10" height="17" rx="1" fill="#3d485b"/><rect x="749" y="258" width="10" height="17" rx="1" fill="#3d485b"/><rect x="763" y="258" width="10" height="17" rx="1" fill="#3d485b"/><rect x="777" y="258" width="10" height="17" rx="1" fill="#3d485b"/><text x="803" y="318" font-family="Menlo" font-weight="600" font-size="27" fill="#eeeefe">9%</text><rect x="581" y="298" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="595" y="298" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="609" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="623" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="637" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="651" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="665" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="679" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="693" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="707" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="721" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="735" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="749" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="763" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="777" y="298" width="10" height="17" rx="1" fill="#3d485b"/></svg><span>A　整条亮起</span></button><button class="option" aria-pressed="false" aria-controls="result"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 944 364" width="944" height="364"><rect x="0" y="0" width="944" height="364" rx="26" fill="#101520"/><rect x="27" y="24" width="438" height="151" rx="13" fill="#1c2432"/><rect x="27" y="32" width="9" height="77" rx="4" fill="#5ffab6"/><text x="53" y="69" font-family="Menlo" font-weight="700" font-size="34" fill="#5ffab6">GPU 00</text><text x="306" y="67" font-family="Menlo" font-weight="400" font-size="29" fill="#b0bbcf">39 °C</text><text x="53" y="113" font-family="PingFang SC" font-weight="600" font-size="26" fill="#bdc5d4">算力</text><text x="53" y="153" font-family="PingFang SC" font-weight="600" font-size="26" fill="#bdc5d4">显存</text><text x="352" y="113" font-family="Menlo" font-weight="600" font-size="27" fill="#eeeefe">9%</text><rect x="130" y="93" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="144" y="93" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="158" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="172" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="186" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="200" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="214" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="228" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="242" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="256" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="270" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="284" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="298" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="312" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="326" y="93" width="10" height="17" rx="1" fill="#3d485b"/><text x="352" y="153" font-family="Menlo" font-weight="600" font-size="27" fill="#eeeefe">10%</text><rect x="130" y="133" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="144" y="133" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="158" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="172" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="186" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="200" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="214" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="228" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="242" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="256" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="270" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="284" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="298" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="312" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="326" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="478" y="24" width="438" height="151" rx="13" fill="#1c2432"/><rect x="478" y="32" width="9" height="77" rx="4" fill="#5ffab6"/><text x="504" y="69" font-family="Menlo" font-weight="700" font-size="34" fill="#5ffab6">GPU 01</text><text x="757" y="67" font-family="Menlo" font-weight="400" font-size="29" fill="#b0bbcf">41 °C</text><text x="504" y="113" font-family="PingFang SC" font-weight="600" font-size="26" fill="#bdc5d4">算力</text><text x="504" y="153" font-family="PingFang SC" font-weight="600" font-size="26" fill="#bdc5d4">显存</text><text x="803" y="113" font-family="Menlo" font-weight="600" font-size="27" fill="#eeeefe">5%</text><rect x="581" y="93" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="595" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="609" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="623" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="637" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="651" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="665" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="679" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="693" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="707" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="721" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="735" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="749" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="763" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="777" y="93" width="10" height="17" rx="1" fill="#3d485b"/><text x="803" y="153" font-family="Menlo" font-weight="600" font-size="27" fill="#eeeefe">2%</text><rect x="581" y="133" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="595" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="609" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="623" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="637" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="651" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="665" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="679" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="693" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="707" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="721" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="735" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="749" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="763" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="777" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="27" y="189" width="438" height="151" rx="13" fill="#1c2432"/><rect x="27" y="197" width="9" height="135" rx="4" fill="#464c5f"/><text x="53" y="234" font-family="Menlo" font-weight="700" font-size="34" fill="#f9fbff">GPU 02</text><text x="306" y="232" font-family="Menlo" font-weight="400" font-size="29" fill="#b0bbcf">62 °C</text><text x="53" y="278" font-family="PingFang SC" font-weight="600" font-size="26" fill="#bdc5d4">算力</text><text x="53" y="318" font-family="PingFang SC" font-weight="600" font-size="26" fill="#bdc5d4">显存</text><text x="352" y="278" font-family="Menlo" font-weight="600" font-size="27" fill="#eeeefe">86%</text><rect x="130" y="258" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="144" y="258" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="158" y="258" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="172" y="258" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="186" y="258" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="200" y="258" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="214" y="258" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="228" y="258" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="242" y="258" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="256" y="258" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="270" y="258" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="284" y="258" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="298" y="258" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="312" y="258" width="10" height="17" rx="1" fill="#3d485b"/><rect x="326" y="258" width="10" height="17" rx="1" fill="#3d485b"/><text x="352" y="318" font-family="Menlo" font-weight="600" font-size="27" fill="#eeeefe">78%</text><rect x="130" y="298" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="144" y="298" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="158" y="298" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="172" y="298" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="186" y="298" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="200" y="298" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="214" y="298" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="228" y="298" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="242" y="298" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="256" y="298" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="270" y="298" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="284" y="298" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="298" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="312" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="326" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="478" y="189" width="438" height="151" rx="13" fill="#1c2432"/><rect x="478" y="197" width="9" height="77" rx="4" fill="#5ffab6"/><text x="504" y="234" font-family="Menlo" font-weight="700" font-size="34" fill="#5ffab6">GPU 03</text><text x="757" y="232" font-family="Menlo" font-weight="400" font-size="29" fill="#b0bbcf">42 °C</text><text x="504" y="278" font-family="PingFang SC" font-weight="600" font-size="26" fill="#bdc5d4">算力</text><text x="504" y="318" font-family="PingFang SC" font-weight="600" font-size="26" fill="#bdc5d4">显存</text><text x="803" y="278" font-family="Menlo" font-weight="600" font-size="27" fill="#eeeefe">2%</text><rect x="581" y="258" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="595" y="258" width="10" height="17" rx="1" fill="#3d485b"/><rect x="609" y="258" width="10" height="17" rx="1" fill="#3d485b"/><rect x="623" y="258" width="10" height="17" rx="1" fill="#3d485b"/><rect x="637" y="258" width="10" height="17" rx="1" fill="#3d485b"/><rect x="651" y="258" width="10" height="17" rx="1" fill="#3d485b"/><rect x="665" y="258" width="10" height="17" rx="1" fill="#3d485b"/><rect x="679" y="258" width="10" height="17" rx="1" fill="#3d485b"/><rect x="693" y="258" width="10" height="17" rx="1" fill="#3d485b"/><rect x="707" y="258" width="10" height="17" rx="1" fill="#3d485b"/><rect x="721" y="258" width="10" height="17" rx="1" fill="#3d485b"/><rect x="735" y="258" width="10" height="17" rx="1" fill="#3d485b"/><rect x="749" y="258" width="10" height="17" rx="1" fill="#3d485b"/><rect x="763" y="258" width="10" height="17" rx="1" fill="#3d485b"/><rect x="777" y="258" width="10" height="17" rx="1" fill="#3d485b"/><text x="803" y="318" font-family="Menlo" font-weight="600" font-size="27" fill="#eeeefe">9%</text><rect x="581" y="298" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="595" y="298" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="609" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="623" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="637" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="651" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="665" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="679" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="693" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="707" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="721" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="735" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="749" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="763" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="777" y="298" width="10" height="17" rx="1" fill="#3d485b"/></svg><span>B　只亮两格</span></button></div>
-<p class="meta">根据真实评审重绘的匿名示意图。选择只在本页显示，无需账号，不上传任何内容。</p>
+:root {
+  color-scheme: dark;
+  --bg: #05070e;
+  --ink: #f4f6ff;
+  --muted: #a5afc6;
+  --line: #ffffff21;
+  --aqua: #68f3e2;
+  --purple: #bf98ff;
+  --mono: ui-monospace, Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.7 system-ui, "PingFang SC", sans-serif; }
+[hidden] { display: none !important; }
+main { max-width: 1110px; padding: 0 clamp(17px, 4vw, 48px) 40px; margin: auto; }
+header, footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; padding: 20px 0; }
+header { color: var(--muted); }
+header a { display: flex; align-items: center; gap: 9px; font-size: 19px; letter-spacing: -.6px; font-weight: 700; color: var(--ink); }
+header a::before { width: 34px; height: 34px; content: ""; background: url("data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNDggNDgiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiA8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImEiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2I3ZmZmOCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzI3ZDllYyIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJiIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiM3NjY1ZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlZGI1ZmYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KIDxnIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iNC4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiPgogPHBhdGggc3Ryb2tlPSJ1cmwoI2IpIiBkPSJNMjUgMTJjNC01IDEwLTUgMTQtMSA1IDUgNCAxMSAwIDE1TDI3IDM4Yy01IDUtMTEgMy0xNC0xLTQtNC0zLTEwIDEtMTRsMTEtMTFaIi8+CiA8cGF0aCBzdHJva2U9InVybCgjYSkiIGQ9Ik0yMyAzNmMtNCA1LTEwIDUtMTQgMS01LTUtNC0xMSAwLTE1TDIxIDEwYzUtNSAxMS0zIDE0IDEgNCA0IDMgMTAtMSAxNEwyMyAzNloiIHRyYW5zZm9ybT0icm90YXRlKDkwIDI0IDI0KSIvPgogPHBhdGggc3Ryb2tlPSIjYjA5YWZmIiBkPSJtMTQgMjMgMTAtMTAiLz4KIDwvZz4KPC9zdmc+Cg==") center / contain no-repeat; }
+a { color: var(--aqua); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.hero { text-align: center; position: relative; padding: 26px 0 40px; }
+#universe { position: absolute; left: 50%; transform: translateX(-50%); top: -72px; width: 100vw; height: calc(100% + 140px); z-index: -1; mask-image: linear-gradient(transparent 4%,black 24% 78%,transparent); }
+html { overflow-x: clip; }
+.kicker { font: 600 12px/1.5 var(--mono); text-transform: uppercase; letter-spacing: .14em; color: var(--aqua); }
+h1 { margin: 14px 0 16px; font-size: clamp(34px, 4.5vw, 62px); line-height: 1.2; letter-spacing: -.035em; }
+h1 strong { color: transparent; background: linear-gradient(100deg, var(--aqua), #acc9ff 50%, var(--purple)); background-clip: text; }
+.hero p { font-size: 16px; margin: 0; color: #c4cbe0; text-wrap: balance; }
+h2 { font-size: clamp(24px,3vw,35px); line-height: 1.4; letter-spacing: -.035em; margin: 0 0 14px; }
+p { margin: 10px 0 20px; color: #c3cbe0; }
+.grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
+button { border: 0; cursor: pointer; color: inherit; font: inherit; }
+button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--aqua); outline-offset: 4px; }
+.option {
+  --accent: var(--aqua); position: relative; padding: 10px; border-radius: 20px;
+  background: linear-gradient(140deg,color-mix(in srgb,var(--accent) 7%,transparent),transparent 80%), #0f1321;
+  border: 1px solid color-mix(in srgb,var(--accent) 26%,transparent);
+  transition: transform .2s, border-color .2s, box-shadow .2s;
+}
+.option:last-child { --accent: var(--purple); }
+.option:hover, .option[aria-pressed=true] { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 6px 28px color-mix(in srgb,var(--accent) 12%,transparent); }
+.option svg { display: block; width: 100%; height: auto; }
+.option span { text-align: left; padding: 12px 13px 5px; display: flex; align-items: center; gap: 13px; font-weight: 650; }
+.option span b { font: bold 16px var(--mono); color: var(--accent); }
+.option span::after { content: ""; width: 15px; height: 15px; border-radius: 50%; border: 1px solid var(--accent); margin-left: auto; }
+.option[aria-pressed=true] span::after { background: var(--accent); box-shadow: inset 0 0 0 3px #101524; }
+.meta, footer { font-size: 14px; color: var(--muted); }
+.grid + p { text-align: center; margin: 16px 0 0; }
+section,footer { border-top: 1px solid var(--line); margin-top: 38px; padding-top: 34px; }
+#answer:focus { outline: none; }
+article { padding: 20px 24px; margin: 12px 0; background: #101420; border: 1px solid var(--line); border-radius: 16px; color: #d6def0; }
+#result article { --role: var(--purple); background: linear-gradient(105deg,color-mix(in srgb,var(--role) 7%,transparent),transparent),#0e111c; }
+#result article:nth-of-type(2) { --role: var(--aqua); }
+#result b { color: var(--role); display: inline-block; margin-bottom: 4px; }
+details { margin-top: 24px; }
+summary { cursor: pointer; font-weight: 650; }
+summary::marker { color: var(--purple); }
+.sample { overflow-wrap: anywhere; }
+pre { white-space: pre-wrap; font: 15px/1.8 var(--mono); margin: 0 0 16px; user-select: all; }
+.sample button { color: #0b1021; background: var(--aqua); border-radius: 30px; font-size: 14px; font-weight: 650; padding: 9px 17px; }
+details:last-of-type button { background: var(--purple); }
+.sample button:hover { filter: brightness(1.1); }
+@media(max-width: 680px) {
+  .grid { grid-template-columns: 1fr; gap: 12px; }
+  header, footer { font-size: 12px; padding: 14px 0; }
+  header a { font-size: 16px; gap: 6px; }
+  header a::before { width: 27px; height: 27px; }
+  .hero { padding: 14px 0 19px; }
+  #universe { top: -45px; height: calc(100% + 80px); mask-image: linear-gradient(transparent,black 22% 46%,#0003 70%,transparent); }
+  h1 { font-size: clamp(28px, 8vw, 36px); margin: 10px 0; }
+  .hero p { font-size: 14px; text-shadow: 0 0 3px var(--bg), 0 0 5px var(--bg), 0 0 9px var(--bg); }
+  .kicker { font-size: 10px; }
+  article { padding: 15px; }
+  .option { border-radius: 16px; padding: 6px; }
+  .option span { font-size: 15px; padding: 6px 10px; }
+  .meta { font-size: 13px; }
+  .grid + p { margin-top: 12px; }
+  pre { font-size: 14px; }
+  section { padding-top: 24px; margin-top: 26px; }
+}
+@media(prefers-reduced-motion: reduce) { .option { transition: none; } }
+</style><main><header><a href="https://github.com/fightingff/ask-chatgemini">Ask Chat Gemini</a><span>离线评审示例</span></header>
+<div class="hero">
+<canvas id="universe" aria-hidden="true"></canvas>
+<span class="kicker">Codex × Gemini</span>
+<h1>哪一版能让你<br><strong>更快找到空闲卡？</strong></h1>
+<p>绿色代表空闲。先选一版，再看两个模型的理由。</p>
+</div>
+<div class="grid"><button class="option" aria-pressed="false" aria-controls="result"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 944 364" width="944" height="364"><rect x="0" y="0" width="944" height="364" rx="26" fill="#101520"/><rect x="27" y="24" width="438" height="151" rx="13" fill="#1c2432"/><rect x="27" y="32" width="9" height="135" rx="4" fill="#5ffab6"/><text x="53" y="69" font-family="Menlo" font-weight="700" font-size="34" fill="#5ffab6">GPU 00</text><text x="306" y="67" font-family="Menlo" font-weight="400" font-size="29" fill="#b0bbcf">39 °C</text><text x="53" y="113" font-family="PingFang SC" font-weight="600" font-size="26" fill="#bdc5d4">算力</text><text x="53" y="153" font-family="PingFang SC" font-weight="600" font-size="26" fill="#bdc5d4">显存</text><text x="352" y="113" font-family="Menlo" font-weight="600" font-size="27" fill="#eeeefe">9%</text><rect x="130" y="93" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="144" y="93" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="158" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="172" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="186" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="200" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="214" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="228" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="242" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="256" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="270" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="284" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="298" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="312" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="326" y="93" width="10" height="17" rx="1" fill="#3d485b"/><text x="352" y="153" font-family="Menlo" font-weight="600" font-size="27" fill="#eeeefe">10%</text><rect x="130" y="133" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="144" y="133" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="158" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="172" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="186" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="200" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="214" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="228" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="242" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="256" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="270" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="284" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="298" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="312" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="326" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="478" y="24" width="438" height="151" rx="13" fill="#1c2432"/><rect x="478" y="32" width="9" height="135" rx="4" fill="#5ffab6"/><text x="504" y="69" font-family="Menlo" font-weight="700" font-size="34" fill="#5ffab6">GPU 01</text><text x="757" y="67" font-family="Menlo" font-weight="400" font-size="29" fill="#b0bbcf">41 °C</text><text x="504" y="113" font-family="PingFang SC" font-weight="600" font-size="26" fill="#bdc5d4">算力</text><text x="504" y="153" font-family="PingFang SC" font-weight="600" font-size="26" fill="#bdc5d4">显存</text><text x="803" y="113" font-family="Menlo" font-weight="600" font-size="27" fill="#eeeefe">5%</text><rect x="581" y="93" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="595" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="609" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="623" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="637" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="651" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="665" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="679" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="693" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="707" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="721" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="735" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="749" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="763" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="777" y="93" width="10" height="17" rx="1" fill="#3d485b"/><text x="803" y="153" font-family="Menlo" font-weight="600" font-size="27" fill="#eeeefe">2%</text><rect x="581" y="133" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="595" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="609" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="623" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="637" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="651" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="665" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="679" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="693" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="707" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="721" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="735" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="749" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="763" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="777" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="27" y="189" width="438" height="151" rx="13" fill="#1c2432"/><rect x="27" y="197" width="9" height="135" rx="4" fill="#464c5f"/><text x="53" y="234" font-family="Menlo" font-weight="700" font-size="34" fill="#f9fbff">GPU 02</text><text x="306" y="232" font-family="Menlo" font-weight="400" font-size="29" fill="#b0bbcf">62 °C</text><text x="53" y="278" font-family="PingFang SC" font-weight="600" font-size="26" fill="#bdc5d4">算力</text><text x="53" y="318" font-family="PingFang SC" font-weight="600" font-size="26" fill="#bdc5d4">显存</text><text x="352" y="278" font-family="Menlo" font-weight="600" font-size="27" fill="#eeeefe">86%</text><rect x="130" y="258" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="144" y="258" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="158" y="258" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="172" y="258" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="186" y="258" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="200" y="258" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="214" y="258" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="228" y="258" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="242" y="258" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="256" y="258" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="270" y="258" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="284" y="258" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="298" y="258" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="312" y="258" width="10" height="17" rx="1" fill="#3d485b"/><rect x="326" y="258" width="10" height="17" rx="1" fill="#3d485b"/><text x="352" y="318" font-family="Menlo" font-weight="600" font-size="27" fill="#eeeefe">78%</text><rect x="130" y="298" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="144" y="298" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="158" y="298" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="172" y="298" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="186" y="298" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="200" y="298" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="214" y="298" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="228" y="298" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="242" y="298" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="256" y="298" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="270" y="298" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="284" y="298" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="298" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="312" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="326" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="478" y="189" width="438" height="151" rx="13" fill="#1c2432"/><rect x="478" y="197" width="9" height="135" rx="4" fill="#5ffab6"/><text x="504" y="234" font-family="Menlo" font-weight="700" font-size="34" fill="#5ffab6">GPU 03</text><text x="757" y="232" font-family="Menlo" font-weight="400" font-size="29" fill="#b0bbcf">42 °C</text><text x="504" y="278" font-family="PingFang SC" font-weight="600" font-size="26" fill="#bdc5d4">算力</text><text x="504" y="318" font-family="PingFang SC" font-weight="600" font-size="26" fill="#bdc5d4">显存</text><text x="803" y="278" font-family="Menlo" font-weight="600" font-size="27" fill="#eeeefe">2%</text><rect x="581" y="258" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="595" y="258" width="10" height="17" rx="1" fill="#3d485b"/><rect x="609" y="258" width="10" height="17" rx="1" fill="#3d485b"/><rect x="623" y="258" width="10" height="17" rx="1" fill="#3d485b"/><rect x="637" y="258" width="10" height="17" rx="1" fill="#3d485b"/><rect x="651" y="258" width="10" height="17" rx="1" fill="#3d485b"/><rect x="665" y="258" width="10" height="17" rx="1" fill="#3d485b"/><rect x="679" y="258" width="10" height="17" rx="1" fill="#3d485b"/><rect x="693" y="258" width="10" height="17" rx="1" fill="#3d485b"/><rect x="707" y="258" width="10" height="17" rx="1" fill="#3d485b"/><rect x="721" y="258" width="10" height="17" rx="1" fill="#3d485b"/><rect x="735" y="258" width="10" height="17" rx="1" fill="#3d485b"/><rect x="749" y="258" width="10" height="17" rx="1" fill="#3d485b"/><rect x="763" y="258" width="10" height="17" rx="1" fill="#3d485b"/><rect x="777" y="258" width="10" height="17" rx="1" fill="#3d485b"/><text x="803" y="318" font-family="Menlo" font-weight="600" font-size="27" fill="#eeeefe">9%</text><rect x="581" y="298" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="595" y="298" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="609" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="623" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="637" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="651" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="665" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="679" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="693" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="707" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="721" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="735" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="749" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="763" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="777" y="298" width="10" height="17" rx="1" fill="#3d485b"/></svg><span><b>A</b>整条亮起</span></button><button class="option" aria-pressed="false" aria-controls="result"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 944 364" width="944" height="364"><rect x="0" y="0" width="944" height="364" rx="26" fill="#101520"/><rect x="27" y="24" width="438" height="151" rx="13" fill="#1c2432"/><rect x="27" y="32" width="9" height="77" rx="4" fill="#5ffab6"/><text x="53" y="69" font-family="Menlo" font-weight="700" font-size="34" fill="#5ffab6">GPU 00</text><text x="306" y="67" font-family="Menlo" font-weight="400" font-size="29" fill="#b0bbcf">39 °C</text><text x="53" y="113" font-family="PingFang SC" font-weight="600" font-size="26" fill="#bdc5d4">算力</text><text x="53" y="153" font-family="PingFang SC" font-weight="600" font-size="26" fill="#bdc5d4">显存</text><text x="352" y="113" font-family="Menlo" font-weight="600" font-size="27" fill="#eeeefe">9%</text><rect x="130" y="93" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="144" y="93" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="158" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="172" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="186" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="200" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="214" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="228" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="242" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="256" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="270" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="284" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="298" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="312" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="326" y="93" width="10" height="17" rx="1" fill="#3d485b"/><text x="352" y="153" font-family="Menlo" font-weight="600" font-size="27" fill="#eeeefe">10%</text><rect x="130" y="133" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="144" y="133" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="158" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="172" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="186" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="200" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="214" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="228" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="242" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="256" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="270" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="284" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="298" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="312" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="326" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="478" y="24" width="438" height="151" rx="13" fill="#1c2432"/><rect x="478" y="32" width="9" height="77" rx="4" fill="#5ffab6"/><text x="504" y="69" font-family="Menlo" font-weight="700" font-size="34" fill="#5ffab6">GPU 01</text><text x="757" y="67" font-family="Menlo" font-weight="400" font-size="29" fill="#b0bbcf">41 °C</text><text x="504" y="113" font-family="PingFang SC" font-weight="600" font-size="26" fill="#bdc5d4">算力</text><text x="504" y="153" font-family="PingFang SC" font-weight="600" font-size="26" fill="#bdc5d4">显存</text><text x="803" y="113" font-family="Menlo" font-weight="600" font-size="27" fill="#eeeefe">5%</text><rect x="581" y="93" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="595" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="609" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="623" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="637" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="651" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="665" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="679" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="693" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="707" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="721" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="735" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="749" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="763" y="93" width="10" height="17" rx="1" fill="#3d485b"/><rect x="777" y="93" width="10" height="17" rx="1" fill="#3d485b"/><text x="803" y="153" font-family="Menlo" font-weight="600" font-size="27" fill="#eeeefe">2%</text><rect x="581" y="133" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="595" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="609" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="623" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="637" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="651" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="665" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="679" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="693" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="707" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="721" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="735" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="749" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="763" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="777" y="133" width="10" height="17" rx="1" fill="#3d485b"/><rect x="27" y="189" width="438" height="151" rx="13" fill="#1c2432"/><rect x="27" y="197" width="9" height="135" rx="4" fill="#464c5f"/><text x="53" y="234" font-family="Menlo" font-weight="700" font-size="34" fill="#f9fbff">GPU 02</text><text x="306" y="232" font-family="Menlo" font-weight="400" font-size="29" fill="#b0bbcf">62 °C</text><text x="53" y="278" font-family="PingFang SC" font-weight="600" font-size="26" fill="#bdc5d4">算力</text><text x="53" y="318" font-family="PingFang SC" font-weight="600" font-size="26" fill="#bdc5d4">显存</text><text x="352" y="278" font-family="Menlo" font-weight="600" font-size="27" fill="#eeeefe">86%</text><rect x="130" y="258" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="144" y="258" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="158" y="258" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="172" y="258" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="186" y="258" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="200" y="258" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="214" y="258" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="228" y="258" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="242" y="258" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="256" y="258" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="270" y="258" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="284" y="258" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="298" y="258" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="312" y="258" width="10" height="17" rx="1" fill="#3d485b"/><rect x="326" y="258" width="10" height="17" rx="1" fill="#3d485b"/><text x="352" y="318" font-family="Menlo" font-weight="600" font-size="27" fill="#eeeefe">78%</text><rect x="130" y="298" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="144" y="298" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="158" y="298" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="172" y="298" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="186" y="298" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="200" y="298" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="214" y="298" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="228" y="298" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="242" y="298" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="256" y="298" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="270" y="298" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="284" y="298" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="298" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="312" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="326" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="478" y="189" width="438" height="151" rx="13" fill="#1c2432"/><rect x="478" y="197" width="9" height="77" rx="4" fill="#5ffab6"/><text x="504" y="234" font-family="Menlo" font-weight="700" font-size="34" fill="#5ffab6">GPU 03</text><text x="757" y="232" font-family="Menlo" font-weight="400" font-size="29" fill="#b0bbcf">42 °C</text><text x="504" y="278" font-family="PingFang SC" font-weight="600" font-size="26" fill="#bdc5d4">算力</text><text x="504" y="318" font-family="PingFang SC" font-weight="600" font-size="26" fill="#bdc5d4">显存</text><text x="803" y="278" font-family="Menlo" font-weight="600" font-size="27" fill="#eeeefe">2%</text><rect x="581" y="258" width="10" height="17" rx="1" fill="#4de9ff"/><rect x="595" y="258" width="10" height="17" rx="1" fill="#3d485b"/><rect x="609" y="258" width="10" height="17" rx="1" fill="#3d485b"/><rect x="623" y="258" width="10" height="17" rx="1" fill="#3d485b"/><rect x="637" y="258" width="10" height="17" rx="1" fill="#3d485b"/><rect x="651" y="258" width="10" height="17" rx="1" fill="#3d485b"/><rect x="665" y="258" width="10" height="17" rx="1" fill="#3d485b"/><rect x="679" y="258" width="10" height="17" rx="1" fill="#3d485b"/><rect x="693" y="258" width="10" height="17" rx="1" fill="#3d485b"/><rect x="707" y="258" width="10" height="17" rx="1" fill="#3d485b"/><rect x="721" y="258" width="10" height="17" rx="1" fill="#3d485b"/><rect x="735" y="258" width="10" height="17" rx="1" fill="#3d485b"/><rect x="749" y="258" width="10" height="17" rx="1" fill="#3d485b"/><rect x="763" y="258" width="10" height="17" rx="1" fill="#3d485b"/><rect x="777" y="258" width="10" height="17" rx="1" fill="#3d485b"/><text x="803" y="318" font-family="Menlo" font-weight="600" font-size="27" fill="#eeeefe">9%</text><rect x="581" y="298" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="595" y="298" width="10" height="17" rx="1" fill="#b39bfd"/><rect x="609" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="623" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="637" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="651" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="665" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="679" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="693" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="707" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="721" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="735" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="749" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="763" y="298" width="10" height="17" rx="1" fill="#3d485b"/><rect x="777" y="298" width="10" height="17" rx="1" fill="#3d485b"/></svg><span><b>B</b>只亮两格</span></button></div>
+<p class="meta">真实评审的匿名示意图。选择仅在本页显示。</p>
 <section id="result" hidden aria-live="polite"><h2 id="answer" tabindex="-1"></h2>
 <article><b>Gemini　第一轮</b><br>把整条左边缘点亮，视线可以沿着卡片左边扫。只反转编号的底色容易让人误以为光标停在那里。</article>
 <article><b>Codex　提出反例</b><br>四五张卡同时亮起时，整排绿线会跟外面的青色选中框抢视线。把线缩到卡号和第一行指标旁边，怎么样？</article>
@@ -33,4 +115,237 @@ for(const button of document.querySelectorAll('.sample button')) button.onclick=
 const pre=button.previousElementSibling, msg=document.querySelector('#status'),label=button.textContent
 try{await navigator.clipboard.writeText(pre.textContent);button.textContent='已复制 ✓';msg.textContent='已复制到剪贴板。';setTimeout(()=>button.textContent=label,1800)}
 catch(e){const range=document.createRange();range.selectNodeContents(pre);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);msg.textContent='文本已选中，请按 ⌘C 或 Ctrl+C 复制。';button.textContent='已选中，请手动复制'}}
-</script></html>
+</script>
+<script>
+// Two independent filament fields. Cache the dense static layers and animate
+// only travelling highlights, so the display stays light on laptop screens.
+(() => {
+  const canvas = document.getElementById("universe"),
+    ctx = canvas.getContext("2d");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)"),
+    tau = 2 * Math.PI;
+  const layer = document.createElement("canvas"),
+    c = layer.getContext("2d");
+  let w,
+    h,
+    dpr,
+    r,
+    cy,
+    cx,
+    phone,
+    id,
+    visible = true,
+    seed = 213,
+    time = 0,
+    mouse = 0,
+    shift = 0;
+  const rand = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
+  const mix = (a, b, u) => a + (b - a) * u;
+  const colors = [
+    ["#1a60f5", "#14dff6", "#61fff3", "#bcfffc"],
+    ["#5227ed", "#9240f9", "#e19aff", "#ffdeff"],
+  ];
+  function haze(x, y, size, color, alpha) {
+    const g = c.createRadialGradient(x, y, 0, x, y, size);
+    g.addColorStop(0, color);
+    g.addColorStop(1, color + "00");
+    c.fillStyle = g;
+    c.globalAlpha = alpha;
+    c.fillRect(x - size, y - size, size * 2, size * 2);
+  }
+  function orb(side) {
+    const p = colors[side],
+      rot = side ? -0.42 : 0.48;
+    c.save();
+    c.translate(side ? w - cx : cx, cy);
+    c.rotate(rot);
+    haze(0, 0, 2.14 * r, p[0], 0.21);
+    haze(0, 0, 1.44 * r, p[1], 0.14);
+    c.globalCompositeOperation = "lighter";
+    for (let i = 0; i < 210; i++) {
+      const f = i / 210,
+        offset = f * tau;
+      const tilt = 1.35 * Math.sin(offset + 0.44),
+        lineWidth = i % 19 === 0 ? 1 : 0.45;
+      c.lineWidth = lineWidth;
+      c.strokeStyle = p[i % 7 === 0 ? 2 : i % 2];
+      c.beginPath();
+      for (let j = 0; j <= 220; j++) {
+        const a = (tau * j) / 220,
+          v = offset + 0.7 * Math.sin(a * 3 + side) + 0.45 * Math.cos(a * 2);
+        const dist =
+          r *
+          (0.805 +
+            0.104 * Math.cos(v + a * 2) +
+            0.05 * Math.sin(v * 3 - a * 2) +
+            0.023 * Math.sin(a * 6 + v));
+        const x = dist * Math.cos(a),
+          y = dist * Math.sin(a) * (0.78 + 0.19 * Math.cos(v)) + 0.12 * r * Math.sin(a * 2 + v);
+        const ux = x * Math.cos(tilt) - y * Math.sin(tilt),
+          uy = x * Math.sin(tilt) + y * Math.cos(tilt);
+        c.lineTo(ux, uy);
+        if (rand() < 0.053) {
+          c.globalAlpha = rand() ** 2 * 0.95;
+          c.fillStyle = p[1 + Math.floor(rand() * 3)];
+          const s = 0.6 + rand() ** 3 * 1.65;
+          c.fillRect(ux, uy, s, s);
+        }
+      }
+      c.globalAlpha = i % 19 === 0 ? 0.4 : 0.066;
+      c.stroke();
+    }
+    for (let j = 0; j < 6; j++) {
+      c.beginPath();
+      c.ellipse(
+        0,
+        0,
+        r * (1.38 + j * 0.038),
+        r * (0.4 + j * 0.038),
+        (side ? -0.81 : 0.81) + j * 0.021,
+        0,
+        tau,
+      );
+      c.lineWidth = j === 1 ? 0.98 : 0.55;
+      c.strokeStyle = p[1 + (j % 2)];
+      c.globalAlpha = j === 1 ? 0.62 : 0.25;
+      c.stroke();
+    }
+    for (let j = 0; j < 2400; j++) {
+      let a = tau * rand(),
+        d = r * (0.74 + rand() ** 3 * 0.74 + 0.075 * Math.sin(a * 5)),
+        s = rand() ** 3 * 1.65 + 0.25;
+      c.globalAlpha = rand() * 0.87;
+      c.fillStyle = p[Math.floor(rand() * 4)];
+      c.fillRect(Math.cos(a) * d, Math.sin(a) * d, s, s);
+    }
+    c.globalCompositeOperation = "source-over";
+    haze(0, 0, 0.84 * r, "#06091c", 0.94);
+    haze(0, 0, 0.5 * r, "#07091b", 0.94);
+    c.restore();
+  }
+  function thread(t, j, side) {
+    const x = t * w * 0.63,
+      f = j / 78,
+      a = t * 5.8 + f * 2.25 + side * 0.4;
+    const y =
+      cy +
+      (0.34 +
+        1.4 * t +
+        0.59 * Math.sin(a - 1.6) +
+        0.27 * Math.cos(a * 1.1 + f * 2) +
+        0.32 * Math.sin(t * 10 - f * 3 + side)) *
+        r;
+    return [side ? w - x : x, y];
+  }
+  function init() {
+    w = canvas.clientWidth;
+    h = canvas.clientHeight;
+    dpr = Math.min(devicePixelRatio, 2);
+    seed = 213;
+    canvas.width = layer.width = w * dpr;
+    canvas.height = layer.height = h * dpr;
+    c.scale(dpr, dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    phone = w <= 680;
+    cx = w * (phone ? 0 : w <= 790 ? 0.07 : w <= 990 ? 0.1 : 0.14);
+    cy = h * (phone ? 0.4 : 0.49);
+    r = phone ? Math.min(w * 0.145, 80) : Math.min(124, w * 0.105);
+    c.globalAlpha = 1;
+    for (let k = 0; k < w * 1.2; k++) {
+      const x = rand() * w,
+        y = rand() * h,
+        s = 0.35 + rand() ** 5 * 1.5;
+      c.fillStyle = rand() < 0.45 ? "#9ed8ff" : "#e4d7ff";
+      c.globalAlpha = (0.15 + 0.65 * rand()) * (0.23 + Math.abs(x / w - 0.5) * 1.6);
+      c.fillRect(x, y, s, s);
+    }
+    for (let i = 0; i < 2; i++) {
+      const p = colors[i];
+      c.save();
+      c.globalCompositeOperation = "lighter";
+      for (let j = 0; j < 78; j++) {
+        c.beginPath();
+        const grad = c.createLinearGradient(i ? w : 0, 0, w * 0.5, 0);
+        grad.addColorStop(0, p[j % 3]);
+        grad.addColorStop(0.5, p[1]);
+        grad.addColorStop(1, p[0] + "00");
+        c.strokeStyle = grad;
+        c.lineWidth = j % 13 ? 0.53 : 1.15;
+        for (let a = 0; a <= 280; a++) {
+          const [x, y] = thread(a / 280, j, i);
+          c.lineTo(x, y);
+          if (rand() < 0.027) {
+            c.globalAlpha = rand() ** 2 * (1 - a / 280) * 0.84;
+            c.fillStyle = p[2];
+            c.fillRect(x, y + rand() * 24, 1.25, 1.25);
+          }
+        }
+        c.globalAlpha = j % 13 ? 0.13 : 0.43;
+        c.stroke();
+      }
+      c.restore();
+      orb(i);
+    }
+    draw(1);
+  }
+  function draw(now) {
+    ctx.clearRect(0, 0, w, h);
+    ctx.drawImage(layer, 0, 0, w, h);
+    ctx.globalCompositeOperation = "lighter";
+    shift = mix(shift, mouse, 0.05);
+    for (let side = 0; side < 2; side++) {
+      const p = colors[side];
+      ctx.save();
+      ctx.translate(side ? w - cx : cx, cy);
+      ctx.rotate(side ? -0.42 : 0.48);
+      for (let k = 0; k < 74; k++) {
+        const a = now * (k % 2 ? 0.00019 : -0.00016) * (1 + (k % 4)) + k * 2.4 + shift;
+        const ring = k % 3 === 0,
+          dr = r * (0.79 + 0.09 * Math.cos(a * 3 + k));
+        const x = (ring ? r * 1.47 : dr) * Math.cos(a),
+          y = (ring ? r * 0.47 : dr) * Math.sin(a);
+        ctx.save();
+        if (ring) ctx.rotate(side ? -0.77 : 0.88);
+        ctx.fillStyle = p[(k % 2) + 2];
+        ctx.globalAlpha = 0.63 + 0.35 * Math.cos(a * 4);
+        if (k % 12 === 0) {
+          ctx.shadowColor = p[1];
+          ctx.shadowBlur = 10;
+          ctx.beginPath();
+          ctx.arc(x, y, 2.6, 0, tau);
+          ctx.fill();
+        } else ctx.fillRect(x, y, 1.4, 1.4);
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+    ctx.globalCompositeOperation = "source-over";
+  }
+  function tick(ts) {
+    if (ts - time > 40) {
+      draw(ts);
+      time = ts;
+    }
+    id = requestAnimationFrame(tick);
+  }
+  function resume() {
+    cancelAnimationFrame(id);
+    if (!reduce.matches && visible && !document.hidden) id = requestAnimationFrame(tick);
+  }
+  let debounce;
+  window.addEventListener("resize", () => {
+    clearTimeout(debounce);
+    debounce = setTimeout(init, 100);
+  });
+  window.addEventListener("pointermove", (e) => (mouse = (e.clientX / w - 0.5) * 0.65), { passive: true });
+  document.addEventListener("visibilitychange", resume);
+  reduce.addEventListener("change", resume);
+  init();
+  resume();
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    resume();
+  }).observe(canvas);
+})();
+</script>
+</html>

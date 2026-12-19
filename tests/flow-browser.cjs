@@ -85,7 +85,10 @@ test('live file replay follows new stages while preserving history, focus, and p
     observer.disconnect();
     return count;
   }), 2, 'only the former and current buttons change their pressed state');
-  await page.locator('#steps button').last().click();
+  assert.equal(await page.locator('#latest').isVisible(), true);
+  await page.locator('#latest').click();
+  assert.equal(await page.locator('#latest').isVisible(), false);
+  assert.equal(await page.locator('#stage-body').textContent(), '详情 9');
   assert.equal(await page.locator('#next').isDisabled(), true);
   assert.equal(await page.locator('#steps.is-transmitting').count(), 0);
   assert.deepEqual(errors, []);
