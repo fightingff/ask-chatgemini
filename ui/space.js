@@ -335,7 +335,7 @@ function createSignalScene() {
     planet(1, inbound);
   }
   function tick(t) {
-    if (!inView || document.hidden || deck.hidden || !r) return;
+    if (!inView || document.hidden || deck.hidden || !r || document.getElementById("cinema")?.open) return;
     const voice = deck.dataset.voice;
     const voiceActive = voice === "listening" || voice === "speaking";
     const moving = deck.dataset.stream && !motion.matches && steps.classList.contains("is-transmitting");

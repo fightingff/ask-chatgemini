@@ -520,6 +520,137 @@
       .reading-area { flex-direction: column; }
       #sources { order: -1; width: 100%; max-height: 190px; }
     }
+    #launch-film { display:flex; align-items:center; gap:6px; border-radius:24px; padding:8px 13px;
+      background:linear-gradient(110deg,#392d25,#201929); border:1px solid #DBA77470; color:#ffdfb7; font-size:13px; }
+    #launch-film svg { width:17px; height:17px; }
+    #launch-film:hover { border-color:#ffe1af; }
+    .tools { gap:9px; }
+    @media(max-width:980px) { .tools #status:not([data-state]) {display:none;} }
+    @media(max-width:760px){ #launch-film { padding:7px 9px; } .tools { gap:4px; } }
+    @media(max-width:520px){ .tools #status {display:none;} }
+    @media(max-width:355px){ #launch-film span {display:none;} }
+    #cinema {
+      --accent:#77f5ef; --film-x:clamp(24px,5vw,116px); width:100%; max-width:none; height:100dvh;
+      max-height:none; position:fixed; inset:0; margin:0; color:#f6f7fb; background:#04050a;
+      border:0; padding:0; overflow:hidden; isolation:isolate; font-family:inherit; overscroll-behavior:none;
+    }
+    html:has(#cinema[open]) {overflow:hidden;}
+    #cinema[open] { display:flex; flex-direction:column; }
+    #cinema::backdrop { background:#04050a; }
+    #cosmos, #cosmos canvas, #cosmos::after { position:absolute; inset:0; width:100%; height:100%; }
+    #cosmos { z-index:-1; overflow:hidden; touch-action:none; cursor:grab; }
+    #cosmos:active {cursor:grabbing;}
+    #cosmos::after { content:""; pointer-events:none; background:linear-gradient(#03040bc9,transparent 18%,transparent 52%,#01020780 68%,#020309f5 94%),radial-gradient(ellipse at 50% 40%,transparent 38%,#02040960); }
+    #cinema svg { display:block; width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.65; stroke-linejoin:round; stroke-linecap:round; }
+    #cinema button { -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+    #cinema button:disabled { opacity:.35; cursor:default; }
+    #cinema button:focus-visible {outline-offset:2px;}
+    .cine-head,.cine-tools,.cameras,.cine-brand,.cine-transport,.film-copy,.cinema-controls,.film-chapter,.cast { display:flex; align-items:center; }
+    .cine-head { gap:12px; justify-content:space-between; padding:clamp(14px,3.3vh,42px) var(--film-x); }
+    .cine-brand { font-size:18px; font-weight:660; letter-spacing:-.03em; gap:9px; white-space:nowrap; }
+    #cinema .cine-brand svg {width:30px;height:30px;}
+    .cine-brand span { padding-left:16px; margin-left:8px; font-size:13px; border-left:1px solid #ffffff42; color:#cfd2df; font-weight:520; letter-spacing:.1em; }
+    .cine-tools { gap:5px; }
+    .cine-tools button,.cameras button,.cinema-controls button,.film-copy button {
+      display:flex; justify-content:center; align-items:center; border-radius:32px; color:#dcdfea;
+      padding:10px; min-width:39px; height:39px; gap:7px; font-size:13px; line-height:1.3;white-space:nowrap; }
+    .cine-tools button:hover,.cinema-controls button:enabled:hover,.cameras button:hover { background:#fff2; color:white; }
+    .cine-tools button[aria-pressed=true] { color:#ffda97; }
+    .cameras { position:absolute; left:50%; transform:translateX(-50%); padding:3px; border-radius:100px; background:#06091470; border:1px solid #ffffff30; backdrop-filter:blur(20px); }
+    .cameras button { padding-inline:18px; color:#b8bfd4;height:31px; }
+    .cameras [aria-pressed=true] { background:#fefefe22; color:white;box-shadow:inset 0 0 0 1px #ffffff28; }
+    .cast {position:absolute; top:32%; left:var(--film-x); right:var(--film-x); justify-content:space-between; pointer-events:none; }
+    .cast button { display:flex; align-items:center; gap:11px; color:#7cf8ff; padding:5px 14px 5px 5px; border-radius:30px; border:1px solid #ffffff32; font-size:15px; font-weight:620; background:#040913a8; backdrop-filter:blur(12px); pointer-events:auto; }
+    #cine-web { flex-direction:row-reverse; padding:5px 5px 5px 14px; color:#e0baff; }
+    #cinema .cast svg { width:32px; height:32px; padding:6px; background:color-mix(in srgb,currentColor 15%,transparent); border-radius:50%; }
+    #cinema .cast button[aria-current=true] {border-color:currentColor; box-shadow:0 0 38px color-mix(in srgb,currentColor 22%,transparent); }
+    #cinema .cast button:hover {background:#0c1426;}
+    #cinema #nucleus { position:absolute; left:50%; top:45%; transform:translate(-50%,-50%); width:min(31vw,27vh); aspect-ratio:1; border-radius:50%; cursor:crosshair; touch-action:none; user-select:none; -webkit-user-select:none; }
+    #nucleus span {position:absolute; inset:15%; border-radius:50%; opacity:0; background:conic-gradient(#fff3c6 calc(var(--hold,0)*1turn),#ffffff40 0); mask:radial-gradient(closest-side,transparent 95%,black 96%); }
+    #nucleus:hover span,#nucleus:active span,#nucleus.charging span { opacity:1; }
+    #film-tip,#film-notice {position:absolute; top:calc(45% + min(22vw,20dvh)); left:50%; transform:translate(-50%,-50%); font-size:12px; letter-spacing:.075em;
+      text-shadow:0 1px 6px black; white-space:nowrap; color:#eee9e3cc; pointer-events:none; transition:opacity .5s;}
+    #film-notice {top:24%; background:#080b17dd; color:white; padding:10px 16px; border-radius:30px; }
+    .film-sub {margin:auto var(--film-x) 0; text-shadow:0 2px 15px #020307; }
+    .film-chapter { gap:13px; color:var(--accent); font-size:14px; letter-spacing:.035em; font-weight:550; }
+    .film-chapter b { font-family:var(--mono); font-size:13px; letter-spacing:.1em; text-transform:uppercase; }
+    .film-chapter i { width:35px; height:1px; background:currentColor; opacity:.7; }
+    .film-sub h2 { margin:9px 0; font-size:clamp(25px,min(3.6vw,5.1vh),56px); letter-spacing:-.026em; line-height:1.28; white-space:nowrap; text-overflow:ellipsis;overflow:hidden; }
+    .film-copy { justify-content:space-between; gap:4vw; }
+    .film-copy p { margin:0; color:#d6daea; max-width:920px; font-size:clamp(15px,1.32vw,20px); line-height:1.67; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; overflow-wrap:anywhere; }
+    #film-more {padding-inline:17px; background:#ffffff0c; border:1px solid #ffffff40;}
+    #film-more:hover {background:#ffffff20;}
+    #cinema #film-more svg {width:14px;height:14px;}
+    .cinema-controls { margin:clamp(15px,3.2vh,38px) var(--film-x) max(24px,4.1dvh,env(safe-area-inset-bottom)); gap:26px; }
+    .cine-transport { gap:9px; }
+    #film-play { width:48px; height:48px; color:#080c11; background:#faf9f7; box-shadow:0 0 30px #e2f0ff18; }
+    #film-play:hover {background:var(--accent);}
+    #film-ruler {flex:1; min-width:0; display:flex; gap:6px; overflow-x:auto; scrollbar-width:none;}
+    #film-ruler button {flex:1; display:grid; gap:9px; min-width:80px; height:auto; padding:4px 0; text-align:left; justify-content:stretch; border-radius:0; font-size:12px; color:#9ba5bb; background:none; }
+    #film-ruler span {overflow:hidden;text-overflow:ellipsis;}
+    #film-ruler i { height:3px;border-radius:2px; background:#424552; display:block; }
+    #film-ruler .past i {background:#a7aab7;}
+    #film-ruler [aria-current=true] i {background:var(--accent); box-shadow:0 0 10px color-mix(in srgb,var(--accent) 50%,transparent);}
+    #film-ruler [aria-current=true],#film-ruler button:hover { color:var(--accent); }
+    #film-count {color:#c9cdd9; font:13px var(--mono); letter-spacing:.08em;white-space:nowrap;}
+    #cinema.clean .cine-head,#cinema.clean .cast,#cinema.clean .film-sub,#cinema.clean .cinema-controls>*:not(#film-clean),#cinema.clean #film-tip {visibility:hidden;}
+    .clean #cosmos::after {opacity:0;}
+    .clean #film-clean {opacity:.42;}
+    #film-export { color:#f6f5fe; background:linear-gradient(135deg,#141c2c,#100d1b); border-radius:24px; border:1px solid #ffffff35; padding:32px; width:min(425px,93vw); max-height:90dvh; }
+    #film-export::backdrop {background:#000a;backdrop-filter:blur(18px);}
+    #film-export h2 {margin:14px 0 9px;}
+    #film-export p {font-size:14px;line-height:1.8;color:#bbc3d6;}
+    #film-export video { display:block; margin:auto; height:min(38vh,410px); width:auto; max-width:100%; border-radius:12px; }
+    #film-export output { display:block; font-size:13px; color:#d9ddeb; margin:12px 0; }
+    #film-export progress {width:100%; accent-color:#85f3ee;}
+    #reel-x {position:absolute;top:16px;right:18px;font-size:24px;}
+    #render-reel,#save-reel { background:#fff;color:#070c17; text-align:center; display:block; border-radius:99px; width:100%; padding:12px;font-size:15px;text-decoration:none;font-weight:600;}
+    @media(max-width:1050px){.cine-brand span,.cine-tools span{display:none;} .cinema-controls{gap:12px;}}
+    @media(max-width:830px){
+      #cinema {--film-x:20px;}
+      .cine-brand {font-size:15px;gap:6px;}
+      .cine-head { padding-top:max(14px,env(safe-area-inset-top)); }
+      .cine-tools {gap:0;}
+      .cameras {top:75px;}
+      .cast {top:24%;}
+      #film-ruler span {display:none;}
+      #film-ruler button {padding:15px 0;min-width:22px;}
+      .cine-transport {gap:1px;}
+      .cinema-controls {gap:10px;}
+      #film-play {width:41px;height:41px;min-width:41px;}
+      .film-copy {display:block;}
+      .film-copy p {-webkit-line-clamp:3;}
+      #film-more {position:absolute; right:var(--film-x); margin-top:-7px; transform:translateY(calc(-100% - 5.7rem)); height:29px;}
+      #film-tip {font-size:11px;}
+      .film-chapter {font-size:12px;gap:8px; }
+      .film-chapter b {font-size:12px;}
+      .film-chapter i {width:19px;}
+      .film-sub {position:relative;}
+      .film-sub #film-more {top:-4px;right:0;transform:none;margin:0;padding:0 10px;font-size:12px;}
+      .film-sub h2 { font-size:clamp(22px,5.8vw,31px);margin:12px 0 7px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;}
+      .film-copy p {font-size:14px;}
+      .cast button {font-size:13px;gap:5px;}
+      #cinema .cast svg{height:26px;width:26px;}
+    }
+    @media(max-width:550px){
+      .cinema-controls{margin-top:13px;margin-bottom:max(17px,env(safe-area-inset-bottom));}
+      #film-count {display:none;}
+      #film-ruler {gap:4px;}
+      .cine-tools button{min-width:34px;width:34px;padding:6px;}
+      .cine-tools #screen {display:none;}
+      #film-tip {top:calc(45% + 26vw);}
+    }
+    @media(max-height:710px) {#film-tip {display:none;} .film-copy p{-webkit-line-clamp:2;}}
+    @media(max-height:610px) {
+      .film-sub h2 {font-size:20px;white-space:nowrap;display:block;}
+      .film-copy p {-webkit-line-clamp:1;}
+      .cine-head {padding-top:10px;}
+      .cameras{top:59px;}
+      .cast {top:27%;}
+      .cinema-controls {margin-block:10px;}
+      .film-chapter {font-size:11px;}
+    }
+    @media(max-height:460px){.cameras,.cast,.film-copy p{display:none;}.film-sub h2{margin-block:4px;}.cine-head{padding:6px var(--film-x);}}
   </style>
 </head>
 <body>
@@ -544,6 +675,7 @@
         </div>
         <div class="tools">
           <span class="status" id="status">离线示例</span>
+          <button id="launch-film" type="button" aria-label="交锋剧场" title="交锋剧场"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="12" cy="12" rx="11" ry="5" transform="rotate(-24 12 12)"/><circle cx="12" cy="12" r="8"/></svg><span>剧场</span></button>
           <button id="focus-mode" type="button" aria-pressed="false" aria-label="专注阅读" aria-controls="signal-deck" title="专注阅读">
             <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
               <path d="M3 7V3h4m6 0h4v4M3 13v4h4m6 0h4v-4M7 8.5h6M7 12h4"/>
@@ -685,6 +817,65 @@
     </div>
     <button type="button" class="dock-button" id="speed" title="切换播放速度" aria-label="播放速度 1 倍">1×</button>
   </div>
+  <dialog id="cinema" aria-label="交锋剧场">
+    <div id="cosmos"></div>
+    <header class="cine-head">
+      <div class="cine-brand"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="3"><ellipse cx="20" cy="20" rx="17" ry="9" transform="rotate(46 20 20)" stroke="#62eee5"/><ellipse cx="20" cy="20" rx="17" ry="9" transform="rotate(-46 20 20)" stroke="#c2a2ff"/></g></svg>Ask Chat Gemini <span>交锋剧场</span></div>
+      <div class="cameras" role="group" aria-label="机位">
+        <button data-shot="0" aria-pressed="true">巡航</button>
+        <button data-shot="1" aria-pressed="false">掠过</button>
+        <button data-shot="2" aria-pressed="false">俯瞰</button>
+      </div>
+      <div class="cine-tools">
+        <button id="soundtrack" aria-label="配乐" aria-pressed="false" title="配乐">
+          <svg viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/></svg><span>配乐</span>
+        </button>
+        <button id="make-reel" aria-label="导出匿名短片" title="导出匿名演示短片">
+          <svg viewBox="0 0 24 24"><path d="M4 11v8q0 2 2 2h12q2 0 2-2v-8M12 15V2m-5 5 5-5 5 5"/></svg><span>短片</span>
+        </button>
+        <button id="screen" aria-label="切换全屏" title="切换全屏"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+        <button id="leave" aria-label="回工作台" title="回工作台 (Esc)"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg><span>工作台</span></button>
+      </div>
+    </header>
+    <div class="cast" aria-label="跳至发言">
+      <button id="cine-local"><svg viewBox="0 0 32 32"><path d="m5 8 9 8-9 8m13 0h8" stroke-width="3"/></svg><span>Codex</span></button>
+      <button id="cine-web"><svg viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M16 0Q17.8 14 32 16Q17.8 18 16 32Q14.2 18 0 16Q14.2 14 16 0"/></svg><span>Gemini</span></button>
+    </div>
+    <button id="nucleus" title="按住蓄力，松开跳至下一步" aria-label="长按核心蓄力并跳至下一步"><span></span></button>
+    <output id="film-notice" hidden></output>
+    <section class="film-sub">
+      <div class="film-chapter"><b id="film-who"></b><i></i><span id="film-kind"></span></div>
+      <h2 id="film-title"></h2>
+      <div class="film-copy">
+        <p id="film-line"></p>
+        <button id="film-more">读原文 <svg viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></svg></button>
+      </div>
+    </section>
+    <footer class="cinema-controls">
+      <div class="cine-transport">
+        <button id="film-prev" aria-label="上一步"><svg viewBox="0 0 24 24"><path d="M5 5v14m13-14L8 12l10 7z"/></svg></button>
+        <button id="film-play" aria-label="播放" aria-pressed="false" autofocus><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3 21 12 6 21z"/></svg></button>
+        <button id="film-next" aria-label="下一步"><svg viewBox="0 0 24 24"><path d="M19 5v14M6 5l10 7-10 7z"/></svg></button>
+      </div>
+      <div id="film-ruler"></div>
+      <div id="film-count"></div>
+      <button id="film-clean" title="只看画面，再点一次恢复" aria-label="只看画面" aria-pressed="false">
+        <svg viewBox="0 0 24 24"><path d="M2 12Q12-3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+      </button>
+    </footer>
+    <div id="film-tip">拖动转向　·　长按核心，松开跃迁</div>
+    <dialog id="film-export" aria-labelledby="film-export-title">
+      <button id="reel-x" aria-label="关闭短片窗口">×</button>
+      <div class="film-chapter">ASK CHAT GEMINI　/　9 ∶ 16</div>
+      <h2 id="film-export-title">把交锋剪成短片</h2>
+      <p>将五步空闲卡评审示例制成约 17 秒的无声竖屏视频。只在本机绘制，不录屏，不读取你的对话。</p>
+      <video controls muted playsinline hidden></video>
+      <progress id="reel-progress" max="1" value="0" hidden></progress>
+      <output id="reel-status"></output>
+      <button id="render-reel">开始生成</button>
+      <a id="save-reel" hidden>保存短片</a>
+    </dialog>
+  </dialog>
   <script type="application/json" id="run-evidence">null</script>
   <script>
     const evidence = JSON.parse(document.getElementById("run-evidence").textContent);
@@ -1133,7 +1324,7 @@ function createSignalScene() {
     planet(1, inbound);
   }
   function tick(t) {
-    if (!inView || document.hidden || deck.hidden || !r) return;
+    if (!inView || document.hidden || deck.hidden || !r || document.getElementById("cinema")?.open) return;
     const voice = deck.dataset.voice;
     const voiceActive = voice === "listening" || voice === "speaking";
     const moving = deck.dataset.stream && !motion.matches && steps.classList.contains("is-transmitting");
@@ -1922,9 +2113,1426 @@ refreshSources.onclick = () => executeCommand(explorer.query);
 document.getElementById("source-back").onclick = () => executeCommand("返回原处");
 document.getElementById("source-close").onclick = () => executeCommand("收起结果");
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && !guide.open && !event.isComposing) closeSources();
+  if (event.key === "Escape" && !guide.open && !cinema.root.open && !event.isComposing) closeSources();
 });
 // end embedded inspector
+// start embedded horizon
+// A full-screen procedural lens. Each ray intersects the near disk, the
+// wrapped far side, and a thinner secondary image behind the photon ring.
+// The bending is art-directed for legibility, not a numerical relativity model.
+function createHorizonGL(canvas) {
+  const gl = canvas.getContext("webgl", {
+    antialias: false,
+    depth: false,
+    alpha: false,
+    stencil: false,
+    powerPreference: "high-performance",
+  });
+  if (!gl) return null;
+  const vertex = `
+attribute vec2 pos;
+void main(){ gl_Position=vec4(pos,0.,1.); }
+`;
+  const fragment = `
+precision highp float;
+uniform sampler2D grain;
+uniform vec2 size;
+uniform float time, tilt, yaw, zoom, side, charge, blast, transfer;
+const float pi=3.14159265;
+const vec3 aqua=vec3(.025,.65,1.12), iris=vec3(.60,.15,1.16);
+const vec3 amber=vec3(1.,.35,.057);
+
+float sat(float x){return clamp(x,0.,1.);}
+float sq(float x){return x*x;}
+mat2 rotate(float a){float c=cos(a),s=sin(a);return mat2(c,s,-s,c);}
+float noise(vec2 uv){return texture2D(grain,uv*.00390625).r;}
+float fbm(vec2 uv) {
+  mat2 twist=mat2(1.6,1.2,-1.2,1.6);
+  float f=.5*noise(uv); uv=twist*uv;
+  f+=.26*noise(uv); uv=twist*uv;
+  f+=.14*noise(uv); uv=twist*uv;
+  f+=.07*noise(uv); uv=twist*uv;
+  return f+.03*noise(uv);
+}
+vec3 stardust(vec2 uv,float scale,float n) {
+  uv=uv*scale+float(n)*25.;
+  vec2 tile=floor(uv);
+  vec3 a=texture2D(grain,(tile+.5)/256.).rgb;
+  vec2 d=fract(uv)-.5+(a.gb-.5)*.7;
+  float power=pow(a.r,22.);
+  float spark=power*.0012/(dot(d,d)+.0009);
+  return min(1.,spark)*(vec3(.6,.72,1.)+vec3(.5,.35,-.1)*a.b);
+}
+vec3 background(vec2 q,float b) {
+  vec2 sky=q*(1.-.87/(b*b)) + vec2(yaw*.32,tilt*.23);
+  vec3 c=stardust(sky,8.,-.55)+.65*stardust(sky,17.,.24)+.36*stardust(sky,30.,.7);
+  vec2 mist=rotate(.21)*sky*vec2(.82,1.1)+vec2(.0,time*.009);
+  float a=fbm(mist*1.1+vec2(10.,11.));
+  float cloud=fbm(mist*2.1+4.*a);
+  float lane=exp(-.64*abs(mist.y-.7*sin(mist.x+cloud*2.)));
+  vec3 hue=mix(aqua,iris,smoothstep(-1.9,1.9,q.x));
+  c+=hue*(.011+.14*pow(a*cloud*3.,2.1)*lane);
+  c+=vec3(.006,.009,.023);
+  return c;
+}
+vec3 disk(vec2 dir,float r) {
+  float u=log(max(.1,r));
+  float omega=time*(.15+.24*charge);
+  vec2 flow=rotate(yaw-.5*omega/max(r,1.)+log(r+1.)*.35)*dir;
+  float thread=noise(flow*2.4+u*19.);
+  float x=u+.015*(thread-.5)+.009*(noise(flow*7.+r*6.)-.5);
+  float t=noise(vec2(17.*x,time*.016));
+  float bands=noise(vec2(66.*x,58.3))*.58+noise(vec2(165.*x,9.2))*.42;
+  float fil=fbm(vec2(13.,130.)+flow*4.5+x*vec2(16.,35.));
+  float stripe=pow(bands*.74+.26*t,2.)*4.;
+  float gas=.11+stripe*pow(.25+fil*1.23,3.);
+  gas+=.48*pow(noise(flow*17.+vec2(260.*x,12.)),3.);
+  float gate=smoothstep(1.10,1.35,r)*(1.-smoothstep(5.5,10.,r));
+  float heat=1.44*pow(1.85/max(r,1.),1.7)*gas*gate;
+  heat*=.95-.28*dir.x+.2*dir.x*side;
+  float cold=smoothstep(1.5,4.8,r+.4*(t-.55));
+  vec3 edge=mix(aqua,iris,smoothstep(-.25,.25,dir.x));
+  vec3 tint=mix(vec3(1.,.37,.065),edge,cold);
+  tint+=vec3(.18,.25,.34)*sat(.24*heat);
+  return heat*tint*(1.+.35*charge+blast*.8);
+}
+void main() {
+  float radius=min(size.x*.185,size.y*.166)*zoom;
+  vec2 p=(gl_FragCoord.xy-size*vec2(.5,.55))/radius;
+  float roll=.10+yaw*.53+blast*.035;
+  p=rotate(roll)*p;
+  float b=max(.0001,length(p));
+  vec2 dir=p/b;
+
+  float elevation=clamp(.148+.115*tilt+.56*sq(max(tilt,0.)),.052,.86);
+  float s=elevation/sqrt(sq(elevation*dir.x)+sq(dir.y));
+  vec2 radial=vec2(dir.x,dir.y/elevation)*s;
+  float back=max(0.,radial.y);
+  float lens=back*back*(.88+.13*back);
+  float r=(b-lens)/s;
+  float t=time;
+  vec3 c=vec3(.0009,.0015,.004);
+  if(b>1.) c=background(p,b);
+  vec3 chroma=mix(aqua,iris,smoothstep(-1.25,1.25,p.x));
+  if(b>1.) {
+    c+=amber*(.015+.15*exp(-3.*(b-1.)))/b;
+    if (p.y<0.) {
+      float r2=1.12+(b-1.005)/(.52*s);
+      if (r2<10.) c+=.66*smoothstep(.0,.52,-radial.y)*disk(-radial,r2);
+    }
+  }
+  float d=abs(b-1.);
+  float width=max(1.3/radius,.006);
+  c+=vec3(1.,.61,.29)*(.014/(d+.005)+2.2*exp(-d/width))*smoothstep(.68,1.,b);
+  c+=amber*(.011/(abs(b-1.047)+.008)+.1*exp(-3.2*d))*smoothstep(.75,1.02,b);
+  c+=vec3(.95,.58,.28)*exp(-abs(b-.979)*280.)*.39;
+  if (r>1.1 && r<10.) {
+    vec3 f=disk(radial,r);
+    if(p.y<0.) c*=1.-.87*smoothstep(.0,.57,-radial.y)*smoothstep(1.1,1.4,r)*(1.-smoothstep(2.,4.,r));
+    c+=f;
+  }
+  // Light scattered across the disk, plus a narrow line at the approaching rim.
+  float v=abs(p.y+.225);
+  float w=exp(-1.1*abs(p.x));
+  c+=mix(chroma,amber,w)*(.013/(v+.023)+.19*exp(-v*4.))*(.5+w);
+  c+=chroma*.09*exp(-.25*abs(p.x))*exp(-1.6*abs(p.y));
+  c+=vec3(1.,.69,.41)*pow(.013/(abs(p.y+.182)+.013),1.25)*exp(-.63*abs(p.x));
+  c*=.14+.86*max(smoothstep(.54,.99,b),smoothstep(.86,1.37,r));
+  if (transfer>=0.) {
+    float u=transfer*2.-1.;
+    vec2 packet=p-vec2(u*side*-4.95,-.18-.16*sin(transfer*pi));
+    float gate=sin(transfer*pi);
+    c+=mix(aqua,iris,step(0.,side))*gate*(.042/(.003+dot(packet,packet))+.03/(.012+abs(packet.y)+.12*abs(packet.x)));
+  }
+  c+=mix(vec3(.52,.78,1.),amber,.42)*charge*charge*(.032/(d+.013)+.24*pow(max(.0,1.-b),2.));
+  if(blast>0. || charge>0.){
+    float shock=abs(b-1.-5.8*(1.-blast));
+    float line=noise(vec2(dir.x*157.,dir.y*157.));
+    float tail=noise(vec2(3.5*b+t*1.7,dir.x*12.));
+    c+=mix(chroma,vec3(1.,.87,.8),.41)*(.023*blast/(shock+.019)+pow(line,8.)*tail*(1.8*blast+.51*charge)*smoothstep(.9,2.5,b));
+    c+=vec3(1.,.84,.64)*blast*blast*(.32+.74*exp(-1.1*b));
+  }
+  c=1.-exp(-1.08*c);
+  c=pow(max(c,vec3(.0)),vec3(.79));
+  c+=.021*(noise(gl_FragCoord.xy)-.5);
+  gl_FragColor=vec4(c,1.);
+}`;
+  const program = gl.createProgram();
+  for (const [kind, source] of [
+    [gl.VERTEX_SHADER, vertex],
+    [gl.FRAGMENT_SHADER, fragment],
+  ]) {
+    const shader = gl.createShader(kind);
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader));
+    gl.attachShader(program, shader);
+    gl.deleteShader(shader);
+  }
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
+  gl.useProgram(program);
+  const buffer = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(program, "pos");
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const tex = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, tex);
+  const bytes = new Uint8Array(256 * 256 * 4);
+  let seed = 423;
+  for (let i = 0; i < bytes.length; i++) {
+    seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+    bytes[i] = seed >>> 24;
+  }
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 256, 256, 0, gl.RGBA, gl.UNSIGNED_BYTE, bytes);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  const dims = gl.getUniformLocation(program, "size");
+  const values = ["time", "tilt", "yaw", "zoom", "side", "charge", "blast", "transfer"].map((name) => [
+    name,
+    gl.getUniformLocation(program, name),
+  ]);
+  return {
+    draw(frame) {
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.uniform2f(dims, canvas.width, canvas.height);
+      for (const [key, loc] of values) gl.uniform1f(loc, frame[key]);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    },
+    dispose() {
+      gl.deleteBuffer(buffer);
+      gl.deleteTexture(tex);
+      gl.deleteProgram(program);
+    },
+  };
+}
+// end embedded horizon
+// start embedded lens2d
+// A software lens for machines without WebGL. Bake the warped disk once in
+// units of the shadow radius. Project moving filaments through the same lens.
+function createHorizon2D(canvas) {
+  const ctx = canvas.getContext("2d");
+  const { sin, cos, sqrt, min, max, abs, exp, PI } = Math;
+  const tau = PI * 2;
+  let seed = 27183;
+  const random = () => (seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296;
+  const noise = Float32Array.from({ length: 65536 }, random);
+  function sample(x, y) {
+    const u = Math.floor(x),
+      v = Math.floor(y);
+    x -= u;
+    y -= v;
+    x *= x * (3 - 2 * x);
+    y *= y * (3 - 2 * y);
+    const i = (u + v * 256) & 65535;
+    return (
+      (noise[i] * (1 - x) + noise[(i + 1) & 65535] * x) * (1 - y) +
+      (noise[(i + 256) & 65535] * (1 - x) + noise[(i + 257) & 65535] * x) * y
+    );
+  }
+  function surface(w, h, paint) {
+    const layer = document.createElement("canvas");
+    layer.width = w;
+    layer.height = h;
+    const c = layer.getContext("2d");
+    const im = c.createImageData(w, h);
+    for (let y = 0; y < h; ++y)
+      for (let x = 0; x < w; ++x) paint(im.data, (y * w + x) * 4, x - w / 2, y - h / 2);
+    c.putImageData(im, 0, 0);
+    return layer;
+  }
+
+  function nebula(p, i, x, y) {
+    const side = x > 0;
+    const dx = x / 65,
+      dy = y / 53;
+    const haze = sample(dx, dy);
+    let f = 0;
+    for (let j = 1; j <= 32; j *= 2) f += (sample((dx + haze) * j, (dy - haze) * j) - 0.48) / j ** 0.64;
+    const d = y + x * 0.13 + f * 38;
+    const density = exp((-d * d) / 6800) * (0.53 + f) ** 2 * min(abs(x) / 125, 1);
+    p[i] = 2 + 22 * density * (side ? 2.2 : 0.15);
+    p[i + 1] = 4 + 25 * density * (side ? 0.53 : 1.34);
+    p[i + 2] = 13 + 72 * density;
+    p[i + 3] = 255;
+  }
+
+  // Radius in the emitting plane. The first image is bent up around the
+  // shadow, and its more foreshortened reflection appears below it.
+  function emission(r, angle) {
+    if (r < 1.32 || r > 7.6) return 0;
+    const t = r - 1.32;
+    const shear = angle * 2 + r * 4;
+    const warp = sample(shear, r * 10) * 0.032 + sample(shear * 3, r * 20) * 0.014;
+    const q = r + warp;
+    const grain =
+      sample(q * 19, shear) * 0.52 + sample(q * 55, shear * 3) * 0.34 + sample(q * 136, shear * 8) * 0.14;
+    return grain ** 2 * 5 * min(1, t * 10) * exp(-t * 0.78) * min(1, 7.6 - r);
+  }
+  const radius = 168;
+  function plasma(p, i, u, v) {
+    const x = u / radius,
+      y = v / radius;
+    const r = sqrt(x * x + y * y) + 0.0001,
+      ray = r - 1;
+    if (r > 7 || abs(y) > 2.46) return;
+    const radial = y / (y < 0 ? 0.17 : 0.071);
+    const a = Math.atan2(y, x);
+    const near = 1 / (1 + exp(-y * 36));
+    const lens =
+      r > 1 ? emission(sqrt(x * x + radial * radial) * (1 - 1.03 / (r * r)), a) * (1.2 - 0.6 * near) : 0;
+    const disk = y > -0.2 ? emission(sqrt(x * x + 100 * y * y), a) * 1.68 * near : 0;
+    const corona = exp(-abs(ray) * 3.28) * (ray < 0 ? 0.055 : 0.34);
+    const ring =
+      (0.21 * exp(-abs(ray) * 17) + 1.2 * exp(-abs(ray) * 121) + 4 * exp(-ray * ray * 15700)) *
+      (1 - 0.31 * x);
+    const opacity = min(1, max(0, 1.53 - r) * 2.9);
+    const horizontal = exp((-abs(y) * 3) / (0.7 + abs(x) * 0.22));
+    const flare =
+      (horizontal * (0.17 + 1.55 * exp(-((x * x - 2.25) ** 2) * 0.67)) + exp(-abs(y) * 26) * 2.4) *
+      exp(-x * x * 0.114);
+    const lum = ring + corona + (disk + lens) * (0.89 - 0.18 * sin(x)) + flare * (1 - opacity);
+    const edge = min(1, max(0, (abs(x) - 1.15) * 0.39));
+    const blue = edge * (x < 0 ? 1 : 0.42);
+    const purple = x > 0 ? edge : 0;
+    const R = lum * (1.86 - blue * 1.65 - purple * 0.51);
+    const G = lum * (0.65 + blue * 0.45 - purple * 0.7);
+    const B = lum * (0.25 + edge * 1.7);
+    const alpha = max(opacity, min(1, lum * 2.2));
+    p[i] = ((1 - exp(-R)) * 255) / alpha;
+    p[i + 1] = ((1 - exp(-G)) * 255) / alpha;
+    p[i + 2] = ((1 - exp(-B)) * 255) / alpha;
+    p[i + 3] = 255 * alpha;
+  }
+  let sky = surface(720, 400, nebula);
+  let disk = surface(radius * 14, radius * 5, plasma);
+  const trails = Array.from({ length: 860 }, () => [random() * tau, 1.4 + random() ** 1.4 * 4.5, random()]);
+  const stars = Array.from({ length: 1280 }, () => [random() * tau, random(), random()]);
+  function glow(x, y, r, color, a) {
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, color);
+    g.addColorStop(0.22, color + "69");
+    g.addColorStop(1, color + "00");
+    ctx.globalAlpha = a;
+    ctx.fillStyle = g;
+    ctx.fillRect(x - r, y - r, 2 * r, 2 * r);
+  }
+  function stroke(color, alpha, width) {
+    ctx.globalAlpha = alpha;
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.stroke();
+  }
+  function draw({
+    time = 0,
+    tilt = 0,
+    yaw = 0,
+    zoom = 1,
+    side = 0,
+    charge = 0,
+    blast = 0,
+    transfer = -1,
+    reduced = false,
+  }) {
+    if (!sky || !canvas.width || !canvas.height) return;
+    const w = canvas.width,
+      h = canvas.height,
+      r = min(w * 0.18, h * 0.165) * zoom;
+    if (reduced) {
+      time = 0;
+      blast = 0;
+    }
+    const cyan = "#41e7ff",
+      violet = "#d385ff",
+      gold = "#ffcc8a";
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, w * 0.5, h * 0.45);
+    const width = max(w, h * 1.8) * 1.13;
+    ctx.drawImage(sky, -width * (0.5 + yaw * 0.024), -width * (0.269 + tilt * 0.019), width, width / 1.8);
+    ctx.globalCompositeOperation = "lighter";
+    glow(-2.6 * r, 0, 2.65 * r, "#0061b7", 0.19 - side * 0.14);
+    glow(2.6 * r, 0, 2.65 * r, "#8324bc", 0.19 + side * 0.14);
+    for (const [a, d, z] of stars) {
+      const depth = (d + time * 0.006 * z) % 1;
+      const len = depth * width * 0.61 + blast * r;
+      const x = cos(a) * len - yaw * w * z * 0.03,
+        y = sin(a) * len - tilt * h * z * 0.03;
+      const size = (0.31 + z * z * z) * max(1, r / 112);
+      ctx.globalAlpha = (0.67 + 0.32 * sin(time * 0.7 + a * 75)) * min(1, depth * 8);
+      ctx.fillStyle = z > 0.77 ? "#ffefde" : "#8ccaff";
+      ctx.fillRect(x, y, size, size);
+      if (z > 0.981) glow(x, y, size * 6, x < 0 ? cyan : violet, 0.48);
+      if (blast > 0.05 || charge > 0.05) {
+        const pull = (0.22 * blast - 0.056 * charge) * z;
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(x * (1 + pull), y * (1 + pull));
+        stroke(x < 0 ? cyan : violet, 0.56 * max(blast, charge) * z, size * 0.73);
+      }
+    }
+    ctx.rotate(-0.115 + yaw * 0.225 + sin(time * 0.17) * 0.017);
+    ctx.scale(r, r * (1 + 0.054 * tilt));
+    ctx.globalCompositeOperation = "source-over";
+    ctx.globalAlpha = 1;
+    ctx.drawImage(disk, -7, -2.5, 14, 5);
+    ctx.globalCompositeOperation = "lighter";
+    const flow = ctx.createLinearGradient(-4, 0, 4, 0);
+    flow.addColorStop(0, cyan);
+    flow.addColorStop(0.38, gold);
+    flow.addColorStop(0.62, gold);
+    flow.addColorStop(1, violet);
+    for (const [phase, dist, z] of trails) {
+      const a = phase + (time * (0.29 + charge * 0.06)) / dist ** 1.5;
+      const c = cos(a),
+        s = sin(a);
+      const x = dist * c,
+        y = dist * s * (s < 0 ? 0.17 : 0.1);
+      const k = s < 0 ? 0.5 + 0.5 * sqrt(1 + 4.12 / (x * x + y * y)) : 1;
+      const dx = x * k,
+        dy = y * k;
+      ctx.beginPath();
+      ctx.moveTo(dx, dy);
+      const len = (0.007 + 0.049 * z) * (1 + charge + blast * 3);
+      ctx.lineTo(dx - len * s, dy + len * c * (s < 0 ? 0.68 : 0.1));
+      stroke(flow, (0.065 + 0.31 * z * z) * min(1, abs(s) * 10), (0.36 + z * 0.6) / radius);
+    }
+    if (transfer >= 0 && transfer <= 1) {
+      const sign = side > 0 ? -1 : 1;
+      const x = (transfer - 0.5) * 8 * sign;
+      const y = -1.2 / sqrt(1 + x * x * 0.87);
+      const color = sign > 0 ? cyan : violet;
+      glow(x, y, 0.66, color, 0.85);
+      glow(x, y, 0.145, "#fffefa", 1);
+      for (let n = 0; n < 34; ++n) {
+        const u = x - n * 0.035 * sign;
+        ctx.beginPath();
+        ctx.moveTo(u, -1.2 / sqrt(1 + u * u * 0.87));
+        const v = u - 0.035 * sign;
+        ctx.lineTo(v, -1.2 / sqrt(1 + v * v * 0.87));
+        stroke(color, (1 - n / 34) ** 2, 0.024 * (1 - n / 34));
+      }
+    }
+    if (charge || blast) {
+      glow(0, 0, 2.18, side > 0 ? violet : cyan, 0.34 * charge + 0.52 * blast);
+      ctx.beginPath();
+      ctx.arc(0, 0, 1 + (1 - blast) * 3, 0, tau);
+      for (let n = 1; n <= 8; n++) stroke(flow, (0.65 * blast) / (n * n), 0.009 * n * n);
+      ctx.beginPath();
+      ctx.arc(0, 0, 1.023, 0, tau);
+      stroke(gold, 0.55 * charge, 0.035);
+    }
+    ctx.restore();
+  }
+  return {
+    draw,
+    dispose() {
+      if (sky) {
+        sky.width = disk.width = 0;
+        sky = disk = null;
+      }
+    },
+  };
+}
+// end embedded lens2d
+// start embedded score
+// Original score for the two orbits. All signals, including the room response,
+// are synthesized locally. The sole AudioContext is created by enable().
+function createDuelScore() {
+  let live = null;
+  let disposed = false;
+  const unit = (n) => (Number.isFinite(n) ? Math.max(0, Math.min(1, n)) : 0);
+  const hz = (key) => 440 * 2 ** ((key - 69) / 12);
+  const beat = 60 / 76;
+
+  function build(ctx) {
+    function gain(level, out) {
+      const node = ctx.createGain();
+      node.gain.value = level;
+      node.connect(out);
+      return node;
+    }
+    function filter(type, hz, out) {
+      const node = ctx.createBiquadFilter();
+      node.type = type;
+      node.frequency.value = hz;
+      node.Q.value = 0.65;
+      node.connect(out);
+      return node;
+    }
+    function pan(side, out) {
+      if (!ctx.createStereoPanner) return out;
+      const node = ctx.createStereoPanner();
+      node.pan.value = side;
+      node.connect(out);
+      return node;
+    }
+    function osc(type, frequency, out, time = ctx.currentTime) {
+      const node = ctx.createOscillator();
+      node.type = type;
+      node.frequency.value = frequency;
+      node.connect(out);
+      node.start(time);
+      return node;
+    }
+
+    // Keep headroom after the compressor, with a bounded transfer curve even
+    // when several hits coincide. The master also fades on shutdown.
+    const master = gain(0, ctx.destination);
+    const ceiling = ctx.createWaveShaper();
+    ceiling.curve = Float32Array.from({ length: 1025 }, (_, i) => 0.3 * Math.tanh((i - 512) / 190));
+    ceiling.connect(master);
+    const limiter = ctx.createDynamicsCompressor();
+    limiter.threshold.value = -14;
+    limiter.knee.value = 9;
+    limiter.ratio.value = 8;
+    limiter.attack.value = 0.004;
+    limiter.release.value = 0.26;
+    limiter.connect(ceiling);
+    const mix = filter("highpass", 32, filter("lowpass", 6100, limiter));
+    const air = gain(1, mix);
+    master.gain.setTargetAtTime(0.57, ctx.currentTime, 0.12);
+
+    // Independent stereo reflections with a dark decaying tail. Reuse the
+    // same texture for the brief, filtered air sound at each camera cut.
+    const room = ctx.createConvolver();
+    const ir = ctx.createBuffer(2, Math.floor(ctx.sampleRate * 1.95), ctx.sampleRate);
+    const noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+    const wind = noise.getChannelData(0);
+    let seed = 62419;
+    const random = () => (seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 2147483648 - 1;
+    for (let i = 0; i < wind.length; i++) wind[i] = random();
+    for (let channel = 0; channel < 2; channel++) {
+      const data = ir.getChannelData(channel);
+      let color = 0;
+      for (let i = 0; i < data.length; i++) {
+        const t = i / ctx.sampleRate;
+        color += 0.37 * (random() - color);
+        if (t > 0.024) data[i] = color * Math.exp(-3.9 * t);
+      }
+    }
+    room.buffer = ir;
+    room.connect(gain(0.28, mix));
+    air.connect(filter("highpass", 190, room));
+    for (const side of [-1, 1]) {
+      const delay = ctx.createDelay(1);
+      delay.delayTime.value = beat * (side < 0 ? 0.375 : 0.5);
+      const echo = filter("lowpass", 2700, delay);
+      air.connect(echo);
+      delay.connect(gain(0.19, echo));
+      delay.connect(gain(0.17, pan(side * 0.78, mix)));
+    }
+
+    // A D/A pedal and slowly breathing upper voices. The four voicings share
+    // common tones so a skipped step can settle without a hard key change.
+    const voicings = [
+      [50, 53, 57, 64],
+      [50, 55, 57, 60],
+      [48, 53, 57, 64],
+      [50, 55, 60, 64],
+    ];
+    const pad = filter("lowpass", 760, gain(0.68, air));
+    const voices = [38, 45, ...voicings[0]].map((key, i) => {
+      const volume = [0.08, 0.044, 0.041, 0.026, 0.027, 0.022][i];
+      const envelope = gain(volume, pan([0, 0.04, -0.44, 0.55, -0.24, 0.28][i], pad));
+      osc("sine", 0.042 + i * 0.019, gain(volume * 0.34, envelope.gain));
+      const tone = osc(i === 2 || i === 4 ? "triangle" : "sine", hz(key), envelope);
+      tone.detune.value = [0, 0, -3, 4, 2, -5][i];
+      return tone;
+    });
+
+    // Keep the rising fifth alive but silent between holds. Per-frame input
+    // touches AudioParams only, without allocating nodes or timers.
+    const swell = gain(0, air);
+    const lift = filter("lowpass", 460, gain(0.78, swell));
+    const tension = [1, 1.5, 2.002].map((ratio, i) =>
+      osc(
+        i === 1 ? "triangle" : "sine",
+        hz(50) * ratio,
+        gain([0.09, 0.07, 0.032][i], pan((i - 1) * 0.55, lift)),
+      ),
+    );
+    let pressure = 0;
+    function charge(value) {
+      const v = unit(value);
+      if (v === pressure) return;
+      pressure = v;
+      const now = ctx.currentTime;
+      swell.gain.setTargetAtTime(v ** 1.35, now, v ? 0.048 : 0.035);
+      lift.frequency.setTargetAtTime(460 + v * 1750, now, 0.08);
+      for (const tone of tension) tone.detune.setTargetAtTime(1200 * v * v, now, 0.06);
+    }
+    function note(key, t, length, volume, side, lastKey = key) {
+      const envelope = gain(0, pan(side, air));
+      const tone = osc("sine", hz(key), envelope, t);
+      if (lastKey !== key) tone.frequency.exponentialRampToValueAtTime(hz(lastKey), t + length * 0.56);
+      envelope.gain.setValueAtTime(0, t);
+      envelope.gain.linearRampToValueAtTime(volume, t + 0.018);
+      envelope.gain.exponentialRampToValueAtTime(0.00008, t + length);
+      tone.stop(t + length + 0.02);
+    }
+    function sweep(time, side, level) {
+      const source = ctx.createBufferSource();
+      source.buffer = noise;
+      const envelope = gain(0, pan(side * 0.4, air));
+      const breeze = filter("bandpass", 360, envelope);
+      source.connect(breeze);
+      breeze.frequency.setValueAtTime(360, time);
+      breeze.frequency.exponentialRampToValueAtTime(2100, time + 0.21);
+      breeze.frequency.exponentialRampToValueAtTime(450, time + 0.7);
+      envelope.gain.setValueAtTime(0, time);
+      envelope.gain.linearRampToValueAtTime(level, time + 0.18);
+      envelope.gain.exponentialRampToValueAtTime(0.0001, time + 0.72);
+      source.start(time, 0, 0.74);
+    }
+    let lastCue = -Infinity,
+      lastBurst = -Infinity;
+    function cue({ index = 0, web = false, final = false } = {}) {
+      const t = ctx.currentTime;
+      if (t - lastCue < 0.15) return;
+      lastCue = t;
+      const chord = final ? [50, 57, 62, 64] : voicings[(index >>> 0) % voicings.length];
+      chord.forEach((key, i) => voices[i + 2].frequency.setTargetAtTime(hz(key), t, 0.125));
+      const side = web ? 1 : -1;
+      sweep(t, side, 0.046);
+      // Local rises through a fifth, web answers downwards. At resolution
+      // their notes meet in the centre and leave the add9 ringing.
+      const theme = final ? [57, 64, 69, 74] : web ? [76, 72, 69] : [62, 69, 74];
+      theme.forEach((key, i) => {
+        const at = t + 0.12 + i * beat * 0.375;
+        const x = side * (0.62 - i * 0.2);
+        note(key, at, 2.3, 0.093 - i * 0.014, x);
+        note(key + 12, at + 0.008, 0.9, 0.013, x * 0.5);
+      });
+    }
+    function burst(power) {
+      charge(0);
+      const t = ctx.currentTime,
+        v = unit(power);
+      if (!v || t - lastBurst < 0.32) return;
+      lastBurst = t;
+      note(50, t, 1.25, 0.19 * v, 0, 33);
+      sweep(t, 0, 0.109 * v);
+      [62, 69, 74, 76, 81].forEach((key, i) => note(key, t + 0.045 * i, 2.5, 0.055 * v, (i - 2) * 0.38));
+    }
+    return { master, charge, cue, burst };
+  }
+
+  // A stale permission/resume promise must not restart a muted session.
+  function disable() {
+    const session = live;
+    if (!session) return;
+    live = null;
+    document.removeEventListener("visibilitychange", visibility);
+    const { ctx, engine } = session;
+    const close = () => ctx.close().catch(() => {});
+    if (!engine || ctx.state !== "running") return close();
+    const volume = engine.master.gain;
+    volume.cancelScheduledValues(ctx.currentTime);
+    volume.setTargetAtTime(0, ctx.currentTime, 0.009);
+    setTimeout(close, 65);
+  }
+  async function visibility() {
+    const session = live;
+    if (!session) return;
+    try {
+      if (document.hidden) {
+        session.engine?.charge(0);
+        await session.ctx.suspend();
+      } else await session.ctx.resume();
+    } catch {
+      if (live === session) disable();
+    }
+  }
+  async function enable() {
+    if (disposed || document.hidden) return false;
+    if (live) return live.ready;
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!Audio) return false;
+    let ctx;
+    try {
+      ctx = new Audio();
+    } catch {
+      return false;
+    }
+    const session = (live = { ctx });
+    document.addEventListener("visibilitychange", visibility);
+    session.ready = (async () => {
+      try {
+        await ctx.resume();
+        if (live !== session) return false;
+        if (document.hidden || ctx.state !== "running") {
+          disable();
+          return false;
+        }
+        session.engine = build(ctx);
+        return true;
+      } catch {
+        if (live === session) disable();
+        return false;
+      }
+    })();
+    return session.ready;
+  }
+  function current() {
+    return !document.hidden && live?.ctx.state === "running" ? live.engine : null;
+  }
+  return {
+    enable,
+    disable,
+    cue: (step) => current()?.cue(step),
+    charge: (value) => current()?.charge(value),
+    burst: (power) => current()?.burst(power),
+    dispose() {
+      disposed = true;
+      disable();
+    },
+  };
+}
+// end embedded score
+// start embedded reel
+// One anonymous, silent vertical film. The caller draws only the demo animation
+// into a dedicated canvas. No screen capture, recordings, DOM text or assets.
+function createDuelReel({ canvas, onFrame, onProgress = () => {} }) {
+  const formats = [
+    "video/mp4;codecs=avc1.42E01F",
+    "video/mp4",
+    "video/webm;codecs=vp9",
+    "video/webm;codecs=vp8",
+    "video/webm",
+  ].filter((type) => {
+    try {
+      return typeof MediaRecorder !== "undefined" && MediaRecorder.isTypeSupported(type);
+    } catch {
+      return false;
+    }
+  });
+  const supported =
+    formats.length > 0 &&
+    typeof HTMLCanvasElement !== "undefined" &&
+    typeof HTMLCanvasElement.prototype.captureStream === "function";
+  const W = 720,
+    H = 1280,
+    sceneH = 850;
+  const colors = ["#78f9f1", "#d4a7ff", "#78f9f1", "#d4a7ff", "#ffcf87"];
+  const shots = [
+    ["Codex", "发起评审", "哪条绿边更显眼？", "找空闲 GPU，你会选 A 还是 B？"],
+    ["Gemini", "第一轮", "把整条左边点亮", "沿着左侧扫一眼，就能找到空闲卡。"],
+    ["Codex", "反例", "四五张卡同时亮呢？", "满屏绿线，可能抢了选中框的风头。"],
+    ["Gemini", "第二轮", "短边更克制，但有个坑", "卡片一高，两格绿边可能被彩条淹没。"],
+    ["Codex", "最终方案", "只亮两格，提亮卡号", "两秒内能找到吗？还没做计时测试。"],
+  ];
+  const clamp = (x) => Math.max(0, Math.min(1, x));
+  const face = '"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif';
+  const mono = "ui-monospace,SFMono-Regular,Menlo,monospace";
+
+  function paint(c, index, phase) {
+    const accent = colors[index],
+      [speaker, section, headline, note] = shots[index];
+    const text = (s, x, y, size, weight, color, width, family = face) => {
+      c.font = weight + " " + size + "px " + family;
+      c.fillStyle = color;
+      c.fillText(s, x, y, width);
+    };
+    const rect = (x, y, w, h, color) => {
+      c.fillStyle = color;
+      c.fillRect(x, y, w, h);
+    };
+    const shade = (y, bottom, from, to) => {
+      const gradient = c.createLinearGradient(0, y, 0, bottom);
+      gradient.addColorStop(0, from);
+      gradient.addColorStop(1, to);
+      rect(0, y, W, bottom - y, gradient);
+    };
+    rect(0, 0, W, H, "#060917");
+    const scale = Math.max(W / canvas.width, sceneH / canvas.height);
+    const w = canvas.width * scale,
+      h = canvas.height * scale;
+    c.save();
+    c.beginPath();
+    c.rect(0, 0, W, sceneH);
+    c.clip();
+    c.drawImage(canvas, (W - w) / 2, (sceneH - h) / 2, w, h);
+    c.restore();
+    shade(0, 182, "#050716eb", "#05071600");
+    shade(645, sceneH, "#06091700", "#060917");
+    const glow = c.createRadialGradient(100, 966, 1, 100, 966, 475);
+    glow.addColorStop(0, accent + "15");
+    glow.addColorStop(1, accent + "00");
+    rect(0, 530, W, 750, glow);
+
+    // Linked orbits, repeated at a fixed position across all five cuts.
+    for (const sign of [1, -1]) {
+      c.beginPath();
+      c.ellipse(72, 92, 25, 12, (sign * Math.PI) / 4, 0, Math.PI * 2);
+      c.strokeStyle = sign > 0 ? colors[0] : colors[1];
+      c.lineWidth = 4.3;
+      c.stroke();
+    }
+    text("Ask Chat Gemini", 111, 102, 28, 680, "#f1f5ff", 320);
+    text("v0.5", 573, 100, 21, 500, "#c0c7e4", 80, mono);
+
+    // Hold the opening and closing frames for thumbnails. Intermediate cuts
+    // move the caption as a unit rather than making viewers wait for typing.
+    const enter = index ? clamp(phase * 16) : 1;
+    const leave = index === shots.length - 1 ? 1 : clamp((1 - phase) * 22);
+    c.save();
+    c.globalAlpha = Math.min(enter, leave);
+    c.translate(0, 24 * (1 - enter) ** 2 - 10 * (1 - leave));
+    rect(55, 787, 34, 3, accent);
+    text(speaker + "   /   " + section, 104, 796, 25, 650, accent, 384);
+    text("0" + (index + 1) + " / 05", 536, 795, 21, 550, "#c4cbe6", 120, mono);
+    text(headline, 52, 879, 49, 760, "#f6f8ff", 584);
+    text(note, 54, 940, 29, 480, "#d4dbf1", 580);
+
+    // Draw the two anonymous design alternatives with the same example data.
+    // A fixed layout lets the viewer compare the length of the marker at a glance.
+    for (let i = 0; i < 2; i++) {
+      const x = 54 + i * 298,
+        y = 990;
+      const selected = index === 1 ? !i : index >= 3 && i;
+      c.beginPath();
+      if (c.roundRect) c.roundRect(x, y, 280, 94, 16);
+      else c.rect(x, y, 280, 94);
+      c.fillStyle = selected ? "#162538" : "#0e1424";
+      c.fill();
+      c.lineWidth = selected ? 2.5 : 1.5;
+      c.strokeStyle = selected ? accent : "#384259";
+      c.stroke();
+      rect(x + 15, y + 13, 6, i ? 33 : 68, "#68f2ae");
+      text("GPU 01", x + 34, y + 40, 22, 700, "#89f8c0", 95, mono);
+      text(i ? "B  两格" : "A  通高", x + 164, y + 39, 21, 600, selected ? accent : "#ced4e7", 105);
+      for (let k = 0; k < 19; k++) rect(x + 34 + 12 * k, y + 61, 9, 9, k ? "#394762" : "#72dde3");
+    }
+    c.restore();
+    for (let i = 0; i < 5; i++) {
+      rect(54 + 118 * i, 1131, 108, 3, "#2a3349");
+      rect(54 + 118 * i, 1131, 108 * (i < index ? 1 : i === index ? phase : 0), 3, colors[i]);
+    }
+    text("匿名评审复盘   ·   数据为示意", 54, 1177, 20, 480, "#929fbf", 548);
+  }
+
+  let active = null;
+  const abort = () => new DOMException("短片录制已取消", "AbortError");
+  function cancel() {
+    active?.(abort());
+  }
+
+  async function record() {
+    if (!supported) throw Error("此浏览器不支持本地短片录制，请使用支持画布录制的浏览器。");
+    if (active) throw Error("正在录制，请先结束当前短片。");
+    if (document.hidden) throw abort();
+    if (!canvas?.width || !canvas.height || typeof onFrame !== "function") throw Error("缺少演示画布。");
+    return new Promise((resolve, reject) => {
+      const output = document.createElement("canvas");
+      output.width = W;
+      output.height = H;
+      const ctx = output.getContext("2d", { alpha: false });
+      const chunks = [];
+      let recorder,
+        stream,
+        timer,
+        animation,
+        start,
+        prev = -1,
+        ending = false;
+      const visibility = () => {
+        if (document.hidden) cancel();
+      };
+      function finish(error, blob) {
+        if (active !== finish) return;
+        active = null;
+        clearTimeout(timer);
+        cancelAnimationFrame(animation);
+        document.removeEventListener("visibilitychange", visibility);
+        window.removeEventListener("pagehide", cancel);
+        if (recorder) {
+          recorder.ondataavailable = recorder.onerror = recorder.onstop = null;
+          try {
+            if (recorder.state !== "inactive") recorder.stop();
+          } catch {}
+        }
+        for (const track of stream?.getTracks() || []) track.stop();
+        output.width = output.height = 0;
+        chunks.length = 0;
+        if (error) reject(error);
+        else resolve(blob);
+      }
+      active = finish;
+      const fps = navigator.hardwareConcurrency <= 4 ? 18 : 24;
+      const duration = 16.5;
+      // Real elapsed time determines each cut. Slow devices simply skip frames.
+      function tick(now) {
+        if (active !== finish) return;
+        if (document.hidden) return cancel();
+        try {
+          const seconds = Math.min(duration, Math.max(0, (now - start) / 1000));
+          const frame = Math.floor(seconds * fps);
+          if (frame !== prev) {
+            const step = (seconds * shots.length) / duration;
+            const index = Math.min(shots.length - 1, Math.floor(step));
+            const phase = step - index;
+            onFrame({ index, phase, time: seconds });
+            if (active !== finish) return;
+            paint(ctx, index, phase);
+            onProgress(seconds / duration);
+            prev = frame;
+          }
+          if (active !== finish) return;
+          if (now - start >= duration * 1000 + 180) {
+            ending = true;
+            recorder.stop();
+          } else animation = requestAnimationFrame(tick);
+        } catch (error) {
+          finish(error);
+        }
+      }
+      try {
+        if (!ctx) throw Error("浏览器无法创建短片画布。");
+        stream = output.captureStream(fps);
+        for (const mimeType of formats) {
+          try {
+            recorder = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 5600000 });
+            break;
+          } catch {}
+        }
+        if (!recorder) throw Error("无法启动本机视频编码器。");
+        recorder.onerror = (e) => finish(e.error || Error("视频编码失败。"));
+        recorder.ondataavailable = (e) => {
+          if (e.data?.size) chunks.push(e.data);
+        };
+        recorder.onstop = () => {
+          if (!ending || !chunks.length) return finish(Error("录制中断，请保持页面可见后重试。"));
+          finish(null, new Blob(chunks, { type: recorder.mimeType || chunks[0].type }));
+        };
+        document.addEventListener("visibilitychange", visibility);
+        window.addEventListener("pagehide", cancel);
+        timer = setTimeout(() => finish(Error("视频编码超时，请重试。")), 30000);
+        recorder.start();
+        start = performance.now();
+        tick(start);
+      } catch (error) {
+        finish(error);
+      }
+    });
+  }
+  return { supported, record, cancel };
+}
+// end embedded reel
+// start embedded cinema
+// The theater follows the same selected step as the reading view. All playback
+// controls are local, including when following a live file from either host.
+function createCinema() {
+  const $ = (id) => document.getElementById(id);
+  const root = $("cinema"),
+    space = $("cosmos"),
+    ruler = $("film-ruler"),
+    play = $("film-play"),
+    core = $("nucleus"),
+    tip = $("film-tip"),
+    exportBox = $("film-export"),
+    soundtrack = $("soundtrack");
+  const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+  const mix = (a, b, t) => a + (b - a) * t;
+  const two = (x) => String(x).padStart(2, "0");
+  const active = (button, value) => button.setAttribute("aria-pressed", String(value));
+  const cams = root.querySelectorAll("[data-shot]");
+  let renderer,
+    score,
+    raf,
+    sceneTime = 0,
+    last = 0,
+    lastCut = -100,
+    blastAt = -100,
+    shot = 0,
+    tilt = 0,
+    yaw = 0,
+    zoom = 1,
+    dragX = 0,
+    dragY = 0,
+    lens = 1,
+    holding = null,
+    drag = null,
+    session = 0,
+    startStep,
+    level = 0,
+    shake = 0,
+    noticeTimer,
+    quality = 1,
+    slow = 0;
+  let reel,
+    videoUrl,
+    ownFullscreen = false;
+  function notify(text) {
+    const out = $("film-notice");
+    out.textContent = text;
+    out.hidden = false;
+    clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(() => (out.hidden = true), 2950);
+  }
+  function build(width, height, software = false) {
+    let canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+    let backend;
+    if (!software) {
+      try {
+        backend = createHorizonGL(canvas);
+      } catch {
+        canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+      }
+    }
+    const kind = backend ? "webgl" : "2d";
+    backend ||= createHorizon2D(canvas);
+    return { canvas, kind, ...backend };
+  }
+  function mount(soft = false) {
+    renderer?.dispose();
+    renderer = build(32, 32, soft);
+    const target = renderer.canvas;
+    target.setAttribute("aria-hidden", "true");
+    target.addEventListener(
+      "webglcontextlost",
+      () => {
+        if (root.open && renderer?.canvas === target) {
+          mount(true);
+          resize();
+        }
+      },
+      { once: true },
+    );
+    root.dataset.renderer = renderer.kind;
+    space.replaceChildren(target);
+    resize();
+  }
+  function resize() {
+    if (!root.open || !renderer) return;
+    const w = space.clientWidth,
+      h = space.clientHeight;
+    if (!w || !h) return;
+    const ratio = Math.min(2, devicePixelRatio || 1, Math.sqrt(3150000 / w / h)) * quality;
+    renderer.canvas.width = Math.round(w * ratio);
+    renderer.canvas.height = Math.round(h * ratio);
+    paint(0);
+  }
+  function cue() {
+    score?.cue({
+      index: currentStep,
+      web: visibleFlow()[currentStep].site === web,
+      final: currentStep === visibleFlow().length - 1,
+    });
+  }
+  function sync() {
+    if (!root.open) return;
+    const list = visibleFlow(),
+      step = list[currentStep];
+    if (!step) return;
+    const remote = step.site === web;
+    root.style.setProperty("--accent", remote ? "#d8adff" : "#83fff5");
+    $("cine-local").setAttribute("aria-current", String(!remote));
+    $("cine-web").setAttribute("aria-current", String(remote));
+    $("cine-local").disabled = !list.some((s) => s.site === local);
+    $("cine-web").disabled = !list.some((s) => s.site === web);
+    $("film-title").textContent = step.heading || step.title;
+    $("film-line").textContent = currentText().slice(0, 450);
+    $("film-who").textContent = remote ? "Gemini" : hostName;
+    $("film-kind").textContent = currentMode === "review" ? step.title : step.edge || step.site;
+    $("film-prev").disabled = currentStep === 0;
+    $("film-next").disabled = currentStep === list.length - 1;
+    $("film-count").textContent = two(currentStep + 1) + " / " + two(list.length);
+    play.disabled = list.length < 2;
+    const running = playbackTimer !== null;
+    active(play, running);
+    play.setAttribute("aria-label", running ? "暂停" : "播放");
+    play.querySelector("path").setAttribute("d", running ? "M5 3h5v18H5zM14 3h5v18h-5z" : "M6 3 21 12 6 21z");
+    if (ruler.childElementCount !== list.length) {
+      ruler.replaceChildren();
+      list.forEach((s, i) => {
+        const button = document.createElement("button"),
+          label = document.createElement("span");
+        button.title = two(i + 1) + " · " + s.title;
+        label.textContent = button.title;
+        button.append(document.createElement("i"), label);
+        button.onclick = () => jump(i);
+        ruler.append(button);
+      });
+    }
+    for (const [i, b] of Array.from(ruler.children).entries()) {
+      b.classList.toggle("past", i < currentStep);
+      b.setAttribute("aria-current", String(i === currentStep));
+    }
+    const current = ruler.children[currentStep];
+    if (
+      current.offsetLeft < ruler.offsetLeft ||
+      current.offsetLeft + current.offsetWidth > ruler.offsetLeft + ruler.clientWidth ||
+      ruler.scrollLeft > 0
+    )
+      ruler.scrollLeft =
+        current.offsetLeft - ruler.offsetLeft - (ruler.clientWidth - current.offsetWidth) / 2;
+    if (startStep !== step) {
+      startStep = step;
+      lastCut = sceneTime;
+      cue();
+      if (!motion.matches)
+        $("film-title").animate?.(
+          [
+            { opacity: 0.4, transform: "translateY(8px)" },
+            { opacity: 1, transform: "none" },
+          ],
+          { duration: 510, easing: "ease-out" },
+        );
+      if (motion.matches) paint(0);
+    }
+  }
+  function camera(time, index, mode) {
+    if (mode === 1) return [-0.71, -0.61 + 0.21 * Math.sin(time * 0.27), 1.32];
+    if (mode === 2) return [0.94, 0.79 + Math.sin(time * 0.22) * 0.19, 0.85];
+    return [
+      [0.02, -0.06, 1.02],
+      [-0.35, -0.63, 1.11],
+      [0.27, 0.23, 0.92],
+      [0.53, -0.7, 0.93],
+      [-0.06, 0.02, 0.98],
+    ][index % 5];
+  }
+  function paint(dt) {
+    if (!renderer || !root.open || !renderer.canvas.width) return;
+    const reduced = motion.matches;
+    const step = visibleFlow()[currentStep];
+    const progress = sceneTime - lastCut;
+    level = holding === null ? 0 : clamp((performance.now() - holding) / 1150, 0, 1);
+    if (holding !== null) {
+      core.style.setProperty("--hold", level);
+      score?.charge(level);
+    }
+    const t = reduced ? 0 : sceneTime;
+    const blast = reduced ? 0 : shake * clamp(1 - (sceneTime - blastAt) / 1.35, 0, 1);
+    const [a, b, c] = camera(t, currentStep, shot);
+    const k = dt === 0 || reduced ? 1 : 1 - Math.exp(-dt * 3.3);
+    tilt = mix(tilt, clamp(a + dragY, -1, 1), k);
+    yaw = mix(yaw, clamp(b + dragX + Math.sin(t * 0.17) * 0.085, -1, 1), k);
+    zoom = mix(zoom, clamp((c + 0.025 * Math.sin(t * 0.33)) * lens + 0.19 * level, 0.66, 1.58), k);
+    renderer.draw({
+      time: t,
+      tilt,
+      yaw,
+      zoom: zoom * (1 - 0.18 * blast),
+      side: step.site === web ? 1 : -1,
+      charge: level,
+      blast,
+      transfer: !reduced && step.edge && progress < 2.8 ? progress / 2.8 : -1,
+      reduced,
+    });
+  }
+  function loop(now) {
+    raf = 0;
+    if (!root.open || document.hidden || exportBox.open) return;
+    if (!last || now - last >= (renderer?.kind === "2d" ? 38 : 26)) {
+      const dt = last ? Math.min(0.14, (now - last) / 1000) : 0;
+      if (last && now - last > 85 && quality > 0.61) slow++;
+      else slow = Math.max(0, slow - 1);
+      if (slow > 8) {
+        quality = Math.max(0.6, quality * 0.82);
+        resize();
+        slow = 0;
+      }
+      last = now;
+      sceneTime += dt;
+      paint(dt);
+    }
+    if (!motion.matches || holding !== null) raf = requestAnimationFrame(loop);
+  }
+  function wake() {
+    cancelAnimationFrame(raf);
+    last = 0;
+    if (root.open) raf = requestAnimationFrame(loop);
+  }
+  function setShot(i) {
+    shot = i;
+    dragX = dragY = 0;
+    lens = 1;
+    cams.forEach((b, n) => active(b, n === shot));
+    if (motion.matches) paint(0);
+  }
+  cams.forEach((b, i) => (b.onclick = () => setShot(i)));
+  function start() {
+    if (root.open) return;
+    endConversation();
+    stopPlayback();
+    score = createDuelScore();
+    session++;
+    root.showModal();
+    root.classList.remove("clean");
+    active($("film-clean"), false);
+    space.tabIndex = -1;
+    $("cine-local").querySelector("span").textContent = hostName;
+    if (hostName === "Antigravity")
+      $("cine-local").querySelector("path").setAttribute("d", "M4 25Q11 24 14 12Q17 3 20 12Q24 25 29 25");
+    $("make-reel").hidden = !!evidence || currentMode !== "review";
+    $("screen").hidden = !document.fullscreenEnabled;
+    tip.style.opacity = 1;
+    startStep = null;
+    quality = 1;
+    slow = 0;
+    sceneTime = 0;
+    blastAt = -100;
+    setShot(0);
+    sync();
+    mount();
+    wake();
+  }
+  function close() {
+    if (!root.open) return;
+    if (exportBox.open) exportBox.close();
+    if (ownFullscreen && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    ownFullscreen = false;
+    root.close();
+    stopPlayback();
+    session++;
+    cancelAnimationFrame(raf);
+    drag = null;
+    holding = null;
+    level = 0;
+    core.classList.remove("charging");
+    core.style.setProperty("--hold", 0);
+    score?.dispose();
+    score = null;
+    active(soundtrack, false);
+    renderer?.dispose();
+    renderer = null;
+    space.replaceChildren();
+    ruler.replaceChildren();
+    root.classList.remove("clean");
+    $("film-notice").hidden = true;
+    updateScene();
+  }
+  const clean = () => {
+    active($("film-clean"), root.classList.toggle("clean"));
+    $("film-clean").focus({ preventScroll: true });
+  };
+  $("film-clean").onclick = clean;
+  $("launch-film").onclick = start;
+  $("leave").onclick = close;
+  $("film-more").onclick = () => {
+    close();
+    stage.focus({ preventScroll: true });
+  };
+  root.addEventListener("cancel", (e) => {
+    e.preventDefault();
+    if (root.classList.contains("clean")) clean();
+    else close();
+  });
+  $("film-prev").onclick = () => moveStep(-1);
+  $("film-next").onclick = () => moveStep(1);
+  play.onclick = () => {
+    playButton.click();
+    sync();
+  };
+  function seekSpeaker(site) {
+    const list = visibleFlow();
+    for (let k = 1; k <= list.length; k++) {
+      const index = (currentStep + k) % list.length;
+      if (list[index].site === site) {
+        jump(index);
+        return;
+      }
+    }
+  }
+  $("cine-local").onclick = () => seekSpeaker(local);
+  $("cine-web").onclick = () => seekSpeaker(web);
+  $("screen").onclick = async () => {
+    try {
+      // A modal dialog cannot itself become a fullscreen element.
+      if (!document.fullscreenElement) {
+        await document.documentElement.requestFullscreen();
+        ownFullscreen = true;
+      } else {
+        await document.exitFullscreen();
+        ownFullscreen = false;
+      }
+    } catch {
+      notify("这个窗口暂时无法进入全屏");
+    }
+  };
+  soundtrack.onclick = async () => {
+    const id = session;
+    if (soundtrack.getAttribute("aria-pressed") === "true") {
+      active(soundtrack, false);
+      score.disable();
+      return;
+    }
+    const ok = await score.enable();
+    if (id !== session) return;
+    active(soundtrack, ok);
+    if (ok) cue();
+    else notify("当前浏览器无法播放配乐");
+  };
+  function begin() {
+    if (holding !== null) return;
+    holding = performance.now();
+    core.classList.add("charging");
+    stopPlayback();
+    tip.style.opacity = 0;
+    wake();
+  }
+  function release(fire) {
+    if (holding === null) return;
+    shake = clamp((performance.now() - holding) / 1150, 0.32, 1);
+    holding = null;
+    core.classList.remove("charging");
+    core.style.setProperty("--hold", 0);
+    score?.charge(0);
+    if (fire) {
+      blastAt = sceneTime;
+      score?.burst(shake);
+      jump((currentStep + 1) % visibleFlow().length);
+    }
+    wake();
+  }
+  core.onpointerdown = (e) => {
+    if (e.button === 0 && e.isPrimary) {
+      core.setPointerCapture(e.pointerId);
+      begin();
+    }
+  };
+  core.onpointerup = (e) => {
+    if (e.isPrimary) release(true);
+  };
+  core.onpointercancel = core.onlostpointercapture = () => release(false);
+  core.oncontextmenu = (e) => e.preventDefault();
+  core.onclick = (e) => {
+    if (e.detail === 0) {
+      begin();
+      release(true);
+    }
+  };
+  space.onpointerdown = (e) => {
+    if (!e.isPrimary || e.button !== 0) return;
+    space.setPointerCapture(e.pointerId);
+    drag = { x: e.clientX, y: e.clientY, u: dragX, v: dragY };
+    tip.style.opacity = 0;
+  };
+  space.onpointermove = (e) => {
+    if (!drag || !e.isPrimary) return;
+    dragX = clamp(drag.u + ((e.clientX - drag.x) / space.clientWidth) * 2.6, -1.8, 1.8);
+    dragY = clamp(drag.v + ((drag.y - e.clientY) / space.clientHeight) * 3.2, -1.9, 1.9);
+    if (motion.matches) paint(0);
+  };
+  space.onlostpointercapture = () => (drag = null);
+  space.ondblclick = () => setShot(0);
+  root.addEventListener(
+    "wheel",
+    (event) => {
+      if (exportBox.open || event.ctrlKey || ruler.contains(event.target)) return;
+      event.preventDefault();
+      lens = clamp(lens * Math.exp(-0.001 * event.deltaY), 0.59, 1.85);
+      if (motion.matches) paint(0);
+    },
+    { passive: false },
+  );
+  root.addEventListener("keydown", (e) => {
+    if (e.isComposing || e.metaKey || e.altKey || e.ctrlKey || exportBox.open) return;
+    if (e.key === "ArrowLeft" && currentStep > 0) moveStep(-1);
+    else if (e.key === "ArrowRight" && currentStep + 1 < visibleFlow().length) moveStep(1);
+    else if (e.key === " " && !e.repeat) play.click();
+    else if (e.key.toLowerCase() === "h") clean();
+    else if (["1", "2", "3"].includes(e.key)) setShot(Number(e.key) - 1);
+    else return;
+    e.preventDefault();
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (!root.open) return;
+    if (document.hidden) {
+      release(false);
+      stopPlayback();
+      cancelAnimationFrame(raf);
+    } else wake();
+  });
+  window.addEventListener("pagehide", close);
+  new ResizeObserver(resize).observe(space);
+  motion.addEventListener("change", wake);
+  const video = exportBox.querySelector("video"),
+    render = $("render-reel"),
+    save = $("save-reel"),
+    bar = $("reel-progress"),
+    status = $("reel-status");
+  $("make-reel").onclick = () => {
+    if (evidence || currentMode !== "review") return;
+    stopPlayback();
+    cancelAnimationFrame(raf);
+    status.textContent = "";
+    render.hidden = false;
+    save.hidden = bar.hidden = video.hidden = true;
+    exportBox.showModal();
+  };
+  $("reel-x").onclick = () => exportBox.close();
+  exportBox.onclose = () => {
+    reel?.cancel();
+    reel = null;
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+    save.removeAttribute("href");
+    if (videoUrl) URL.revokeObjectURL(videoUrl);
+    videoUrl = null;
+    wake();
+  };
+  render.onclick = async () => {
+    if (evidence || currentMode !== "review" || !exportBox.open || reel) return;
+    render.hidden = true;
+    bar.hidden = false;
+    bar.value = 0;
+    status.textContent = "正在本机渲染，请保持此页可见";
+    const film = build(720, 850);
+    const job = createDuelReel({
+      canvas: film.canvas,
+      onProgress: (v) => (bar.value = v),
+      onFrame: ({ index, phase, time }) => {
+        const now = camera(time, index, 0),
+          prev = camera(time, Math.max(0, index - 1), 0);
+        const k = 1 - Math.pow(1 - clamp(phase * 2, 0, 1), 3);
+        const tilt = mix(prev[0], now[0], k),
+          yaw = mix(prev[1], now[1], k);
+        film.draw({
+          time,
+          tilt,
+          yaw,
+          zoom: mix(prev[2], now[2], k) * 1.16 + 0.08 * phase,
+          side: index % 2 ? 1 : -1,
+          charge: 0,
+          blast: index > 0 ? 0.45 * (1 - k) : 0,
+          transfer: phase,
+          reduced: false,
+        });
+      },
+    });
+    reel = job;
+    try {
+      const blob = await job.record();
+      if (reel !== job || !exportBox.open) return;
+      videoUrl = URL.createObjectURL(blob);
+      video.src = save.href = videoUrl;
+      const ext = blob.type.startsWith("video/mp4") ? "mp4" : "webm";
+      save.download = "ask-chatgemini-duel." + ext;
+      save.hidden = video.hidden = false;
+      bar.hidden = true;
+      status.textContent =
+        "720 × 1280　·　" + ext.toUpperCase() + "　·　" + (blob.size / 1048576).toFixed(1) + " MB";
+    } catch (error) {
+      if (reel !== job) return;
+      status.textContent = error.name === "AbortError" ? "已取消，可重新生成" : "此浏览器暂时无法导出视频";
+      render.hidden = false;
+      bar.hidden = true;
+    } finally {
+      if (reel === job) reel = null;
+      film.dispose();
+    }
+  };
+  return { start, sync, close, root };
+}
+// end embedded cinema
 // start embedded console
 // Shared by the text bar, the command samples and final speech transcripts.
 // The model has no access to executable code or to a host/browser bridge.
@@ -2046,6 +3654,11 @@ function executeCommand(raw, audible = false) {
   const { action, value } = interpretIntent(text.replace(/antigravity|安提格拉维蒂/gi, "Codex"));
   const reply = (message, spoken = message) =>
     say(audible ? "「" + text.slice(0, 28) + "」 " + message : message, audible, spoken);
+  if (/^(?:打开|进入)?(?:交锋)?剧场[。！!]?$/u.test(text)) {
+    endConversation();
+    cinema.start();
+    return;
+  }
   if (routeInquiry(text, audible, reply)) return;
   const flow = visibleFlow();
   const describe = () => visibleFlow()[currentStep].site + " · " + stageTitle.textContent;
@@ -2191,6 +3804,7 @@ document.getElementById("help").onclick = () => {
 };
 document.getElementById("dismiss").onclick = () => guide.close();
 for (const text of [
+  "打开剧场",
   "他们为什么改主意",
   "有哪些风险",
   "还有什么没验证",
@@ -2225,6 +3839,7 @@ for (const text of [
 }
 // end embedded console
     const updateScene = createSignalScene();
+    const cinema = createCinema();
     const focusMode = document.getElementById("focus-mode");
     const latest = document.getElementById("latest");
     focusMode.addEventListener("click", () => {
@@ -2259,6 +3874,7 @@ for (const text of [
       playLabel.textContent = "播放";
       playButton.setAttribute("aria-pressed", "false");
       setTransferMotion(false);
+      cinema.sync();
     }
 
     function renderAttachments(items = []) {
@@ -2374,6 +3990,7 @@ for (const text of [
       playButton.disabled = count < 2;
       document.getElementById("position").textContent = String(currentStep + 1).padStart(2, "0");
       document.getElementById("total").textContent = String(count).padStart(2, "0");
+      cinema.sync();
       progress.max = count;
       progress.value = currentStep + 1;
       progress.disabled = count < 2;
@@ -2455,7 +4072,7 @@ for (const text of [
       if (playbackTimer !== null) schedulePlayback();
     }
     document.addEventListener("keydown", event => {
-      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.isComposing ||
+      if (cinema.root.open || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.isComposing ||
           event.target === progress || event.target === command || guide.open || !window.getSelection().isCollapsed) return;
       if (event.key === " " && !event.target.closest("button,summary")) playButton.click();
       else if (event.key === "ArrowLeft" && !previousButton.disabled) moveStep(-1);
@@ -2489,6 +4106,7 @@ for (const text of [
     replayDock.hidden = false;
     if (!evidence && currentMode === "review") {
       const demoView = new URLSearchParams(location.search).get("view");
+      if (demoView === "cinema") cinema.start();
       if (demoView === "turn") executeCommand("他们为什么改主意");
       if (demoView === "pair") {
         applyFilter(web);

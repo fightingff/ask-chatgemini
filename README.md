@@ -1,6 +1,6 @@
 # Ask Chat Gemini
 
-[**为什么改主意？**](https://fightingff.github.io/ask-chatgemini/flow.html?view=turn) · [**3D 语音互动**](https://fightingff.github.io/ask-chatgemini/flow.html) · [**交互演示**](https://fightingff.github.io/ask-chatgemini/#review) · [**English demo**](https://fightingff.github.io/ask-chatgemini/?lang=en) · [**安装**](#安装)
+[**交锋剧场**](https://fightingff.github.io/ask-chatgemini/flow.html?view=cinema) · [**为什么改主意？**](https://fightingff.github.io/ask-chatgemini/flow.html?view=turn) · [**3D 语音互动**](https://fightingff.github.io/ask-chatgemini/flow.html) · [**交互演示**](https://fightingff.github.io/ask-chatgemini/#review) · [**English demo**](https://fightingff.github.io/ask-chatgemini/?lang=en) · [**安装**](#安装)
 
 在 **Codex 或 Antigravity** 里请 **Gemini 网页版** 看图、审代码、互相挑刺，把分歧和本地验证放在一起回看。
 
@@ -8,7 +8,15 @@
 
 A skill for Codex desktop and Antigravity App. Get second opinions from Gemini Web. Review screenshots, challenge a decision, test a change locally and bring evidence back to the same chat. [Try an interactive case](https://fightingff.github.io/ask-chatgemini/?lang=en#review) without signing in.
 
-[![Ask Chat Gemini 交互展示站](docs/site/preview.png)](https://fightingff.github.io/ask-chatgemini/)
+[![在交锋剧场回看两轮设计评审](docs/site/cinema.png)](https://fightingff.github.io/ask-chatgemini/flow.html?view=cinema)
+
+## 交锋剧场
+
+在工作台点「剧场」或输入「打开剧场」。每次发言都会切换镜头，青蓝和紫色光流对应当前宿主和 Gemini。按住黑洞中心蓄力，松开跳到下一步。左侧和右侧的名字会跳到该角色的下一次发言。「读原文」回到同一条记录。
+
+- 拖动改变角度，滚轮缩放，双击复位。按 `1`、`2`、`3` 切换机位，空格播放或暂停，方向键切换发言，`H` 隐藏或恢复界面，`Esc` 返回。
+- 配乐默认关闭。开启后，本机合成器会跟随角色与动作切换乐句。画面由 WebGL 实时绘制，不支持时切换到 Canvas 2D。
+- 在[匿名评审演示](https://fightingff.github.io/ask-chatgemini/flow.html?view=cinema)点「短片」，本地生成约 17 秒的无声竖屏视频，预览后可保存。浏览器需支持画布录制与视频编码。此入口仅用于内置匿名示例，私人记录不提供录制。
 
 ## 先看一次真实分歧
 

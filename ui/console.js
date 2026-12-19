@@ -118,6 +118,11 @@ function executeCommand(raw, audible = false) {
   const { action, value } = interpretIntent(text.replace(/antigravity|安提格拉维蒂/gi, "Codex"));
   const reply = (message, spoken = message) =>
     say(audible ? "「" + text.slice(0, 28) + "」 " + message : message, audible, spoken);
+  if (/^(?:打开|进入)?(?:交锋)?剧场[。！!]?$/u.test(text)) {
+    endConversation();
+    cinema.start();
+    return;
+  }
   if (routeInquiry(text, audible, reply)) return;
   const flow = visibleFlow();
   const describe = () => visibleFlow()[currentStep].site + " · " + stageTitle.textContent;
@@ -263,6 +268,7 @@ document.getElementById("help").onclick = () => {
 };
 document.getElementById("dismiss").onclick = () => guide.close();
 for (const text of [
+  "打开剧场",
   "他们为什么改主意",
   "有哪些风险",
   "还有什么没验证",

@@ -23,7 +23,8 @@ test("offline demo, prompt choices, keyboard controls, languages and narrow view
   );
   const go = async (file) => page.goto(pathToFileURL(path.resolve(repo, "docs", file)).href);
   await go("index.html");
-  assert.equal(await page.locator(".ctas a.demo").getAttribute("href"), "flow.html");
+  assert.equal(await page.locator(".ctas a.demo").getAttribute("href"), "flow.html?view=cinema");
+  assert.equal(await page.locator(".voice-tip").getAttribute("href"), "flow.html");
   assert.equal(await page.locator(".ctas a:not(.demo)").getAttribute("href"), "#install");
   await page.locator("button.primary").click();
   assert.match(await page.evaluate(() => window.pasted), /fightingff\/ask-chatgemini/);

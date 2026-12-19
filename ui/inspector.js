@@ -192,5 +192,5 @@ refreshSources.onclick = () => executeCommand(explorer.query);
 document.getElementById("source-back").onclick = () => executeCommand("返回原处");
 document.getElementById("source-close").onclick = () => executeCommand("收起结果");
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && !guide.open && !event.isComposing) closeSources();
+  if (event.key === "Escape" && !guide.open && !cinema.root.open && !event.isComposing) closeSources();
 });
