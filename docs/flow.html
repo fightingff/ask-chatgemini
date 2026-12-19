@@ -409,6 +409,117 @@
       .current-stage { margin-top: 5px; }
       .steps button { padding-top: 34px; }
     }
+    /* Keep the source and its surrounding discussion visible together. */
+    .shortcuts { display: flex; gap: 6px; align-items: center; justify-content: center;
+      margin: 6px auto 0; flex: none; max-width: 100%; }
+    .shortcuts button { min-width: 0; display: flex; align-items: center; gap: 6px; white-space: nowrap;
+      background: #101527aa; border: 1px solid #303650; color: #c0cce7; padding: 6px 12px;
+      border-radius: 30px; font-size: 13px; font-weight: 530; line-height: 1.35; }
+    .shortcuts svg { width: 14px; height: 14px; fill: none; stroke-width: 1.65; stroke: currentColor;
+      stroke-linecap: round; stroke-linejoin: round; }
+    .shortcuts button:first-child svg { color: #71e7f1; }
+    .shortcuts button:nth-child(2) svg { color: #dfa4ff; }
+    .shortcuts button:hover,.shortcuts button[aria-pressed=true] { color: white; border-color: #8cadffad;
+      background: linear-gradient(110deg,#19334a,#2c2146); }
+    .shortcuts button[aria-pressed=true] { box-shadow: 0 0 17px #53aff318; }
+    .endpoint-label { pointer-events: auto; padding: 0 5px; border-radius: 8px; }
+    .endpoint-label:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .endpoint-label[aria-pressed=true] { background: #ffffff18; outline: 1px solid currentColor; }
+    .reading-area { display: flex; gap: 12px; align-items: stretch; min-width: 0; margin-top: 7px; }
+    .reading-area .current-stage { margin-top: 0; flex: 1; }
+    @media (min-width: 761px) {
+      .reading-area:has(#sources:not([hidden])) .stage-body { font-size: clamp(16px,1.45vw,20px); }
+    }
+    #stage-body mark, #stage-title mark, #facts mark {
+      background: color-mix(in srgb, var(--signal) 16%, transparent); color: #f7fbff;
+      box-shadow: 0 1px var(--signal); border-radius: 2px; }
+    #sources { min-width: 0; width: 40%; display: flex; flex-direction: column;
+      background: linear-gradient(125deg,#13182a,#0c0d19); border-radius: 19px; border: 1px solid #323950;
+      overflow: hidden; }
+    .source-heading { display: flex; align-items: center; gap: 8px; padding: 7px 12px 6px 18px;
+      border-bottom: 1px solid #a4aaf51a; color: #dde4fc; font-size: 14px; }
+    .source-heading strong { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .source-heading button { color: #abb7d6; padding: 4px; font-size: 13px; }
+    .source-heading button:hover { color: white; }
+    #source-close { font-size: 22px; width: 28px; padding: 0; line-height: 1.2; }
+    #source-update { color: var(--local); }
+    #source-list { overflow: auto; overscroll-behavior: contain; scrollbar-width: thin;
+      scrollbar-color: #47516d transparent; padding: 3px 10px 6px; }
+    .source-item { --tone: var(--local); display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; gap: 3px; border: 1px solid transparent;
+      border-radius: 12px; padding: 6px 11px; margin-top: 2px; text-align: left; color: #c5cde1;
+      font-size: 14px; line-height: 1.45; }
+    .source-item.web { --tone: var(--web); }
+    .source-item[aria-pressed=true],button.source-item:hover {
+      background: color-mix(in srgb,var(--tone) 7%,transparent); color: #f0f5ff;
+      border-color: color-mix(in srgb,var(--tone) 38%,transparent); }
+    .source-byline { font-size: 12px; color: var(--tone); display: flex; align-items: center;
+      gap: 8px; font-weight: 600; }
+
+    .source-byline b { font: 12px var(--mono); }
+    .source-byline span { color: #abb6d4; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .source-quote { overflow-wrap: anywhere; white-space: pre-wrap; }
+    button .source-quote { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    #sources.pinned .source-item { font-size: 16px; line-height: 1.75; gap: 10px; }
+    #sources.pinned .source-byline { flex-wrap: wrap; }
+    .step.linked:not(.active) .step-junction { border-color: var(--signal); color: var(--signal); }
+    .step.linked:not(.active) button { color: var(--signal); }
+    @media (min-width: 761px) {
+      #sources.pinned { order: -1; width: calc(50% - 6px); }
+      #sources.pinned .source-byline span { width: 100%; font-size: clamp(16px,1.55vw,22px);
+        color: var(--ink); line-height: 1.35; overflow-wrap: anywhere; white-space: normal; }
+      #sources.pinned .source-item { font-size: clamp(16px,1.45vw,20px); line-height: 1.66; }
+    }
+    @media (min-height: 510px) {
+      .reading-area { flex: 1; min-height: 0; }
+      .reading-area .current-stage { padding: clamp(16px,2.1vw,28px); }
+    }
+    @media (min-width: 830px) and (min-height: 661px) {
+      .signal-deck { min-height: clamp(209px,34dvh,348px); }
+      .shortcuts { margin-top: 2px; }
+      .step { padding-bottom: 7px; }
+      .stage-body { line-height: 1.66; }
+      .replay-dock { margin-top: 7px; }
+    }
+    @media (max-width: 760px) {
+      .shortcuts { margin: 3px auto; gap: 5px; }
+      .shortcuts button { padding: 6px 9px; font-size: 12px; gap: 4px; }
+      .reading-area { flex-direction: column; gap: 7px; }
+      #sources { order: -1; width: 100%; border-radius: 13px; flex: none; }
+      #sources.pinned { max-height: 43%; }
+      .source-heading { padding: 2px 10px 2px 14px; font-size: 13px; }
+      #source-list { display: flex; padding: 4px 7px 6px; gap: 4px; }
+      .source-item { flex: none; width: auto; padding: 5px 8px; margin: 0; }
+      button .source-quote,button .source-byline span { display: none; }
+      #sources.pinned #source-list { display: block; }
+      #sources.pinned .source-item { font-size: 14px; line-height: 1.55; }
+      .current-stage { padding: 15px; }
+      .replay-dock { margin-top: 6px; }
+      .step { padding-bottom: 3px; }
+      .signal-deck { min-height: clamp(148px,min(44vw,22dvh),199px); }
+    }
+    @media (max-width: 389px) {
+      #source-list .source-byline { gap: 5px; }
+      .shortcuts button { padding: 6px 8px; }
+      .shortcuts svg { display: none; }
+    }
+    @media (max-height: 660px) {
+      .shortcuts button { font-size: 12px; padding-block: 4px; }
+      .signal-deck { min-height: 108px; }
+      .shortcuts { margin-top: 1px; }
+    }
+    @media (min-height: 661px) and (max-height: 751px) and (max-width: 829px) {
+      .workspace:has(#sources:not([hidden])) .signal-deck { min-height: 111px; }
+      .workspace:has(#sources:not([hidden])) .bridge-core { width: 28px; font-size: 16px; }
+      .workspace:has(#sources:not([hidden])) .endpoint-icon { width: 27px; }
+    }
+    @media (max-height: 660px) and (max-width:760px) {
+      .workspace:has(#sources:not([hidden])) .signal-deck { display:none; }
+      .workspace:has(#sources:not([hidden])) .command-zone { margin-top: 7px; }
+    }
+    @media (max-height: 509px) {
+      .reading-area { flex-direction: column; }
+      #sources { order: -1; width: 100%; max-height: 190px; }
+    }
   </style>
 </head>
 <body>
@@ -458,7 +569,7 @@
               <path d="m5 8 10 10L5 28m14-1h12"/>
             </svg>
           </span>
-          <span class="endpoint-label"><span id="host-name">Codex</span> <small>本地</small></span>
+          <button class="endpoint-label" type="button" aria-pressed="false"><span id="host-name">Codex</span> <small>本地</small></button>
         </div>
         <div class="bridge">
           <span class="bridge-core" id="bridge-direction" aria-hidden="true" hidden></span>
@@ -470,7 +581,7 @@
               <path d="M18 0C20 11 25 16 36 18C25 20 20 25 18 36C16 25 11 20 0 18C11 16 16 11 18 0"/>
             </svg>
           </span>
-          <span class="endpoint-label">Gemini <small>网页</small></span>
+          <button class="endpoint-label" type="button" aria-pressed="false">Gemini <small>网页</small></button>
         </div>
       </section>
       <section class="command-zone" aria-label="互动指令">
@@ -478,7 +589,7 @@
           <button type="button" id="mic" aria-label="语音输入" title="点击说一句" aria-pressed="false">
             <svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3"/></svg>
           </button>
-          <input id="command" type="text" aria-label="语音或文字指令" maxlength="100" placeholder="试试「播放第二轮」" spellcheck="false">
+          <input id="command" type="text" aria-label="语音或文字指令" maxlength="100" placeholder="试试「为什么改主意」" spellcheck="false">
           <button type="submit" id="send-command" aria-label="执行面板指令" title="执行指令" hidden>
             <svg viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
           </button>
@@ -493,16 +604,31 @@
         <button id="clear-filter" type="button" hidden></button>
         <output id="response" aria-live="polite" hidden></output>
       </section>
+      <div class="shortcuts" role="group" aria-label="问这段讨论">
+        <button type="button" data-question="他们为什么改主意" data-kind="turn" aria-pressed="false">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 15h3c4 0 4-10 8-10h3m-3-3 3 3-3 3M3 5h3l2 2m4 6 2 2h3m-3-3 3 3-3 3"/></svg>分歧在哪
+        </button>
+        <button type="button" data-question="还有什么风险" data-kind="risk" aria-pressed="false">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 2 8 15H2L10 2zm0 6v3m0 3v.1"/></svg>还有风险吗
+        </button>
+        <button type="button" data-question="怎么验证" data-kind="check" aria-pressed="false">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m6 10 3 3 5-6"/></svg>怎么验证
+        </button>
+        <button type="button" id="pair" title="固定当前消息，对照另一条" aria-pressed="false">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="M10 3v14"/></svg>对照
+        </button>
+      </div>
       <dialog id="guide" aria-labelledby="guide-title">
         <button type="button" id="dismiss" aria-label="关闭指令示例">×</button>
         <h2 id="guide-title">说一句，或点一下</h2>
-        <p>按麦克风说一句话，或输入后按回车。也可以拖动双星，滚轮或双指缩放，双击复位。</p>
+        <p>按麦克风说一句话，或输入后按回车。问题只在本次记录中查找。点角色名筛选发言，点「对照」并排阅读两步。拖动双星旋转，滚轮或双指缩放，双击复位。</p>
         <div id="samples"></div>
         <button type="button" id="talk">开始连续对话</button>
         <p>开启后，每次语音回复结束会再次听你说话。最多 90 秒。说「结束对话」、按 Esc 或离开页面即可停止。</p>
         <p>本地小模型只控制当前面板，不会给 Gemini 发消息。语音识别优先用本机，需联网时先征求同意。朗读使用设备上的音色。</p>
       </dialog>
       <nav class="rail" aria-label="操作时间轴"><ol class="steps" id="steps"></ol></nav>
+      <div class="reading-area">
       <section class="current-stage" id="current-stage" aria-live="polite" aria-labelledby="stage-title" tabindex="0">
         <div class="reading">
           <article>
@@ -527,6 +653,16 @@
         </div>
         <ul class="attachments" id="attachments" aria-label="当前阶段附件" hidden></ul>
       </section>
+        <aside id="sources" hidden aria-label="讨论原文">
+          <header class="source-heading">
+            <strong id="source-heading" role="status"></strong>
+            <button id="source-update" type="button" hidden>有新消息，更新</button>
+            <button id="source-back" type="button" title="回到打开对照或检索前的消息">返回原处</button>
+            <button id="source-close" aria-label="收起对照和检索结果" type="button" title="收起，停在当前消息">×</button>
+          </header>
+          <div id="source-list"></div>
+        </aside>
+      </div>
       <noscript>播放需要 JavaScript。</noscript>
     </section>
   </main>
@@ -664,7 +800,11 @@
 // so the foreground rings and marks pass in front of an opaque planet.
 function createSignalScene() {
   const canvas = document.getElementById("signal-canvas");
-  const ctx = canvas.getContext("2d");
+  // Reuse the complete projected scene while animating a voice signal or a
+  // packet. With a fixed camera those overlays cost only a blit and a few arcs.
+  const output = canvas.getContext("2d");
+  const sky = document.createElement("canvas");
+  let ctx = sky.getContext("2d");
   const spin = document.getElementById("spin");
   const reset = document.getElementById("home-view");
   const tau = Math.PI * 2;
@@ -680,7 +820,11 @@ function createSignalScene() {
     dpr,
     frame,
     inView = true,
-    last = 0;
+    last = 0,
+    lastProjection = 0;
+  let dirty = true,
+    wave;
+  const field = ctx;
   let yaw = 0,
     pitch = 0,
     zoom = 1,
@@ -693,11 +837,25 @@ function createSignalScene() {
   const dust = Array.from({ length: 1100 }, () => [random() * tau, random() ** 2, random(), random()]);
   const skyColor = ["#81a6ff", "#98d7ff", "#e0ceff", "#edfeff"];
   const clamp = (x, a, b) => min(b, max(a, x));
-  if (!ctx) {
+  if (!ctx || !output) {
     spin.disabled = reset.disabled = true;
     return Object.assign(() => {}, { act: () => false });
   }
 
+  // Both planets use the same unit circles and Fibonacci sphere.
+  const circle = (n) => Array.from({ length: n + 1 }, (_, i) => [cos((tau * i) / n), sin((tau * i) / n)]);
+  const orbits = circle(116),
+    latitudes = circle(100);
+  let lattice = [];
+  function buildLattice(points) {
+    if (lattice.length === points) return;
+    lattice = Array.from({ length: points }, (_, i) => {
+      const y = 1 - (2 * i) / points,
+        a = i * 2.39996323,
+        d = sqrt(1 - y * y);
+      return [d * cos(a), y, d * sin(a)];
+    });
+  }
   function dot(x, y, size, color, alpha) {
     ctx.globalAlpha = alpha;
     ctx.fillStyle = color;
@@ -745,8 +903,16 @@ function createSignalScene() {
     }
     ctx.save();
     ctx.translate(cx, cy);
-    glow(0, 0, radius * 2.26, p[0], active ? 0.62 : 0.4);
-    glow(0, 0, radius * 1.62, p[1], 0.52);
+    const sender = active && !!deck.dataset.stream;
+    glow(0, 0, radius * 2.26, p[0], sender ? 0.94 : 0.4);
+    glow(0, 0, radius * 1.62, p[1], sender ? 0.72 : 0.44);
+    if (sender) {
+      const rim = ctx.createRadialGradient(0, 0, radius, 0, 0, radius * 1.44);
+      rim.addColorStop(0, p[2] + "b0");
+      rim.addColorStop(0.26, p[1] + "48");
+      rim.addColorStop(1, p[0] + "00");
+      disc(0, 0, radius * 1.44, rim);
+    }
     const front = [],
       back = [];
     const moons = [];
@@ -760,8 +926,8 @@ function createSignalScene() {
         far = new Path2D();
       let prev;
       for (let i = 0; i <= 116; i++) {
-        const a = (tau * i) / 116;
-        const pt = project(cos(a) * distance, sin(a) * si * distance, sin(a) * co * distance);
+        const [x, y] = orbits[i];
+        const pt = project(x * distance, y * si * distance, y * co * distance);
         if (prev) {
           const part = pt[2] > 0 ? near : far;
           if (prev[2] > 0 !== pt[2] > 0 || i === 1) part.moveTo(prev[0], prev[1]);
@@ -818,13 +984,8 @@ function createSignalScene() {
     disc(0, 0, radius * 1.014, surface);
     ctx.globalCompositeOperation = "lighter";
     // A Fibonacci lattice with a moving density wave on the sphere surface.
-    const points = r < 58 ? 980 : 2350;
-    for (let i = 0; i < points; i++) {
-      const ly = 1 - (2 * i) / points,
-        a = i * 2.39996323;
-      const d = sqrt(1 - ly * ly),
-        x = d * cos(a),
-        z = d * sin(a);
+    for (let i = 0; i < lattice.length; i++) {
+      const [x, ly, z] = lattice[i];
       const [u, v, depth] = project(x, ly, z);
       if (depth < 0.165) continue;
       const intensity = 0.5 + 0.5 * cos(8 * ly + sin(4 * x + clock * 0.35) * 2 + z * 4);
@@ -837,7 +998,9 @@ function createSignalScene() {
       for (let i = 0; i <= 100; i++) {
         const a = (tau * i) / 100;
         const lat = 0.85 * sin(j * 0.21) + 0.13 * sin(a * 3 + j * 0.28 + 0.32 * clock);
-        const [x, y, z] = project(cos(a) * cos(lat), sin(lat), sin(a) * cos(lat));
+        const [ca, sa] = latitudes[i],
+          cl = cos(lat);
+        const [x, y, z] = project(ca * cl, sin(lat), sa * cl);
         if (z < 0.165) {
           open = false;
           continue;
@@ -876,10 +1039,9 @@ function createSignalScene() {
     grad.addColorStop(0.5, "#8d9cff");
     grad.addColorStop(0.72, "#b761ff");
     grad.addColorStop(1, "#ffc6ff");
-    const direction = deck.dataset.stream === "inbound" ? -1 : 1;
     const amplitude = r * min(zoom, 1.3);
     const roll = pitch + yaw * 0.54 + clock * 0.22;
-    const wave = (u, f) => {
+    wave = (u, f) => {
       const phi = u * 2.7 * tau + f * 0.95 + roll;
       const k = sin(u * Math.PI) * amplitude * (0.24 + 0.075 * f);
       const dz = k * cos(phi);
@@ -899,20 +1061,64 @@ function createSignalScene() {
       ctx.lineWidth = j % 8 ? 0.52 : 1.05;
       ctx.stroke();
     }
-    if (deck.dataset.stream && !motion.matches && steps.classList.contains("is-transmitting")) {
-      for (let j = 0; j < 7; j++) {
-        const t = ((performance.now() - transferStarted) / 1550 + j * 0.143) % 1;
-        for (let k = 0; k < 15; k++) {
-          const u = t - k * 0.004;
-          if (u < 0) break;
-          const [x, y, z] = wave(direction === 1 ? u : 1 - u, j * 0.57 - 1.7);
-          if (k === 0) glow(x, y, 13, direction === 1 ? "#3affff" : "#eaaaff", 0.86);
-          disc(x, y, 1.6 + z / (r * 2), "#eaffff", 1 - k / 15);
-        }
-      }
-    }
     ctx.restore();
   }
+
+  // A coherent leading pulse and fine tails follow the very same projected
+  // strands as the static bridge, including camera pitch and drag rotation.
+  function handoff(time) {
+    const inbound = deck.dataset.stream === "inbound";
+    const colors = palette[Number(inbound)];
+    const progress = (max(0, time - transferStarted) / 1500) % 1;
+    const edge = min(0.41, (r * zoom * 1.52) / w);
+    ctx.lineCap = "round";
+    for (let j = 0; j < 7; j++) {
+      const head = (progress + j * 0.143) % 1;
+      const f = (j - 3) * 0.625;
+      const lead = j === 0 || j === 4;
+      const alpha = min(1, head * 9, (1 - head) * 9);
+      const position = (t) => wave(inbound ? 1 - t : t, f);
+      const t = edge + head * (1 - 2 * edge);
+      const [x, y, z] = position(t);
+      const width = (lead ? 2.6 : 1.4) + z / r;
+      const start = max(edge, t - (1 - 2 * edge) * (lead ? 0.19 : 0.095));
+      const [sx, sy] = position(start);
+      const gradient = ctx.createLinearGradient(sx, sy, x, y);
+      gradient.addColorStop(0, colors[0] + "00");
+      gradient.addColorStop(0.7, colors[1]);
+      gradient.addColorStop(1, colors[3]);
+      ctx.beginPath();
+      for (let k = 0; k <= 16; k++) {
+        const [px, py] = position(start + ((t - start) * k) / 16);
+        ctx.lineTo(px, py);
+      }
+      ctx.globalAlpha = alpha;
+      ctx.lineWidth = width;
+      ctx.strokeStyle = gradient;
+      ctx.stroke();
+      glow(x, y, width * 8, colors[2], alpha * 0.88);
+      disc(x, y, width * 1.16, colors[3], alpha);
+    }
+  }
+
+  // Fixed-rate rings represent controller state only. No audio is sampled.
+  function voiceRings(time, listening) {
+    const p = palette[listening ? 0 : 1];
+    const base = clamp(w * 0.024, 17, 31);
+    glow(w / 2, cy, base * 2.45, p[1], 0.54);
+    for (let i = 0; i < 3; i++) {
+      const phase = (time / 2100 + i / 3) % 1;
+      const d = listening ? 1 - phase : phase;
+      ctx.beginPath();
+      // Leave the caption below the transfer arrow unobstructed.
+      ctx.arc(w / 2, cy, base * (1 + d), 0.36 * tau, 1.14 * tau);
+      ctx.globalAlpha = 0.15 + 0.82 * sin(phase * Math.PI);
+      ctx.strokeStyle = p[2];
+      ctx.lineWidth = 0.7 + 1.05 * (1 - d);
+      ctx.stroke();
+    }
+  }
+
   function draw() {
     ctx.clearRect(0, 0, w, h);
     for (const [x, y, z] of stars) {
@@ -928,19 +1134,44 @@ function createSignalScene() {
   }
   function tick(t) {
     if (!inView || document.hidden || deck.hidden || !r) return;
-    if (!last || t - last >= 39) {
-      if (rotating && !pointers.size && last) clock += min(70, t - last) * 0.001;
+    const voice = deck.dataset.voice;
+    const voiceActive = voice === "listening" || voice === "speaking";
+    const moving = deck.dataset.stream && !motion.matches && steps.classList.contains("is-transmitting");
+    const orbit = rotating && pointers.size === 0;
+    const animate = moving || (voiceActive && !motion.matches);
+    const elapsed = t - lastProjection;
+    const redraw = dirty || (orbit && elapsed >= 48);
+    if (redraw || !last || (animate && t - last >= 31)) {
+      if (redraw) {
+        if (orbit && lastProjection) clock += min(75, elapsed) * 0.001;
+        lastProjection = t;
+        dirty = false;
+        ctx = field;
+        draw();
+      }
       last = t;
-      draw();
+      ctx = output;
+      ctx.globalCompositeOperation = "copy";
+      ctx.drawImage(sky, 0, 0, w, h);
+      ctx.globalCompositeOperation = "lighter";
+      ctx.save();
+      if (moving) handoff(t);
+      if (voiceActive) voiceRings(motion.matches ? 260 : t, voice === "listening");
+      ctx.restore();
     }
-    if (rotating || steps.classList.contains("is-transmitting")) frame = requestAnimationFrame(tick);
+    if (orbit || animate) frame = requestAnimationFrame(tick);
   }
   function update() {
     cancelAnimationFrame(frame);
     last = 0;
-    frame = requestAnimationFrame(tick);
+    // A step can gain or lose an edge without changing speakers.
+    dirty = true;
+    if (inView && !document.hidden && !deck.hidden) frame = requestAnimationFrame(tick);
+    else lastProjection = 0;
   }
+  document.addEventListener("visibilitychange", update);
   function act(action) {
+    if (action === "spin" || action === "freeze") stoppedByUser = action === "freeze";
     if (action === "spin") rotating = true;
     if (action === "freeze") rotating = false;
     if (action === "reset") {
@@ -957,7 +1188,11 @@ function createSignalScene() {
   }
   spin.onclick = () => act(rotating ? "freeze" : "spin");
   reset.onclick = () => act("reset");
-  motion.addEventListener("change", () => act(motion.matches ? "freeze" : "spin"));
+  let stoppedByUser = false;
+  motion.addEventListener("change", () => {
+    rotating = !motion.matches && !stoppedByUser;
+    act("motion");
+  });
   canvas.onpointerdown = (e) => {
     if (e.button !== 0) return;
     canvas.setPointerCapture(e.pointerId);
@@ -977,7 +1212,10 @@ function createSignalScene() {
     pointers.set(e.pointerId, [e.clientX, e.clientY]);
     act("drag");
   };
-  canvas.onlostpointercapture = (e) => pointers.delete(e.pointerId);
+  canvas.onlostpointercapture = (e) => {
+    pointers.delete(e.pointerId);
+    update();
+  };
   canvas.addEventListener(
     "wheel",
     (e) => {
@@ -994,11 +1232,12 @@ function createSignalScene() {
     w = canvas.clientWidth;
     h = canvas.clientHeight;
     dpr = min(2, window.devicePixelRatio || 1);
-    canvas.width = Math.round(w * dpr);
-    canvas.height = Math.round(h * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    sky.width = canvas.width = Math.round(w * dpr);
+    sky.height = canvas.height = Math.round(h * dpr);
+    for (const c of [output, field]) c.setTransform(dpr, 0, 0, dpr, 0, 0);
     cy = h * 0.43;
     r = min(w * 0.099, h * 0.315);
+    buildLattice(r < 58 ? 980 : 2350);
     update();
   }).observe(deck);
   new IntersectionObserver(([entry]) => {
@@ -1335,6 +1574,357 @@ function createVoice({ onText, onState, onError, confirmOnline = text => window.
   return { supported, canSpeak, listen, speak, stop, get state() { return active?.state || "idle"; } };
 }
 // end embedded voice
+// start embedded evidence
+// Extractive lookup only. No generated answers, markup, or user-built regexes.
+// An index always refers to the caller's array, including a filtered view.
+const findEvidence = (() => {
+  const fields = ["message", "check", "action", "data", "heading", "title"];
+  const pivot =
+    /反例|反驳|分歧|质疑|反对|推翻|改(?:变了?)?(?:主意|看法|方案|观点)|转折|改用|重新考虑|counter-?example|disagree|objection|changed? (?:my |our |the )?(?:mind|decision)|reconsider|instead of/i;
+  const contrast =
+    /但(?:是)?|然而|不过|反而|却|吃亏|抢视线|冲突|假如|如果|改成|相反|\b(?:but|however|instead|what if|conflict)\b/i;
+  const decision = /更克制|我选|决定|最终|同意|采纳|改用|decided|chose|agree\b/i;
+  const proposal =
+    /建议|提议|推荐|我选|选择|保留|优先|采用|更好|更合适|更克制|应该|propos|recommend|suggest|prefer|choose|use\b/i;
+  const risk =
+    /风险|隐患|漏洞|淹没|失效|失败|报错|崩溃|丢失|出错|遗漏|误判|误以为|冲突|覆盖不足|吃亏|抢视线|\b(?:risk\w*|unsafe|fail\w*|crash\w*|hazards?|pitfalls?|regression|data loss|blind spots?)\b/i;
+  const possible = /可能|容易|需要注意|小心|担心|\b(?:might|could|may|beware)\b/i;
+  const verification =
+    /验证|核验|核对|复测|校验|测试|检查|验收|断言|通过|退出码|\b(?:test\w*|verif\w*|validat\w*|checks?|assert\w*|unverified|untested)\b/i;
+  const pending =
+    /尚未|没验证|没测试|没核验|还没|仍未|有待|未(?:做|测|验|核|覆盖|运行|执行)|没有(?:做|测|验|核)|待(?:验|测|核)|下次要|未完成|\b(?:pending|unverified|untested|not yet|still need|not (?:been )?(?:run|verified|tested|checked))\b/i;
+
+  function parse(raw) {
+    if (typeof raw !== "string" || raw.length > 160) return null;
+    const q = raw
+      .trim()
+      .replace(/[。？?!！]+$/, "")
+      .trim();
+    if (
+      !q ||
+      /^(?:搜索|查找|搜一下|搜|找一下|find|search|look up)$/i.test(q) ||
+      /不要|无需|不用|不想|不查|不搜|不问|别|禁止|取消|停止|不需要|不必|帮我问|问问|(?:让|问)\s*(?:gemini|codex|antigravity)|联网|上网|发给|发送|上传|下载|转发|分享给|发布|执行|\b(?:never|no|not(?! (?:been )?(?:tested|verified|checked)\b)|don['’]?t|send|upload|share|publish|execute|ask|online)\b/i.test(
+        q,
+      )
+    )
+      return null;
+    const search = q.match(
+      /^(?:麻烦|请|帮我|给我|在(?:这段)?(?:记录|对话|讨论)(?:中|里)|please\s+)*(?:查找|搜索|搜一下|搜|找一下|find\b|search(?: for)?\b|look up\b)[\s:：]*(.+)$/i,
+    );
+    if (search) {
+      const term = search[1].replace(/^[“「"']|[”」"']$/g, "").trim();
+      return term ? { kind: "search", term } : null;
+    }
+    if (
+      /为什么.{0,8}(?:改|换|变)|怎么.{0,6}改变|改主意|分歧|争议|争论点|不同意见|意见.{0,3}不一|反例|转折|反驳|谁说服|disagree|counter-?example|turning point|changed?.{0,12}(?:mind|decision)|why.{0,15}(?:change|switch)/i.test(
+        q,
+      )
+    )
+      return { kind: "turn" };
+    if (
+      /风险|隐患|盲点|有什么坑|会出什么问题|哪里会出错|需要注意什么|\b(?:risks?|hazards?|pitfalls?|blind spots?|what could go wrong)\b/i.test(
+        q,
+      )
+    )
+      return { kind: "risk" };
+    if (
+      /验证|核验|复测|检查过|测试过|怎么测|未测试|如何测试|哪些没测|验收|\b(?:verif\w*|test(?:ed|ing|s)?|untested|unverified|validat\w*|checked)\b/i.test(
+        q,
+      )
+    )
+      return { kind: "check", pendingOnly: pending.test(q) || /没(?:验|测|核)/.test(q) };
+    return null;
+  }
+
+  function score(query, quote, context) {
+    switch (query.kind) {
+      case "search":
+        return quote.toLowerCase().includes(query.term.toLowerCase()) ? 20 : 0;
+      case "turn":
+        return (
+          8 * /反例|反驳|counter-?example|objection/i.test(quote) +
+          12 * pivot.test(quote) +
+          6 * pivot.test(context) +
+          4 * contrast.test(quote) +
+          2 * proposal.test(quote) +
+          3 * decision.test(quote)
+        );
+      case "risk":
+        if (/没有风险|无风险|风险已消除|no risks?/i.test(quote)) return 0;
+        return risk.test(quote) ? 7 + 3 * possible.test(quote) + 2 * /可能|might|could|may/i.test(quote) : 0;
+      case "check": {
+        const open = pending.test(quote);
+        if (query.pendingOnly && !open) return 0;
+        if (!verification.test(quote) && !(open && verification.test(context))) return 0;
+        return 6 + 8 * open + 2 * /通过|失败|测试|断言|passed|failed|tested/i.test(quote);
+      }
+    }
+  }
+
+  // Return only a literal slice. For a long line center the window on its match.
+  function excerpt(line, query) {
+    const limit = Math.max(96, (query.term?.length || 0) + 24);
+    if (line.length <= limit) return line;
+    const at =
+      query.kind === "search"
+        ? line.toLowerCase().indexOf(query.term.toLowerCase())
+        : line.search(query.kind === "turn" ? pivot : query.kind === "risk" ? risk : verification);
+    let start = Math.min(Math.max(at - 24, 0), line.length - limit);
+    if (/[\uDC00-\uDFFF]/.test(line[start])) start--;
+    return line
+      .slice(start, start + limit)
+      .replace(/[\uD800-\uDBFF]$/, "")
+      .trim();
+  }
+
+  return (text, steps) => {
+    const query = parse(text);
+    if (!query) return null;
+    const ranked = [];
+    for (const [index, step] of (Array.isArray(steps) ? steps : []).entries()) {
+      if (!step) continue;
+      const context = [step.title, step.heading].filter((v) => typeof v === "string").join(" ");
+      let best;
+      for (const field of fields) {
+        if (typeof step[field] !== "string") continue;
+        for (const part of step[field].matchAll(
+          query.kind === "search" ? /[^\r\n]+/g : /[^。！？!?\r\n]+[。！？!?]?/g,
+        )) {
+          const line = part[0].trim();
+          if (!line) continue;
+          const relevance = score(query, line, context);
+          if (!relevance) continue;
+          // A label such as “举出反例” provides context. Prefer the words of the objection.
+          const isLabel = field === "title" || field === "heading";
+          const weight = relevance + (field === "message" ? 5 : isLabel ? -14 : 2);
+          if (!best || weight > best.weight) best = { index, field, quote: excerpt(line, query), weight };
+        }
+      }
+      if (best) ranked.push(best);
+    }
+    ranked.sort((a, b) => b.weight - a.weight || a.index - b.index);
+    const hits = [];
+    const add = (row) => {
+      if (!row || hits.some((h) => h.index === row.index || h.quote === row.quote) || hits.length >= 3) return;
+      const { index, field, quote } = row;
+      hits.push({ index, field, quote });
+    };
+    if (query.kind === "turn") {
+      // A proposal alone is not a disagreement. When available, give the
+      // adjacent proposals on either side of the challenge as context.
+      const main = ranked.find(
+        (r) => pivot.test(r.quote) || contrast.test(r.quote) || pivot.test(steps[r.index].title),
+      );
+      if (main) {
+        add(main);
+        for (const n of [main.index - 1, main.index + 1]) add(ranked.find((r) => r.index === n));
+        for (const row of ranked) if (pivot.test(row.quote) || contrast.test(row.quote)) add(row);
+      }
+    } else {
+      for (const row of ranked) add(row);
+    }
+    return { kind: query.kind, hits };
+  };
+})();
+// end embedded evidence
+// start embedded inspector
+// Look up passages in this recording. A temporary view always uses the full
+// timeline, so switching speakers does not change a result's step number.
+let explorer = null;
+const sourcePanel = document.getElementById("sources");
+const sourceList = document.getElementById("source-list");
+const sourceHeading = document.getElementById("source-heading");
+const refreshSources = document.getElementById("source-update");
+const questions = document.querySelectorAll("[data-question]");
+const pair = document.getElementById("pair");
+const endpoints = [
+  [localEndpoint.querySelector("button"), local],
+  [webEndpoint.querySelector("button"), web],
+];
+const labels = { turn: "分歧线索", risk: "风险线索", check: "验证记录", search: "查找原文" };
+
+function closeSources(restore = false) {
+  if (!explorer) return;
+  const { origin } = explorer;
+  explorer = null;
+  sourcePanel.hidden = true;
+  sourceList.replaceChildren();
+  pair.setAttribute("aria-pressed", "false");
+  for (const button of questions) button.setAttribute("aria-pressed", "false");
+  for (const item of steps.querySelectorAll(".linked")) item.classList.remove("linked");
+  for (const mark of stage.querySelectorAll("mark")) {
+    const parent = mark.parentNode;
+    mark.replaceWith(mark.textContent);
+    parent.normalize();
+  }
+  compare.hidden = currentMode !== "review";
+  if (restore) {
+    if (actor !== origin.actor) applyFilter(origin.actor);
+    jump(visibleFlow().indexOf(origin.step));
+    stage.scrollTop = origin.scroll;
+  }
+}
+
+function markQuote(hit) {
+  const field = facts.querySelector('[data-field="' + hit.field + '"]');
+  const target = field || [stageBody, stageTitle].find((el) => el.textContent.includes(hit.quote));
+  if (!target) return;
+  const text = target.textContent;
+  const at = text.indexOf(hit.quote);
+  if (at < 0) return;
+  if (field) inspection.open = true;
+  const mark = document.createElement("mark");
+  mark.textContent = hit.quote;
+  target.replaceChildren(text.slice(0, at), mark, text.slice(at + hit.quote.length));
+  const box = stage.getBoundingClientRect(),
+    line = mark.getBoundingClientRect();
+  if (line.bottom > box.bottom - 8 || line.top < box.top)
+    stage.scrollTop += line.top - box.top - Math.max(16, (box.height - line.height) / 2);
+}
+
+function renderSource(step) {
+  for (const [button, site] of endpoints) {
+    button.setAttribute("aria-pressed", String(actor === site));
+    button.title = actor === site ? "显示所有发言" : "只看 " + site;
+  }
+  if (!explorer) return;
+  compare.hidden = true;
+  if (explorer.pin) return;
+  for (const button of sourceList.children) {
+    const hit = explorer.hits[Number(button.dataset.result)];
+    const selected = flows[currentMode][hit.index] === step;
+    button.setAttribute("aria-pressed", String(selected));
+    if (!selected) continue;
+    markQuote(hit);
+    const view = sourceList.getBoundingClientRect(),
+      item = button.getBoundingClientRect();
+    if (item.bottom > view.bottom || item.top < view.top) sourceList.scrollTop += item.top - view.top;
+    if (item.right > view.right || item.left < view.left) sourceList.scrollLeft += item.left - view.left;
+  }
+}
+
+function addSource({ index, quote }, result) {
+  const step = flows[currentMode][index];
+  const item = document.createElement(explorer.pin ? "div" : "button");
+  item.className = "source-item" + (step.site === web ? " web" : "");
+  const byline = document.createElement("span");
+  byline.className = "source-byline";
+  const number = document.createElement("b");
+  number.textContent = String(index + 1).padStart(2, "0");
+  const heading = document.createElement("span");
+  heading.textContent = step.heading || step.title;
+  byline.append(number, step.site === web ? "Gemini" : hostName, heading);
+  const excerpt = document.createElement("span");
+  excerpt.className = "source-quote";
+  excerpt.textContent = quote;
+  item.append(byline, excerpt);
+  if (!explorer.pin) {
+    item.type = "button";
+    item.dataset.result = result;
+    item.setAttribute("aria-label", "第" + (index + 1) + "步，" + step.site + "，" + quote);
+    item.onclick = () => {
+      endConversation();
+      jump(index);
+    };
+  }
+  sourceList.append(item);
+  steps.children[index].classList.add("linked");
+}
+
+function startView(view) {
+  stopPlayback();
+  const origin = explorer?.origin || { actor, step: visibleFlow()[currentStep], scroll: stage.scrollTop };
+  closeSources();
+  if (actor) applyFilter(null);
+  explorer = { ...view, origin };
+  sourcePanel.hidden = false;
+  sourcePanel.classList.toggle("pinned", Boolean(view.pin));
+  refreshSources.hidden = true;
+  response.hidden = true;
+  pair.setAttribute("aria-pressed", String(Boolean(view.pin)));
+  for (const b of questions) b.setAttribute("aria-pressed", String(b.dataset.kind === view.kind));
+  if (view.pin) {
+    sourceHeading.textContent = "已固定 · 选择另一步对照";
+    addSource(view.pin);
+  } else {
+    sourceHeading.textContent = labels[view.kind] + " · " + view.hits.length + " 处";
+    view.hits.forEach(addSource);
+  }
+  sourceList.scrollTop = sourceList.scrollLeft = 0;
+}
+
+function routeInquiry(raw, audible, reply) {
+  const text = raw.replace(/[。？?!！]+$/, "").trim();
+  if (/^(返回原处|收起结果|退出对照|关闭对照|取消对照)$/.test(text)) {
+    if (explorer) closeSources(text === "返回原处");
+    if (audible) reply("已回到时间轴");
+    return true;
+  }
+  if (/^(对照|并排对照|固定这一?步|固定当前消息)$/.test(text)) {
+    if (explorer?.pin && text === "对照") {
+      closeSources(true);
+      return true;
+    }
+    const list = flows[currentMode];
+    if (list.length < 2) {
+      reply("收到第二条消息后就能对照了");
+      return true;
+    }
+    const view = visibleFlow();
+    const index = list.indexOf(view[currentStep]);
+    const other = view[currentStep + 1] || view[currentStep - 1] || list[index + 1] || list[index - 1];
+    startView({ pin: { index, quote: currentText() } });
+    jump(list.indexOf(other));
+    if (audible) reply("已固定第" + (index + 1) + "步，可以选择另一步对照");
+    return true;
+  }
+  if (/^[上下]一(处|条证据|条结果)$/.test(text)) {
+    const hits = explorer?.hits;
+    if (!hits) {
+      reply("先问问「分歧在哪」或查找关键词");
+      return true;
+    }
+    const i = hits.findIndex((hit) => hit.index === currentStep);
+    const hit = hits[i + (text.startsWith("上") ? -1 : 1)];
+    if (!hit) reply("这个方向没有更多结果了");
+    else {
+      jump(hit.index);
+      if (audible) reply("第" + (hit.index + 1) + "步", hit.quote);
+    }
+    return true;
+  }
+  const answer = findEvidence(text, flows[currentMode]);
+  if (!answer) return false;
+  if (!answer.hits.length) {
+    closeSources();
+    reply("这段记录里没找到匹配的原文");
+    return true;
+  }
+  startView({ ...answer, query: text });
+  const first = answer.hits[0];
+  jump(first.index);
+  if (audible) reply(sourceHeading.textContent, flows[currentMode][first.index].site + "，" + first.quote);
+  return true;
+}
+
+for (const button of questions) {
+  button.onclick = () =>
+    executeCommand(explorer?.kind === button.dataset.kind ? "返回原处" : button.dataset.question);
+}
+for (const [button, site] of endpoints) {
+  button.onclick = () => {
+    endConversation();
+    if (!applyFilter(actor === site ? null : site)) say("还没有 " + site + " 的记录");
+  };
+}
+pair.onclick = () => executeCommand("对照");
+refreshSources.onclick = () => executeCommand(explorer.query);
+document.getElementById("source-back").onclick = () => executeCommand("返回原处");
+document.getElementById("source-close").onclick = () => executeCommand("收起结果");
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !guide.open && !event.isComposing) closeSources();
+});
+// end embedded inspector
 // start embedded console
 // Shared by the text bar, the command samples and final speech transcripts.
 // The model has no access to executable code or to a host/browser bridge.
@@ -1384,6 +1974,8 @@ const voice = createVoice({
     say(message);
   },
   onState(state) {
+    deck.dataset.voice = state;
+    updateScene();
     if (state === "idle") listenAgain();
     mic.setAttribute("aria-pressed", String(state === "listening"));
     mic.title = state === "listening" ? "停止听写" : "点击说一句";
@@ -1394,7 +1986,7 @@ const voice = createVoice({
         ? "正在听，请说一句…"
         : state === "speaking"
           ? "正在朗读，点喇叭停止"
-          : "试试「播放第二轮」";
+          : "试试「为什么改主意」";
   },
 });
 
@@ -1430,6 +2022,7 @@ function applyFilter(site) {
   const subset = site ? list.filter((s) => s.site === site) : null;
   if (subset && !subset.length) return false;
   stopPlayback();
+  closeSources();
   actor = site;
   filtered = subset;
   clearFilter.hidden = !actor;
@@ -1453,6 +2046,7 @@ function executeCommand(raw, audible = false) {
   const { action, value } = interpretIntent(text.replace(/antigravity|安提格拉维蒂/gi, "Codex"));
   const reply = (message, spoken = message) =>
     say(audible ? "「" + text.slice(0, 28) + "」 " + message : message, audible, spoken);
+  if (routeInquiry(text, audible, reply)) return;
   const flow = visibleFlow();
   const describe = () => visibleFlow()[currentStep].site + " · " + stageTitle.textContent;
   switch (action) {
@@ -1597,6 +2191,13 @@ document.getElementById("help").onclick = () => {
 };
 document.getElementById("dismiss").onclick = () => guide.close();
 for (const text of [
+  "他们为什么改主意",
+  "有哪些风险",
+  "还有什么没验证",
+  "查找 绿边",
+  "下一处",
+  "对照",
+  "返回原处",
   "播放第二轮",
   "只看 Gemini 的回复",
   "显示所有",
@@ -1635,6 +2236,7 @@ for (const text of [
     });
     latest.addEventListener("click", () => {
       stopPlayback();
+      closeSources();
       if(actor) applyFilter(null);
       selectStep(flows.record.length - 1, true);
       stage.focus({preventScroll: true});
@@ -1684,6 +2286,7 @@ for (const text of [
         const value = step[key];
         if (!value || value === stageBody.textContent) continue;
         const dt = document.createElement("dt"), dd = document.createElement("dd");
+        dd.dataset.field = key;
         dt.textContent = label;
         dd.textContent = value;
         facts.append(dt, dd);
@@ -1758,6 +2361,7 @@ for (const text of [
       renderFacts(step);
       renderAttachments(step.attachments);
       if (changed) stage.scrollTop = 0;
+      renderSource(step);
       updateControls(flow.length);
       const atLiveTail = currentMode === "record" && evidence.state === "running" && playbackTimer === null;
       if (nextButton.disabled && !atLiveTail) stopPlayback();
@@ -1806,6 +2410,7 @@ for (const text of [
     }
 
     function renderMode(mode) {
+      closeSources();
       stopPlayback();
       voice.stop();
       currentMode = mode;
@@ -1882,6 +2487,14 @@ for (const text of [
     const validMode = Array.from(modes).some(button => button.dataset.mode === initial);
     renderMode(evidence ? "record" : validMode ? initial : "review");
     replayDock.hidden = false;
+    if (!evidence && currentMode === "review") {
+      const demoView = new URLSearchParams(location.search).get("view");
+      if (demoView === "turn") executeCommand("他们为什么改主意");
+      if (demoView === "pair") {
+        applyFilter(web);
+        executeCommand("对照");
+      }
+    }
 
     if (evidence?.live && evidence.state === "running" && location.protocol === "file:") {
       let availableSteps;
@@ -1897,12 +2510,13 @@ for (const text of [
         const previousCount = visibleFlow().length;
         const selection = window.getSelection();
         const readingSelection = selection && !selection.isCollapsed && selection.containsNode(stage, true);
-        const isFollowing = currentStep === previousCount - 1 && playbackTimer === null && !readingSelection && !inspection.open && voice.state === "idle";
+        const isFollowing = currentStep === previousCount - 1 && playbackTimer === null && !readingSelection && !inspection.open && voice.state === "idle" && !explorer;
         evidence.state = updated.state;
         evidence.status = updated.status;
         if (updated.pollVersion) evidence.pollVersion = true;
         for (const step of additions) evidence.steps.push(step);
         if (currentMode !== "record") return;
+        if (explorer?.hits) refreshSources.hidden = false;
         if (actor) {
           additions = additions.filter(step => step.site === actor);
           filtered.push(...additions);

@@ -1,6 +1,6 @@
 # Ask Chat Gemini
 
-[**3D 语音互动**](https://fightingff.github.io/ask-chatgemini/flow.html) · [**交互演示**](https://fightingff.github.io/ask-chatgemini/#review) · [**English demo**](https://fightingff.github.io/ask-chatgemini/?lang=en) · [**安装**](#安装)
+[**为什么改主意？**](https://fightingff.github.io/ask-chatgemini/flow.html?view=turn) · [**3D 语音互动**](https://fightingff.github.io/ask-chatgemini/flow.html) · [**交互演示**](https://fightingff.github.io/ask-chatgemini/#review) · [**English demo**](https://fightingff.github.io/ask-chatgemini/?lang=en) · [**安装**](#安装)
 
 在 **Codex 或 Antigravity** 里请 **Gemini 网页版** 看图、审代码、互相挑刺，把分歧和本地验证放在一起回看。
 
@@ -69,13 +69,17 @@ python3 scripts/install_antigravity.py
 
 ## 3D 语音互动
 
-拖动转动双星，滚轮或双指缩放，双击复位。点麦克风说一句，或在指令栏打字。点问号可以开始连续对话，最多 90 秒。说「结束对话」或按 Esc 退出。
+拖动双星旋转视角，滚轮或双指缩放，双击复位。点麦克风说一句，或在指令栏打字。点问号可以开始连续对话，最多 90 秒。说「结束对话」或按 Esc 退出。
+
+**找出改变方案的那一句。** 打开[两轮设计评审的分歧](https://fightingff.github.io/ask-chatgemini/flow.html?view=turn)，就能看到为什么通高绿边可能会干扰选中框。点右侧的建议看上下文，或者输入「查找 绿边」「还有什么没验证」。每次最多摘出三条相关原文，结果来自当前记录的字词匹配，可能漏掉隐含的分歧。
+
+**[对照两次回答](https://fightingff.github.io/ask-chatgemini/flow.html?view=pair)**。点 Gemini 名字只看它的发言。选中第一轮，点「对照」固定它，另一栏会显示第二轮。也可以点时间轴更换对照的步骤。点「返回原处」可恢复之前的步骤与筛选。对照和检索期间，新消息会追加到时间轴，阅读位置保持不动。
 
 试试「播放第二轮」「只看 Gemini 的回复」「下一步」「朗读当前消息」「最后选了什么」。面板用内置短句训练一个轻量 TF-IDF 最近邻分类器，支持 28 种操作。听不明白时会要求换个说法。所有动作都限定在当前面板，真实提问仍通过宿主技能发送。
 
 意图分类在本机完成。浏览器语音识别可能需要联网，页面会先询问。朗读只用本机音色，缺少支持时可以继续用文字。
 
-[![交叉评审的信息流和回放控制](docs/site/flow.png)](https://fightingff.github.io/ask-chatgemini/flow.html)
+[![定位两轮交叉评审的分歧](docs/site/flow.png)](https://fightingff.github.io/ask-chatgemini/flow.html?view=turn)
 
 青色代表 Codex 或 Antigravity，紫色代表 Gemini。两端的光点沿消息方向移动。阅读长回复时点「专注阅读」收起动效，回看时点「最新」跳回当前进度。也可以拖动进度、按空格暂停或调节倍速。若桌面端不支持打开本地文件，可从输出路径手动打开。在线任务遇到连接中断时，会优先核对原对话里的发送状态，避免重复提交。[信息流](references/flow-view.md) · [连接恢复](references/ui-reference.md#连接恢复)
 

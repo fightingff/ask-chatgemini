@@ -46,6 +46,8 @@ const voice = createVoice({
     say(message);
   },
   onState(state) {
+    deck.dataset.voice = state;
+    updateScene();
     if (state === "idle") listenAgain();
     mic.setAttribute("aria-pressed", String(state === "listening"));
     mic.title = state === "listening" ? "停止听写" : "点击说一句";
@@ -56,7 +58,7 @@ const voice = createVoice({
         ? "正在听，请说一句…"
         : state === "speaking"
           ? "正在朗读，点喇叭停止"
-          : "试试「播放第二轮」";
+          : "试试「为什么改主意」";
   },
 });
 
@@ -92,6 +94,7 @@ function applyFilter(site) {
   const subset = site ? list.filter((s) => s.site === site) : null;
   if (subset && !subset.length) return false;
   stopPlayback();
+  closeSources();
   actor = site;
   filtered = subset;
   clearFilter.hidden = !actor;
@@ -115,6 +118,7 @@ function executeCommand(raw, audible = false) {
   const { action, value } = interpretIntent(text.replace(/antigravity|安提格拉维蒂/gi, "Codex"));
   const reply = (message, spoken = message) =>
     say(audible ? "「" + text.slice(0, 28) + "」 " + message : message, audible, spoken);
+  if (routeInquiry(text, audible, reply)) return;
   const flow = visibleFlow();
   const describe = () => visibleFlow()[currentStep].site + " · " + stageTitle.textContent;
   switch (action) {
@@ -259,6 +263,13 @@ document.getElementById("help").onclick = () => {
 };
 document.getElementById("dismiss").onclick = () => guide.close();
 for (const text of [
+  "他们为什么改主意",
+  "有哪些风险",
+  "还有什么没验证",
+  "查找 绿边",
+  "下一处",
+  "对照",
+  "返回原处",
   "播放第二轮",
   "只看 Gemini 的回复",
   "显示所有",

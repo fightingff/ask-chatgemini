@@ -226,3 +226,122 @@ test('hands-free mode reopens after a local response and hangup rejects stale re
   assert.equal(await page.locator('#mic').getAttribute('aria-pressed'), 'false');
   assert.equal(await page.locator('#read').getAttribute('aria-pressed'), 'false');
 });
+
+test('evidence links quote the current recording and restore the previous speaker and step', async t => {
+  const page = await openPanel(t);
+  const gemini = page.locator('#endpoint-web .endpoint-label');
+  await gemini.click();
+  await progress(page, 1, 2);
+  await page.locator('#next').click();
+  const before = await page.locator('#stage-body').textContent();
+  await page.locator('[data-kind=turn]').click();
+  await progress(page, 3, 5);
+  assert.equal(await page.locator('.step.linked').count(), 3);
+  const hit = page.locator('.source-item[aria-pressed=true] .source-quote');
+  const mark = page.locator('#stage-body mark');
+  assert.equal(await hit.textContent(), await mark.textContent());
+  assert.match(await mark.textContent(), /抢视线/);
+  await command(page, '下一处');
+  await progress(page, 2, 5);
+  assert.match(await mark.textContent(), /通高绿边/);
+  await page.locator('.source-item').last().click();
+  await progress(page, 4, 5);
+  await page.locator('#source-back').click();
+  await progress(page, 2, 2);
+  assert.equal(await gemini.getAttribute('aria-pressed'), 'true');
+  assert.equal(await page.locator('#stage-body').textContent(), before);
+  assert.equal(await page.locator('mark,.step.linked').count(), 0);
+  await page.locator('#pair').click();
+  await progress(page, 2, 5);
+  assert.equal(await page.locator('.pinned .source-quote').textContent(), before);
+  await page.keyboard.press('ArrowRight');
+  await progress(page, 3, 5);
+  assert.equal(await page.locator('.pinned .source-quote').textContent(), before);
+  await page.keyboard.press('Escape');
+  assert.ok(await page.locator('#sources').isHidden());
+  await progress(page, 3, 5);
+  await command(page, '查找 真空测试词');
+  assert.match(await page.locator('#response').textContent(), /没找到/);
+  await progress(page, 3, 5);
+});
+
+test('voice cites the matched text, the small screen keeps the original and dock reachable', async t => {
+  const page = await openPanel(t);
+  await page.locator('#mic').click();
+  await page.waitForFunction(() => mockSpeech.sessions.length === 1);
+  const scene = page.locator('#signal-deck');
+  assert.equal(await scene.getAttribute('data-voice'), 'listening');
+  await page.evaluate(() => mockSpeech.sessions[0].emit('还有什么没验证？'));
+  await progress(page, 5, 5);
+  assert.equal(await scene.getAttribute('data-voice'), 'speaking');
+  const quote = await page.locator('#stage-body mark').textContent();
+  assert.match(quote, /计时测试还没有做/);
+  assert.ok((await page.evaluate(() => mockSpeech.spoken[0].text)).includes(quote));
+  await page.evaluate(() => mockSpeech.spoken[0].onend());
+  assert.equal(await scene.getAttribute('data-voice'), 'idle');
+  await page.locator('[data-kind=risk]').click();
+  await progress(page, 4, 5);
+  for (const [width, height] of [[320, 568], [375, 667], [390, 844], [768, 661], [1280, 800]]) {
+    await page.setViewportSize({width, height});
+    for (const action of ['他们为什么改主意', '对照']) {
+      await command(page, action);
+      assert.ok(await page.evaluate(() => {
+        const rect = s => document.querySelector(s).getBoundingClientRect();
+        return document.documentElement.scrollWidth <= innerWidth &&
+          rect('#source-close').right <= innerWidth && rect('#source-list').height > 25 &&
+          rect('#current-stage').height > 100 && rect('#current-stage').bottom <= rect('#replay-dock').top + 1 &&
+          rect('#replay-dock').bottom <= innerHeight + 1;
+      }), action + ' at width ' + width);
+    }
+  }
+  await page.locator('[data-mode=ask]').click();
+  assert.ok(await page.locator('#sources').isHidden());
+  await command(page, '查找 独特关键词');
+  assert.ok(await page.locator('#facts mark').isVisible());
+  assert.match(await page.locator('#facts mark').textContent(), /独特关键词/);
+});
+
+test('a live Antigravity search resists markup and waits for refresh before switching results', async t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ask-sources-'));
+  const file = path.join(dir, 'flow.html');
+  t.after(() => fs.rmSync(dir, {recursive: true, force: true}));
+  function add(site, title, input, ...args) {
+    execFileSync(process.env.PYTHON || 'python3', ['-B', path.join(repo, 'scripts', 'flow_view.py'),
+      file, site, title, '--message-file', '-', ...args], {input});
+  }
+  add('antigravity', '准备', '很长的上下文。'.repeat(200) + '存在风险 <img src=x onerror=boom>。');
+  const page = await openPanel(t, file);
+  await page.locator('#pair').click();
+  assert.ok(await page.locator('#sources').isHidden());
+  await command(page, '查找 <img');
+  assert.equal(await page.locator('#sources img, #stage-body img').count(), 0);
+  assert.match(await page.locator('.source-quote').textContent(), /<img/);
+  await command(page, '还有什么风险');
+  const scroll = await page.locator('#current-stage').evaluate(el => el.scrollTop);
+  assert.ok(scroll > 0);
+  add('gemini', '答复', '可能发生数据丢失。', '--status', 'done');
+  await page.locator('#source-update').waitFor();
+  await progress(page, 1, 2);
+  assert.equal(await page.locator('#current-stage').evaluate(el => el.scrollTop), scroll);
+  await page.locator('#source-update').click();
+  await progress(page, 2, 2);
+  assert.ok(await page.locator('#source-update').isHidden());
+  assert.match(await page.locator('#stage-body mark').textContent(), /数据丢失/);
+  await page.locator('#source-back').click();
+  await progress(page, 1, 2);
+});
+
+test('demo links can open only the two offline review views', async t => {
+  const page = await openPanel(t);
+  const url = page.url();
+  await page.goto(url + '?view=turn');
+  await progress(page, 3, 5);
+  assert.match(await page.locator('#stage-body mark').textContent(), /抢视线/);
+  await page.goto(url + '?view=pair');
+  await progress(page, 4, 5);
+  assert.match(await page.locator('.pinned .source-quote').textContent(), /通高绿边/);
+  await page.goto(url + '?view=play');
+  assert.ok(await page.locator('#sources').isHidden());
+  assert.equal(await page.locator('#play').getAttribute('aria-pressed'), 'false');
+  assert.equal(await page.evaluate(() => mockSpeech.sessions.length + mockSpeech.spoken.length), 0);
+});

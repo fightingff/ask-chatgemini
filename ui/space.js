@@ -2,7 +2,11 @@
 // so the foreground rings and marks pass in front of an opaque planet.
 function createSignalScene() {
   const canvas = document.getElementById("signal-canvas");
-  const ctx = canvas.getContext("2d");
+  // Reuse the complete projected scene while animating a voice signal or a
+  // packet. With a fixed camera those overlays cost only a blit and a few arcs.
+  const output = canvas.getContext("2d");
+  const sky = document.createElement("canvas");
+  let ctx = sky.getContext("2d");
   const spin = document.getElementById("spin");
   const reset = document.getElementById("home-view");
   const tau = Math.PI * 2;
@@ -18,7 +22,11 @@ function createSignalScene() {
     dpr,
     frame,
     inView = true,
-    last = 0;
+    last = 0,
+    lastProjection = 0;
+  let dirty = true,
+    wave;
+  const field = ctx;
   let yaw = 0,
     pitch = 0,
     zoom = 1,
@@ -31,11 +39,25 @@ function createSignalScene() {
   const dust = Array.from({ length: 1100 }, () => [random() * tau, random() ** 2, random(), random()]);
   const skyColor = ["#81a6ff", "#98d7ff", "#e0ceff", "#edfeff"];
   const clamp = (x, a, b) => min(b, max(a, x));
-  if (!ctx) {
+  if (!ctx || !output) {
     spin.disabled = reset.disabled = true;
     return Object.assign(() => {}, { act: () => false });
   }
 
+  // Both planets use the same unit circles and Fibonacci sphere.
+  const circle = (n) => Array.from({ length: n + 1 }, (_, i) => [cos((tau * i) / n), sin((tau * i) / n)]);
+  const orbits = circle(116),
+    latitudes = circle(100);
+  let lattice = [];
+  function buildLattice(points) {
+    if (lattice.length === points) return;
+    lattice = Array.from({ length: points }, (_, i) => {
+      const y = 1 - (2 * i) / points,
+        a = i * 2.39996323,
+        d = sqrt(1 - y * y);
+      return [d * cos(a), y, d * sin(a)];
+    });
+  }
   function dot(x, y, size, color, alpha) {
     ctx.globalAlpha = alpha;
     ctx.fillStyle = color;
@@ -83,8 +105,16 @@ function createSignalScene() {
     }
     ctx.save();
     ctx.translate(cx, cy);
-    glow(0, 0, radius * 2.26, p[0], active ? 0.62 : 0.4);
-    glow(0, 0, radius * 1.62, p[1], 0.52);
+    const sender = active && !!deck.dataset.stream;
+    glow(0, 0, radius * 2.26, p[0], sender ? 0.94 : 0.4);
+    glow(0, 0, radius * 1.62, p[1], sender ? 0.72 : 0.44);
+    if (sender) {
+      const rim = ctx.createRadialGradient(0, 0, radius, 0, 0, radius * 1.44);
+      rim.addColorStop(0, p[2] + "b0");
+      rim.addColorStop(0.26, p[1] + "48");
+      rim.addColorStop(1, p[0] + "00");
+      disc(0, 0, radius * 1.44, rim);
+    }
     const front = [],
       back = [];
     const moons = [];
@@ -98,8 +128,8 @@ function createSignalScene() {
         far = new Path2D();
       let prev;
       for (let i = 0; i <= 116; i++) {
-        const a = (tau * i) / 116;
-        const pt = project(cos(a) * distance, sin(a) * si * distance, sin(a) * co * distance);
+        const [x, y] = orbits[i];
+        const pt = project(x * distance, y * si * distance, y * co * distance);
         if (prev) {
           const part = pt[2] > 0 ? near : far;
           if (prev[2] > 0 !== pt[2] > 0 || i === 1) part.moveTo(prev[0], prev[1]);
@@ -156,13 +186,8 @@ function createSignalScene() {
     disc(0, 0, radius * 1.014, surface);
     ctx.globalCompositeOperation = "lighter";
     // A Fibonacci lattice with a moving density wave on the sphere surface.
-    const points = r < 58 ? 980 : 2350;
-    for (let i = 0; i < points; i++) {
-      const ly = 1 - (2 * i) / points,
-        a = i * 2.39996323;
-      const d = sqrt(1 - ly * ly),
-        x = d * cos(a),
-        z = d * sin(a);
+    for (let i = 0; i < lattice.length; i++) {
+      const [x, ly, z] = lattice[i];
       const [u, v, depth] = project(x, ly, z);
       if (depth < 0.165) continue;
       const intensity = 0.5 + 0.5 * cos(8 * ly + sin(4 * x + clock * 0.35) * 2 + z * 4);
@@ -175,7 +200,9 @@ function createSignalScene() {
       for (let i = 0; i <= 100; i++) {
         const a = (tau * i) / 100;
         const lat = 0.85 * sin(j * 0.21) + 0.13 * sin(a * 3 + j * 0.28 + 0.32 * clock);
-        const [x, y, z] = project(cos(a) * cos(lat), sin(lat), sin(a) * cos(lat));
+        const [ca, sa] = latitudes[i],
+          cl = cos(lat);
+        const [x, y, z] = project(ca * cl, sin(lat), sa * cl);
         if (z < 0.165) {
           open = false;
           continue;
@@ -214,10 +241,9 @@ function createSignalScene() {
     grad.addColorStop(0.5, "#8d9cff");
     grad.addColorStop(0.72, "#b761ff");
     grad.addColorStop(1, "#ffc6ff");
-    const direction = deck.dataset.stream === "inbound" ? -1 : 1;
     const amplitude = r * min(zoom, 1.3);
     const roll = pitch + yaw * 0.54 + clock * 0.22;
-    const wave = (u, f) => {
+    wave = (u, f) => {
       const phi = u * 2.7 * tau + f * 0.95 + roll;
       const k = sin(u * Math.PI) * amplitude * (0.24 + 0.075 * f);
       const dz = k * cos(phi);
@@ -237,20 +263,64 @@ function createSignalScene() {
       ctx.lineWidth = j % 8 ? 0.52 : 1.05;
       ctx.stroke();
     }
-    if (deck.dataset.stream && !motion.matches && steps.classList.contains("is-transmitting")) {
-      for (let j = 0; j < 7; j++) {
-        const t = ((performance.now() - transferStarted) / 1550 + j * 0.143) % 1;
-        for (let k = 0; k < 15; k++) {
-          const u = t - k * 0.004;
-          if (u < 0) break;
-          const [x, y, z] = wave(direction === 1 ? u : 1 - u, j * 0.57 - 1.7);
-          if (k === 0) glow(x, y, 13, direction === 1 ? "#3affff" : "#eaaaff", 0.86);
-          disc(x, y, 1.6 + z / (r * 2), "#eaffff", 1 - k / 15);
-        }
-      }
-    }
     ctx.restore();
   }
+
+  // A coherent leading pulse and fine tails follow the very same projected
+  // strands as the static bridge, including camera pitch and drag rotation.
+  function handoff(time) {
+    const inbound = deck.dataset.stream === "inbound";
+    const colors = palette[Number(inbound)];
+    const progress = (max(0, time - transferStarted) / 1500) % 1;
+    const edge = min(0.41, (r * zoom * 1.52) / w);
+    ctx.lineCap = "round";
+    for (let j = 0; j < 7; j++) {
+      const head = (progress + j * 0.143) % 1;
+      const f = (j - 3) * 0.625;
+      const lead = j === 0 || j === 4;
+      const alpha = min(1, head * 9, (1 - head) * 9);
+      const position = (t) => wave(inbound ? 1 - t : t, f);
+      const t = edge + head * (1 - 2 * edge);
+      const [x, y, z] = position(t);
+      const width = (lead ? 2.6 : 1.4) + z / r;
+      const start = max(edge, t - (1 - 2 * edge) * (lead ? 0.19 : 0.095));
+      const [sx, sy] = position(start);
+      const gradient = ctx.createLinearGradient(sx, sy, x, y);
+      gradient.addColorStop(0, colors[0] + "00");
+      gradient.addColorStop(0.7, colors[1]);
+      gradient.addColorStop(1, colors[3]);
+      ctx.beginPath();
+      for (let k = 0; k <= 16; k++) {
+        const [px, py] = position(start + ((t - start) * k) / 16);
+        ctx.lineTo(px, py);
+      }
+      ctx.globalAlpha = alpha;
+      ctx.lineWidth = width;
+      ctx.strokeStyle = gradient;
+      ctx.stroke();
+      glow(x, y, width * 8, colors[2], alpha * 0.88);
+      disc(x, y, width * 1.16, colors[3], alpha);
+    }
+  }
+
+  // Fixed-rate rings represent controller state only. No audio is sampled.
+  function voiceRings(time, listening) {
+    const p = palette[listening ? 0 : 1];
+    const base = clamp(w * 0.024, 17, 31);
+    glow(w / 2, cy, base * 2.45, p[1], 0.54);
+    for (let i = 0; i < 3; i++) {
+      const phase = (time / 2100 + i / 3) % 1;
+      const d = listening ? 1 - phase : phase;
+      ctx.beginPath();
+      // Leave the caption below the transfer arrow unobstructed.
+      ctx.arc(w / 2, cy, base * (1 + d), 0.36 * tau, 1.14 * tau);
+      ctx.globalAlpha = 0.15 + 0.82 * sin(phase * Math.PI);
+      ctx.strokeStyle = p[2];
+      ctx.lineWidth = 0.7 + 1.05 * (1 - d);
+      ctx.stroke();
+    }
+  }
+
   function draw() {
     ctx.clearRect(0, 0, w, h);
     for (const [x, y, z] of stars) {
@@ -266,19 +336,44 @@ function createSignalScene() {
   }
   function tick(t) {
     if (!inView || document.hidden || deck.hidden || !r) return;
-    if (!last || t - last >= 39) {
-      if (rotating && !pointers.size && last) clock += min(70, t - last) * 0.001;
+    const voice = deck.dataset.voice;
+    const voiceActive = voice === "listening" || voice === "speaking";
+    const moving = deck.dataset.stream && !motion.matches && steps.classList.contains("is-transmitting");
+    const orbit = rotating && pointers.size === 0;
+    const animate = moving || (voiceActive && !motion.matches);
+    const elapsed = t - lastProjection;
+    const redraw = dirty || (orbit && elapsed >= 48);
+    if (redraw || !last || (animate && t - last >= 31)) {
+      if (redraw) {
+        if (orbit && lastProjection) clock += min(75, elapsed) * 0.001;
+        lastProjection = t;
+        dirty = false;
+        ctx = field;
+        draw();
+      }
       last = t;
-      draw();
+      ctx = output;
+      ctx.globalCompositeOperation = "copy";
+      ctx.drawImage(sky, 0, 0, w, h);
+      ctx.globalCompositeOperation = "lighter";
+      ctx.save();
+      if (moving) handoff(t);
+      if (voiceActive) voiceRings(motion.matches ? 260 : t, voice === "listening");
+      ctx.restore();
     }
-    if (rotating || steps.classList.contains("is-transmitting")) frame = requestAnimationFrame(tick);
+    if (orbit || animate) frame = requestAnimationFrame(tick);
   }
   function update() {
     cancelAnimationFrame(frame);
     last = 0;
-    frame = requestAnimationFrame(tick);
+    // A step can gain or lose an edge without changing speakers.
+    dirty = true;
+    if (inView && !document.hidden && !deck.hidden) frame = requestAnimationFrame(tick);
+    else lastProjection = 0;
   }
+  document.addEventListener("visibilitychange", update);
   function act(action) {
+    if (action === "spin" || action === "freeze") stoppedByUser = action === "freeze";
     if (action === "spin") rotating = true;
     if (action === "freeze") rotating = false;
     if (action === "reset") {
@@ -295,7 +390,11 @@ function createSignalScene() {
   }
   spin.onclick = () => act(rotating ? "freeze" : "spin");
   reset.onclick = () => act("reset");
-  motion.addEventListener("change", () => act(motion.matches ? "freeze" : "spin"));
+  let stoppedByUser = false;
+  motion.addEventListener("change", () => {
+    rotating = !motion.matches && !stoppedByUser;
+    act("motion");
+  });
   canvas.onpointerdown = (e) => {
     if (e.button !== 0) return;
     canvas.setPointerCapture(e.pointerId);
@@ -315,7 +414,10 @@ function createSignalScene() {
     pointers.set(e.pointerId, [e.clientX, e.clientY]);
     act("drag");
   };
-  canvas.onlostpointercapture = (e) => pointers.delete(e.pointerId);
+  canvas.onlostpointercapture = (e) => {
+    pointers.delete(e.pointerId);
+    update();
+  };
   canvas.addEventListener(
     "wheel",
     (e) => {
@@ -332,11 +434,12 @@ function createSignalScene() {
     w = canvas.clientWidth;
     h = canvas.clientHeight;
     dpr = min(2, window.devicePixelRatio || 1);
-    canvas.width = Math.round(w * dpr);
-    canvas.height = Math.round(h * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    sky.width = canvas.width = Math.round(w * dpr);
+    sky.height = canvas.height = Math.round(h * dpr);
+    for (const c of [output, field]) c.setTransform(dpr, 0, 0, dpr, 0, 0);
     cy = h * 0.43;
     r = min(w * 0.099, h * 0.315);
+    buildLattice(r < 58 ? 980 : 2350);
     update();
   }).observe(deck);
   new IntersectionObserver(([entry]) => {

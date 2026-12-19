@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "docs" / "flow.html"
-MODULES = ("space", "intent", "voice", "console")
+MODULES = ("space", "intent", "voice", "evidence", "inspector", "console")
 
 
 def build(source):

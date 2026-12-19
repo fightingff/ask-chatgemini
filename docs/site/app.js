@@ -9,12 +9,12 @@ const command = () => (antigravity ? "/ask-chatgemini" : "$ask-chatgemini");
 const install = () =>
   antigravity
     ? tr(
-        "从 https://github.com/fightingff/ask-chatgemini 下载 v0.3.0 源码，核对仓库、版本和安装脚本，在源码根目录运行 python3 scripts/install_antigravity.py。检查技能可用性，保留已有安装，不连接个人 Chrome。",
-        "Download the v0.3.0 source from https://github.com/fightingff/ask-chatgemini. Verify the repository, tag and installer, then run python3 scripts/install_antigravity.py in the source root. Check skill availability. Preserve existing installations and do not connect to my personal Chrome.",
+        "从 https://github.com/fightingff/ask-chatgemini 下载 v0.4.0 源码，核对仓库、版本和安装脚本，在源码根目录运行 python3 scripts/install_antigravity.py。检查技能可用性，保留已有安装，不连接个人 Chrome。",
+        "Download the v0.4.0 source from https://github.com/fightingff/ask-chatgemini. Verify the repository, tag and installer, then run python3 scripts/install_antigravity.py in the source root. Check skill availability. Preserve existing installations and do not connect to my personal Chrome.",
       )
     : tr(
-        "用 $skill-installer 从 https://github.com/fightingff/ask-chatgemini 安装技能，版本 v0.3.0，路径 .，安装名 ask-chatgemini。",
-        "Use $skill-installer to install https://github.com/fightingff/ask-chatgemini with --ref v0.3.0 --path . --name ask-chatgemini.",
+        "用 $skill-installer 从 https://github.com/fightingff/ask-chatgemini 安装技能，版本 v0.4.0，路径 .，安装名 ask-chatgemini。",
+        "Use $skill-installer to install https://github.com/fightingff/ask-chatgemini with --ref v0.4.0 --path . --name ask-chatgemini.",
       );
 function renderHost() {
   all("[data-host]").forEach((b) =>

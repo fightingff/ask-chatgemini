@@ -66,7 +66,9 @@ test("offline demo, prompt choices, keyboard controls, languages and narrow view
     const request = await page.evaluate(() => window.pasted);
     assert.equal(request, await page.locator("#installtext").textContent());
     assert.match(request, /python3 scripts\/install_antigravity\.py/);
-    assert.match(request, /v0\.3\.0/);
+    const tag = (await page.locator(".version").getAttribute("href")).split("/").at(-1);
+    assert.match(tag, /^v[0-9]+[.][0-9]+[.][0-9]+$/);
+    assert.ok(request.includes(tag));
     assert.match(request, /Chrome/);
     assert.match(await page.locator("#browser-help").textContent(), /Settings → Browser/);
     for (const width of [320, 390, 820, 1440]) {
