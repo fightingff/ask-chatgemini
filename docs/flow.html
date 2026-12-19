@@ -7,73 +7,80 @@
   <style>
     :root {
       color-scheme: dark;
-      font-family: "Inter", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
-      --bg: #050710;
+      font-family: Inter, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      --bg: #0c0e15;
       --ink: #f3f6ff;
-      --muted: #a1acc3;
-      --local: #78f8f0;
-      --web: #d6a8ff;
-      --mono: "IBM Plex Mono", ui-monospace, monospace;
+      --muted: #a0a9c1;
+      --line: #282e3e;
+      --local: #72e9fa;
+      --web: #c8a4ff;
+      --mono: "SFMono-Regular", Consolas, Menlo, monospace;
     }
     * { box-sizing: border-box; }
     [hidden] { display: none !important; }
     body {
-      min-height: 100vh; margin: 0; color: var(--ink);
-      background: radial-gradient(ellipse at 50% 0, #0f132b 0%, transparent 53%), var(--bg);
+      margin: 0; color: var(--ink); min-height: 100dvh;
+      background: radial-gradient(ellipse at 55% 25%, #15172b, transparent 70%), var(--bg);
     }
-    button { font: inherit; cursor: pointer; }
-    button:focus-visible { outline: 2px solid var(--local); outline-offset: 4px; }
-    .shell { width: min(1420px, 100% - 80px); margin-inline: auto; }
-    .workspace { padding-block: 13px 8px; }
-    .toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 15px; margin-top: 22px; }
-    .switch { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 7px; }
+    button { font: inherit; cursor: pointer; color: inherit; border: none; background: none; }
+    button:focus-visible, input:focus-visible, #current-stage:focus-visible {
+      outline: 2px solid var(--local); outline-offset: -2px;
+    }
+    .shell { width: min(1260px, 100% - 8vw); margin-inline: auto; }
+    .workspace { padding-top: max(14px, env(safe-area-inset-top)); }
+    .mast { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 9px; font-size: 17px; font-weight: 670; letter-spacing: -.025em; }
+    .brand svg { width: 28px; height: 28px; }
+    .status { color: var(--muted); font-size: 13px; white-space: nowrap; }
+    .status::before {
+      content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 8px;
+      background: #a1aace; border-radius: 50%; vertical-align: 2px;
+    }
+    .status[data-state="running"]::before { background: var(--local); box-shadow: 0 0 8px #47d7ff80; }
+    .status[data-state="done"]::before { background: #6ce6b5; }
+    .status[data-state="blocked"]::before { background: #ffb47d; }
+    .switch { display: flex; align-items: center; gap: 4px; }
     .switch button {
-      min-height: 38px; padding: 5px 10px; color: var(--muted); background: none; border: 0;
-      border-bottom: 1px solid transparent; font-size: 13px; font-weight: 640;
+      min-height: 38px; padding: 5px 13px; color: var(--muted);
+      border-radius: 9px; font-size: 14px; font-weight: 560; white-space: nowrap;
     }
     .switch button:hover { color: var(--ink); }
-    .switch button[aria-pressed="true"] { color: var(--ink); border-color: var(--local); }
-
+    .switch button[aria-pressed="true"] { color: var(--ink); background: #242939; }
     .replay-dock {
       --dock-accent: var(--local);
-      position: relative; width: max-content;
-      margin: 10px max(23px, calc((100vw - 1420px) / 2)) max(18px, env(safe-area-inset-bottom)) auto;
-      display: flex; align-items: center; gap: 6px; padding: 6px; border-radius: 999px;
-      border: 1px solid color-mix(in srgb, var(--dock-accent) 38%, #384264);
-      background: linear-gradient(145deg, #23304fe8, #0b1222f0 47%, #1a1a37f2);
-      box-shadow: inset 0 1px #e1f7ff30, 0 9px 25px #000a, 0 0 25px #6c7dea30;
-      backdrop-filter: blur(16px) saturate(1.3);
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+      gap: 9px; padding: 10px 0 max(14px, env(safe-area-inset-bottom)); margin-top: 12px;
+      font: 13px var(--mono); color: var(--muted);
     }
     .replay-dock.web { --dock-accent: var(--web); }
+    #progress {
+      --played: 0%;
+      grid-column: 1 / -1; width: 100%; height: 16px; margin: 0; cursor: pointer; appearance: none;
+      background: linear-gradient(90deg, var(--dock-accent) var(--played), #313749 var(--played)) center / 100% 3px no-repeat;
+    }
+    #progress::-webkit-slider-thumb {
+      appearance: none; width: 12px; height: 12px; border-radius: 50%; background: var(--dock-accent);
+      box-shadow: 0 0 15px #739bff88;
+    }
+    #progress::-moz-range-thumb { background: var(--dock-accent); border: 0; }
+    #progress:disabled { cursor: default; }
+    #position { color: var(--ink); font-weight: 650; }
+    .controls { display: flex; align-items: center; gap: 6px; }
     .dock-button {
-      position: relative; isolation: isolate; display: flex; align-items: center; justify-content: center; gap: 7px;
-      min-height: 44px; background: #ffffff05; padding: 7px 12px; border: 1px solid #a6bafa23; border-radius: 999px;
-      color: #e5eeff; font-size: 12px; font-weight: 700; white-space: nowrap;
-      transition: background .17s ease, box-shadow .17s ease, transform .17s ease;
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+      height: 44px; min-width: 44px; padding: 0 12px; border-radius: 24px;
+      color: var(--ink); font-size: 13px; font-weight: 650;
+      transition: background .17s ease, transform .17s ease;
     }
-    .dock-button:not(:disabled):hover {
-      transform: translateY(-2px);
-      box-shadow: 0 0 14px color-mix(in srgb, var(--dock-accent) 48%, transparent);
-    }
-    .dock-button:not(:disabled):active { transform: translateY(1px) scale(.96); }
-    .dock-button:disabled { opacity: .37; cursor: default; }
-    .dock-button:not(.dock-play):not(:disabled):hover { background: #b2ccff1f; }
+    .dock-button:not(:disabled):hover { transform: translateY(-1px); }
+    .dock-button:disabled { opacity: .4; cursor: default; }
+    .dock-button:not(.dock-play):not(:disabled):hover { background: #adbcff21; }
     .dock-play {
-      overflow: hidden; min-width: 84px; color: #0b1429;
-      border-color: color-mix(in srgb, var(--dock-accent) 65%, #fff);
-      background: linear-gradient(125deg, var(--dock-accent), #b9d2ff 60%, #d6b8ff);
-      box-shadow: inset 0 1px #fff9, 0 0 13px color-mix(in srgb, var(--dock-accent) 55%, transparent);
+      min-width: 96px; color: #0b1429;
+      background: linear-gradient(125deg, var(--dock-accent), #bcceff);
+      box-shadow: inset 0 1px #fff9, 0 3px 18px #718ffe20;
     }
-    .dock-play::after {
-      content: ""; position: absolute; z-index: -1; inset: -1px 0; pointer-events: none; opacity: 0;
-      background: linear-gradient(115deg, transparent 24%, #fff9 51%, transparent 76%);
-    }
-    .dock-play[aria-pressed="true"]::after { animation: dock-sheen 1.9s ease-in-out infinite; }
-    @keyframes dock-sheen {
-      0% { opacity: 0; transform: translateX(-100%); }
-      19% { opacity: 1; }
-      70%, 100% { opacity: 0; transform: translateX(100%); }
-    }
+    #speed { justify-self: end; background: #1a1f2c; min-width: 60px; border-radius: 12px; }
     .dock-icon { position: relative; flex: 0 0 13px; width: 13px; height: 13px; background: currentColor; }
     .dock-prev, .dock-next { background: linear-gradient(currentColor, currentColor) left center / 2px 76% no-repeat; }
     .dock-prev::after, .dock-next::after {
@@ -88,191 +95,245 @@
     }
 
     .signal-deck {
-      --channel: #aebbf7;
-      --deck-height: clamp(250px, 32vw, 380px);
-      position: relative; isolation: isolate; display: grid; overflow: hidden;
-      grid-template-columns: 1fr minmax(0, 1fr) 1fr; min-height: var(--deck-height); align-items: center;
-      background: radial-gradient(ellipse at 50% 46%, #161b354f 0%, transparent 65%);
+      --channel: #b8c2de;
+      flex: none; position: relative; isolation: isolate; display: grid; overflow: hidden;
+      grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center;
+      min-height: clamp(168px, min(32dvh, 29vw), 330px); margin-top: 12px;
+      background: radial-gradient(ellipse at 50% 42%, #19203875 0%, transparent 68%);
     }
     .signal-deck[data-stream="outbound"] { --channel: var(--local); }
     .signal-deck[data-stream="inbound"] { --channel: var(--web); }
     #signal-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
     .endpoint {
       --endpoint: var(--local);
-      position: relative; align-self: center; justify-self: center;
-      display: grid; justify-items: center; gap: 9px; padding-top: 24px; color: var(--muted); white-space: nowrap;
+      position: relative; justify-self: center; align-self: center; display: grid;
+      justify-items: center; gap: 15px; color: var(--muted); white-space: nowrap;
     }
     .endpoint.web { --endpoint: var(--web); }
     .endpoint.active { color: var(--ink); }
     .endpoint-icon {
-      display: grid; place-items: center; width: clamp(46px, 5.7vw, 83px); aspect-ratio: 1; border-radius: 50%;
-      border: 1px solid color-mix(in srgb, var(--endpoint) 54%, transparent); position: relative;
-      background: radial-gradient(circle at 34% 26%, color-mix(in srgb, var(--endpoint) 13%, #131a2a), #090d1b 72%);
-      color: var(--endpoint); font: 700 clamp(17px, 2.4vw, 34px) var(--mono);
-      box-shadow: inset 0 0 16px #879ffa26, 0 0 20px #080b20bf;
+      display: grid; place-items: center; width: clamp(44px, min(7vw, 10dvh), 88px);
+      aspect-ratio: 1; border-radius: 32%; position: relative;
+      border: 1px solid color-mix(in srgb, var(--endpoint) 52%, transparent);
+      background: linear-gradient(155deg, color-mix(in srgb, var(--endpoint) 14%, #171b29), #101725 87%);
+      color: var(--endpoint);
     }
+    .endpoint-icon svg { width: 54%; }
     .endpoint-icon::before {
-      content: ""; position: absolute; inset: -6px; border-radius: inherit;
-      border: 1px dashed color-mix(in srgb, var(--endpoint) 38%, transparent);
+      content: ""; position: absolute; inset: -6px; border-radius: 34%;
+      border: 1px solid color-mix(in srgb, var(--endpoint) 17%, transparent);
     }
     .endpoint.active .endpoint-icon {
-      border-color: var(--endpoint); text-shadow: 0 0 15px var(--endpoint);
-      box-shadow: inset 0 0 27px color-mix(in srgb, var(--endpoint) 36%, transparent),
-        0 0 25px color-mix(in srgb, var(--endpoint) 50%, transparent);
+      border-color: var(--endpoint);
+      box-shadow: inset 0 1px 2px #ffffff75, inset 0 0 20px color-mix(in srgb, var(--endpoint) 27%, transparent),
+        0 0 32px color-mix(in srgb, var(--endpoint) 33%, transparent);
     }
-    .endpoint-label { font-size: clamp(11px, 1.45vw, 19px); font-weight: 670; letter-spacing: .025em; }
+    .endpoint-label { font-size: clamp(12px, 1.3vw, 18px); font-weight: 650; }
     .bridge { position: relative; align-self: stretch; display: grid; place-items: center; }
     .bridge-core {
-      display: grid; place-items: center; align-self: center; width: 35px; aspect-ratio: 1; border-radius: 50%;
-      color: var(--channel); background: #080c20d4; border: 1px solid color-mix(in srgb, var(--channel) 55%, transparent);
-      box-shadow: 0 0 14px color-mix(in srgb, var(--channel) 50%, transparent); font: 730 19px var(--mono);
+      display: grid; place-items: center; width: 38px; aspect-ratio: 1; border-radius: 50%;
+      color: var(--channel); background: #0c1024ee; border: 1px solid color-mix(in srgb, var(--channel) 55%, transparent);
+      box-shadow: 0 0 14px color-mix(in srgb, var(--channel) 50%, transparent); font: 730 20px var(--mono);
+      margin-bottom: 38px;
     }
     .signal-caption {
-      position: absolute; inset-inline: -22%; bottom: 5%; color: var(--channel); text-align: center;
-      font-size: clamp(10px, 1.15vw, 14px); font-weight: 610; line-height: 1.5;
-      overflow-wrap: anywhere; text-shadow: 0 0 14px #050715, 0 0 14px #050715;
+      position: absolute; inset-inline: -20%; bottom: 6%; color: var(--channel); text-align: center;
+      font-size: clamp(11px, 1.15vw, 14px); font-weight: 580; line-height: 1.5;
+      white-space: nowrap; text-overflow: ellipsis; overflow: hidden;
     }
-
-    .rail {
-      position: relative; min-width: 0;
-      background: radial-gradient(ellipse at 50% 0, #637fb521, transparent 75%);
-    }
-    .rail::after {
-      content: ""; position: absolute; inset: auto 0 0; height: 1px; pointer-events: none;
-      background: linear-gradient(90deg, transparent, #78f8f05c 21%, #99b8efab 50%, #d6a8ff5c 79%, transparent);
-      box-shadow: 0 3px 13px #829eff21;
-    }
+    .rail { position: relative; min-width: 0; }
     .steps {
-      --step-size: clamp(155px, 17vw, 205px);
-      display: flex; position: relative; list-style: none; padding: 13px 7px 0; margin: 0; overflow-x: auto;
+      --step-size: clamp(145px, 17vw, 204px);
+      display: flex; position: relative; list-style: none; padding: 8px 7px 0; margin: 0; overflow-x: auto;
       scrollbar-width: thin; scrollbar-color: #7085bd85 transparent; overscroll-behavior-x: contain;
       scroll-snap-type: x proximity;
     }
     .step {
-      --signal: var(--local); --track: #465272; --tick: #7288bf38;
+      --signal: var(--local); --track: #393f54;
       position: relative; flex: 0 0 var(--step-size); min-width: 0;
-      padding: 0 13px 18px; text-align: center; scroll-snap-align: center;
+      padding: 0 10px 15px; text-align: center; scroll-snap-align: center;
     }
     .step:first-child { margin-inline-start: auto; }
     .step:last-child { margin-inline-end: auto; }
     .steps.overflowing .step:first-child { margin-inline-start: calc((100% - var(--step-size)) / 2); }
     .steps.overflowing .step:last-child { margin-inline-end: calc((100% - var(--step-size)) / 2); }
     .step.web { --signal: var(--web); }
-    .step.seen {
-      --track: color-mix(in srgb, var(--signal) 58%, #3f4c70);
-      --tick: color-mix(in srgb, var(--signal) 42%, transparent);
-    }
-    .step.active { --track: var(--signal); --tick: color-mix(in srgb, var(--signal) 75%, transparent); }
+    .step.seen { --track: color-mix(in srgb, var(--signal) 48%, #3f4c70); }
+    .step.active { --track: var(--signal); }
     .step::before {
-      content: ""; position: absolute; top: 13px; inset-inline: 0; height: 10px; pointer-events: none;
-      border-block: 2px solid var(--track);
-      background: repeating-linear-gradient(90deg, var(--tick) 0 1px, transparent 1px 7px), #10182d;
-      box-shadow: inset 0 0 5px #111726;
+      content: ""; position: absolute; top: 19px; inset-inline: 0; height: 2px; pointer-events: none;
+      background: var(--track);
     }
     .step:first-child::before { inset-inline-start: 50%; }
     .step:last-child::before { inset-inline-end: 50%; }
     .step:only-child::before { display: none; }
-    .step.active::before { box-shadow: 0 0 15px color-mix(in srgb, var(--signal) 55%, transparent); }
     .steps.is-transmitting .step.active.has-transfer::before {
-      background-image: linear-gradient(90deg, transparent, var(--signal), #fff, transparent),
-        repeating-linear-gradient(90deg, var(--tick) 0 1px, transparent 1px 7px);
-      background-repeat: no-repeat, repeat; background-size: 48% 100%, auto;
-      animation: track-pulse 1.5s linear infinite;
+      background-image: linear-gradient(90deg, transparent, #fff, transparent);
+      background-repeat: no-repeat; background-size: 48% 100%; animation: track-pulse 1.5s linear infinite;
     }
     .steps.is-transmitting .step.web.active.has-transfer::before { animation-direction: reverse; }
-    @keyframes track-pulse { from { background-position: -95% 0, 0 0; } to { background-position: 195% 0, 0 0; } }
+    @keyframes track-pulse { from { background-position: -95% 0; } to { background-position: 195% 0; } }
     .step button {
-      text-align: center; position: relative; display: block; background: transparent; border: 0; padding: 41px 0 0; width: 100%;
-      color: var(--muted); font-size: 13px; line-height: 1.45; font-weight: 620; overflow-wrap: anywhere;
+      position: relative; display: block; padding: 41px 0 0; width: 100%; border-radius: 6px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      color: var(--muted); font-size: 14px; line-height: 1.5; font-weight: 590;
     }
-    .step button:focus-visible { outline-offset: -2px; border-radius: 6px; }
     .step-junction {
       position: absolute; left: 50%; top: 8px; transform: translateX(-50%); display: grid; place-items: center;
-      width: 37px; height: 24px; border: 1px dashed #7282a2; border-radius: 999px;
-      background: #10182a; color: #9aacc9; font: 800 15px/1 var(--mono);
-      box-shadow: 0 0 0 3px #0b0f1d;
+      width: 32px; height: 24px; border: 1px solid #474f6d; border-radius: 999px;
+      background: #151a2a; color: #a2adc8; font: 800 15px/1 var(--mono);
+      box-shadow: 0 0 0 4px var(--bg);
     }
-    .step button:hover, .step.active button { color: var(--ink); }
-    .step.seen .step-junction {
-      border: 1px solid var(--track); color: var(--signal);
-      background: color-mix(in srgb, var(--signal) 15%, #10182a);
-    }
+    .step button:hover { color: var(--ink); }
+    .step.active button { color: var(--signal); }
+    .step.seen .step-junction { border-color: var(--track); color: var(--signal); }
     .step.active .step-junction {
-      border: 1px solid #e8faff; color: #0b1629; transform: translateX(-50%) scale(1.08);
+      border: 1px solid #e8faff; color: #0b1629; transform: translateX(-50%) scale(1.13);
       background: linear-gradient(120deg, var(--signal), #c3cbff);
-      box-shadow: inset 0 1px #fff9, 0 0 0 3px #0e1627, 0 0 19px color-mix(in srgb, var(--signal) 80%, transparent);
+      box-shadow: inset 0 1px #fff9, 0 0 0 3px #0e1627, 0 0 16px color-mix(in srgb, var(--signal) 55%, transparent);
     }
-    .transfer {
-      margin-top: 4px; color: var(--muted); font-size: 11px; line-height: 1.4; overflow-wrap: anywhere;
-    }
-    .step.active .transfer { color: var(--signal); }
-
     .current-stage {
       --signal: var(--local);
-      width: min(100%, 92ch); margin: clamp(18px, 3vw, 34px) auto 0;
-      padding: 4px clamp(12px, 2vw, 24px) 10px; border-inline-start: 2px solid var(--signal);
-      background: linear-gradient(110deg, color-mix(in srgb, var(--signal) 5%, transparent), transparent 68%);
+      margin-top: 12px; padding: clamp(18px, 2.5vw, 32px); border: 1px solid var(--line);
+      border-radius: 20px; min-width: 0;
+      background: linear-gradient(130deg, color-mix(in srgb, var(--signal) 6%, transparent), transparent 55%), #131723;
     }
     .current-stage.web { --signal: var(--web); }
-    .current-stage:focus-visible { outline: 1px solid var(--signal); outline-offset: -1px; }
-    .stage-label { margin: 0 0 6px; color: var(--signal); font-size: 13px; font-weight: 700; overflow-wrap: anywhere; }
+    .reading { display: flex; gap: 26px; justify-content: space-between; align-items: start; }
+    .reading:has(.compare:not([hidden])) { min-height: 100%; justify-content: center; align-items: center; }
+    .reading article { min-width: 0; }
+    .inspection { margin-top: 18px; color: var(--muted); font-size: 14px; }
+    .inspection summary { cursor: pointer; color: var(--signal); }
+    .inspection dt { color: var(--ink); margin-top: 12px; font-weight: 600; }
+    .inspection dd { margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .inspection dl { margin: 0; }
+    .stage-label { margin: 0 0 9px; color: var(--signal); font-size: 13px; font-weight: 650; overflow-wrap: anywhere; }
+    #stage-title {
+      font-size: clamp(21px, 2.1vw, 30px); font-weight: 680; line-height: 1.4;
+      margin: 0 0 12px; overflow-wrap: anywhere; letter-spacing: -.02em;
+    }
     .stage-body {
-      width: min(100%, 100ch); margin: 0; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere;
-      font-size: 15px; line-height: 1.72; tab-size: 4;
+      width: min(100%, 90ch); margin: 0; color: #d9dfef; white-space: pre-wrap; overflow-wrap: anywhere;
+      font-size: 16px; line-height: 1.75; tab-size: 4;
     }
     .attachments { display: flex; flex-wrap: wrap; gap: 10px 18px; list-style: none; margin: 9px 0 0; padding: 0; }
     .attachments li { display: grid; gap: 5px; max-width: min(100%, 540px); color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
     .attachments img { display: block; max-width: 100%; max-height: 300px; object-fit: contain; object-position: left; border-radius: 5px; }
-    @media (max-width: 710px) {
-      .shell { width: calc(100% - 30px); }
-      .signal-deck { --deck-height: 240px; }
+    .compare {
+      flex: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+      width: min(40%, 400px); align-self: center; margin: 0;
+    }
+    .variant { color: var(--muted); font-size: 13px; text-align: center; }
+    .variant.chosen { color: var(--ink); }
+    .terminal {
+      display: grid; gap: 9px; margin-bottom: 8px; padding: 13px 10px 13px 17px;
+      position: relative; border-radius: 9px; border: 1px solid #2c3548; background: #090d15;
+      color: #7ceab6; text-align: left; font: bold 13px var(--mono);
+    }
+    .chosen .terminal { border-color: var(--signal); box-shadow: 0 0 16px #91ccff19; }
+    .terminal::before {
+      content: ""; position: absolute; inset: 12px auto 12px 7px; width: 4px;
+      border-radius: 2px; background: #66e7a2;
+    }
+    .variant:last-child .terminal::before { bottom: 45%; }
+    .terminal span { display: flex; align-items: center; gap: 8px; color: #9daac5; font-size: 11px; }
+    .terminal span::after {
+      content: ""; flex: 1; height: 8px;
+      background: repeating-linear-gradient(to right, transparent 0 6px, #090d15 6px 8px),
+        linear-gradient(90deg, var(--local) 7px, #273248 7px);
+    }
+    .terminal span:last-child::after { background: #273248; height: 2px; }
+    @media (max-width: 760px) {
+      .shell { width: calc(100% - 28px); }
+      .mast { gap: 8px; }
+      .switch { order: 1; width: 100%; justify-content: center; }
+      .switch button { padding-inline: clamp(5px, 2vw, 13px); font-size: 13px; }
+      .signal-deck { min-height: clamp(148px, 25dvh, 210px); margin-top: 4px; }
+      .endpoint { gap: 12px; }
+      .bridge-core { margin-bottom: 29px; width: 30px; font-size: 17px; }
       .steps {
-        --step-size: 124px;
+        --step-size: clamp(105px, 33.3333%, 139px);
         mask-image: linear-gradient(90deg, transparent, #000 8px, #000 calc(100% - 8px), transparent);
       }
-      .steps:focus-within { mask-image: none; }
-      .steps:has(> :nth-child(3):last-child) { --step-size: clamp(103px, 33.3333%, 124px); }
-      .step { padding-inline: 9px; }
+      .step { padding: 0 4px 7px; }
+      .step button { font-size: 13px; padding-top: 37px; }
+      .reading { flex-direction: column; gap: 17px; }
+      .reading article { width: 100%; }
+      .stage-body { font-size: 15px; line-height: 1.6; }
+      .compare { width: min(100%, 380px); }
+      .current-stage { border-radius: 14px; }
+      .dock-button { padding: 0 7px; }
+      .controls { gap: 0; }
+      .dock-play { min-width: 77px; }
+      .replay-dock { gap: 3px; padding-top: 0; }
+      .dock-button .step-label { display: none; }
+      #speed { min-width: 45px; }
     }
-    @media (max-width: 620px) {
-      .replay-dock { margin-inline: auto; }
+    @media (max-width: 350px) {
+      .workspace { padding-top: 9px; }
+      .brand { font-size: 15px; }
+      .brand svg { width: 23px; }
+      .switch button { font-size: 12px; }
+      .status { font-size: 11px; }
+      .current-stage { padding: 13px; }
+      .terminal { font-size: 12px; }
+      .replay-dock { font-size: 11px; }
     }
-    @media (max-width: 430px) {
-      .signal-deck { --deck-height: 208px; }
-      .switch button { min-height: 34px; padding-inline: 7px; font-size: 12px; }
-      .endpoint { gap: 7px; padding-top: 18px; }
-      .endpoint-icon { width: 40px; }
-      .endpoint-icon::before { inset: -4px; }
-      .bridge-core { width: 27px; font-size: 15px; }
-    }
-    @media (min-height: 560px) {
+    @media (min-height: 510px) {
       body {
         height: 100dvh; min-height: 0; display: grid;
         grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
       }
       .shell { min-width: 0; min-height: 0; }
       .workspace { height: 100%; display: flex; flex-direction: column; }
-      .signal-deck { flex: none; min-height: min(var(--deck-height), 39dvh); }
-      .rail { flex: none; max-height: 24dvh; overflow-y: auto; }
+      .rail { flex: none; }
       .current-stage {
-        flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior-y: contain;
+        flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior-y: contain;
         scrollbar-width: thin; scrollbar-color: #7085bd85 transparent;
       }
-      .toolbar { flex: none; margin-top: 8px; }
+    }
+    @media (max-height: 660px) {
+      .signal-deck { min-height: 124px; }
+      .endpoint-icon { width: 38px; }
+      .endpoint-label { font-size: 12px; }
+      .endpoint { gap: 9px; }
+      .bridge-core { width: 28px; margin-bottom: 25px; font-size: 16px; }
+      .step { padding-bottom: 0; }
+      .replay-dock { padding-top: 0; margin-top: 4px; padding-bottom: max(6px, env(safe-area-inset-bottom)); }
+      .steps { padding-top: 0; }
     }
     @media (prefers-reduced-motion: reduce) {
       .dock-button { transition: none; }
-      .dock-play[aria-pressed="true"]::after, .steps.is-transmitting .step.active.has-transfer::before { animation: none; }
+      .steps.is-transmitting .step.active.has-transfer::before { animation: none; }
     }
   </style>
 </head>
 <body>
   <main class="shell">
     <section class="workspace" aria-label="分步信息流">
+      <header class="mast">
+        <div class="brand">
+          <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.5">
+            <path stroke="var(--local)" d="M4 10h21m-6-6 6 6-6 6"/>
+            <path stroke="var(--web)" d="M28 22H7m6-6-6 6 6 6"/>
+          </svg>Ask Chat Gemini
+        </div>
+        <div class="switch" id="demo-tools" role="group" aria-label="回放示例">
+          <button type="button" data-mode="review" aria-pressed="true">交叉评审</button>
+          <button type="button" data-mode="ask" aria-pressed="false">问答</button>
+          <button type="button" data-mode="work" aria-pressed="false">协作</button>
+          <button type="button" data-mode="files" aria-pressed="false">文件往返</button>
+        </div>
+        <span class="status" id="status">离线示例</span>
+      </header>
       <section class="signal-deck" id="signal-deck" aria-label="Codex 与 Gemini 的数据方向">
         <canvas id="signal-canvas" aria-hidden="true"></canvas>
         <div class="endpoint" id="endpoint-local">
-          <span class="endpoint-icon" aria-hidden="true">&gt;_</span>
+          <span class="endpoint-icon" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6">
+              <path d="m5 8 10 10L5 28m14-1h12"/>
+            </svg>
+          </span>
           <span class="endpoint-label">Codex 本地</span>
         </div>
         <div class="bridge">
@@ -280,42 +341,75 @@
           <span class="signal-caption" id="signal-caption" hidden></span>
         </div>
         <div class="endpoint web" id="endpoint-web">
-          <span class="endpoint-icon" aria-hidden="true">✦</span>
+          <span class="endpoint-icon" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="currentColor">
+              <path d="M18 0C20 11 25 16 36 18C25 20 20 25 18 36C16 25 11 20 0 18C11 16 16 11 18 0"/>
+            </svg>
+          </span>
           <span class="endpoint-label">Gemini 网页</span>
         </div>
       </section>
       <nav class="rail" aria-label="操作时间轴"><ol class="steps" id="steps"></ol></nav>
-      <section class="current-stage" id="current-stage" aria-live="polite" aria-labelledby="stage-label" tabindex="0">
-        <h2 class="stage-label" id="stage-label"></h2>
-        <p class="stage-body" id="stage-body"></p>
+      <section class="current-stage" id="current-stage" aria-live="polite" aria-labelledby="stage-title" tabindex="0">
+        <div class="reading">
+          <article>
+            <p class="stage-label" id="stage-label"></p>
+            <h2 id="stage-title"></h2>
+            <p class="stage-body" id="stage-body"></p>
+            <details class="inspection" id="inspection" hidden>
+              <summary>查看这一步的记录</summary>
+              <dl id="facts"></dl>
+            </details>
+          </article>
+          <figure class="compare" id="compare" aria-label="示意图，比较两版空闲卡绿边" hidden>
+            <div class="variant">
+              <div class="terminal" aria-hidden="true">GPU 01<span>GPU 5%</span><span>MEM 2%</span><span>41 °C</span></div>
+              通高绿边
+            </div>
+            <div class="variant">
+              <div class="terminal" aria-hidden="true">GPU 01<span>GPU 5%</span><span>MEM 2%</span><span>41 °C</span></div>
+              两格短边
+            </div>
+          </figure>
+        </div>
         <ul class="attachments" id="attachments" aria-label="当前阶段附件" hidden></ul>
       </section>
-      <div class="toolbar" id="demo-tools">
-        <div class="switch" role="group" aria-label="工作模式">
-          <button type="button" data-mode="ask" aria-pressed="false">问答</button>
-          <button type="button" data-mode="work" aria-pressed="true">协作</button>
-          <button type="button" data-mode="files" aria-pressed="false">文件往返</button>
-        </div>
-      </div>
       <noscript>播放需要 JavaScript。</noscript>
     </section>
   </main>
-  <div class="replay-dock" id="replay-dock" role="group" aria-label="回放控制" hidden>
-    <button type="button" class="dock-button" id="previous" aria-controls="current-stage">
-      <span class="dock-icon dock-prev" aria-hidden="true"></span><span>上一步</span>
-    </button>
-    <button type="button" class="dock-button dock-play" id="play" aria-controls="current-stage" aria-pressed="false">
-      <span class="dock-icon" aria-hidden="true"></span><span id="play-label">播放</span>
-    </button>
-    <button type="button" class="dock-button" id="next" aria-controls="current-stage">
-      <span>下一步</span><span class="dock-icon dock-next" aria-hidden="true"></span>
-    </button>
+  <div class="shell replay-dock" id="replay-dock" role="group" aria-label="回放控制" hidden>
+    <input id="progress" type="range" min="1" max="1" value="1" aria-label="跳到指定步骤" aria-controls="current-stage">
+    <span><b id="position">01</b> / <span id="total"></span></span>
+    <div class="controls">
+      <button type="button" class="dock-button" id="previous" aria-controls="current-stage" aria-label="上一步" title="上一步 (←)">
+        <span class="dock-icon dock-prev" aria-hidden="true"></span><span class="step-label">上一步</span>
+      </button>
+      <button type="button" class="dock-button dock-play" id="play" aria-controls="current-stage" aria-pressed="false" title="播放或暂停 (空格)">
+        <span class="dock-icon" aria-hidden="true"></span><span id="play-label">播放</span>
+      </button>
+      <button type="button" class="dock-button" id="next" aria-controls="current-stage" aria-label="下一步" title="下一步 (→)">
+        <span class="step-label">下一步</span><span class="dock-icon dock-next" aria-hidden="true"></span>
+      </button>
+    </div>
+    <button type="button" class="dock-button" id="speed" title="切换播放速度" aria-label="播放速度 1 倍">1×</button>
   </div>
   <script type="application/json" id="run-evidence">null</script>
   <script>
     const local = "Codex 本地";
     const web = "Gemini 网页";
     const flows = {
+      review: [
+        { site: local, title: "发起评审", edge: "两张演示图", heading: "怎样让空闲卡一眼就能被找到？",
+          message: "这是 ssh-gputop 的总览和详情。想突出空闲卡，又不想给每张卡都加一行字。反转编号的底色、增加短标签，还是有更好的办法？" },
+        { site: web, title: "提出长边", edge: "首轮建议", heading: "把整条左边缘点亮", variant: 0,
+          message: "编号反色容易让人误以为光标停在那里。给空闲卡加一条通高绿边，其他卡保留细灰线。视线沿左侧扫过去就能找到目标。" },
+        { site: local, title: "举出反例", edge: "追问原对话", heading: "如果四五张卡同时亮起来呢？", variant: 1,
+          message: "外层还有一圈青色边框，代表当前选中的服务器。多条绿线会和它抢视线。只在卡号和第一行指标旁边亮两格，哪些布局会吃亏？" },
+        { site: web, title: "复核短边", edge: "第二轮建议", heading: "我选短边，但要检查高卡片", variant: 1,
+          message: "多卡同时空闲时，两格绿边更克制。不过卡片高达五行，或三列紧密并排时，短边可能被外框和彩色指标淹没。可以做一次两秒扫视测试。" },
+        { site: local, title: "确定方案", heading: "保留两格绿边，稍微提亮编号", variant: 1,
+          action: "总览和详情采用两格短边，紧凑列表保留一格。下次要验证的是，用户能否在两秒内选对卡号。这项计时测试还没有做。" }
+      ],
       ask: [
         { site: local, title: "发送问题", edge: "问题与必要背景",
           action: "定位对话并发送问题。", message: "这份名单每行一个词。怎样按字母顺序排列并保留每行一个词？",
@@ -374,6 +468,13 @@
     const nextButton = document.getElementById("next");
     const stage = document.getElementById("current-stage");
     const stageLabel = document.getElementById("stage-label");
+    const progress = document.getElementById("progress");
+    const speed = document.getElementById("speed");
+    const statusLabel = document.getElementById("status");
+    const stageTitle = document.getElementById("stage-title");
+    const inspection = document.getElementById("inspection");
+    const facts = document.getElementById("facts");
+    const compare = document.getElementById("compare");
     const stageBody = document.getElementById("stage-body");
     const attachments = document.getElementById("attachments");
     const deck = document.getElementById("signal-deck");
@@ -388,6 +489,8 @@
     }
     let currentMode;
     let currentStep = 0;
+    const rates = [1, 1.5, 2, 0.5];
+    let rateIndex = 0;
     let playbackTimer = null;
     let transferTimer = null;
     let transferStarted = 0;
@@ -417,7 +520,7 @@
         const stream = deck.dataset.stream;
         const active = Boolean(stream);
         const inbound = stream === "inbound";
-        const accent = inbound ? "#dfa9ff" : "#7afff0";
+        const accent = inbound ? "#dfa9ff" : "#7ae7ff";
         const moving = steps.classList.contains("is-transmitting");
         const phase = moving ? time - transferStarted : 0;
         ctx.clearRect(0, 0, width, height);
@@ -442,7 +545,7 @@
         ctx.strokeStyle = spectrum;
 
         // Project latitude and longitude lines on a slowly turning sphere.
-        const tilt = -0.32;
+        const tilt = -0.42;
         const rotation = 0.34 + phase * 0.00034;
         const cosTilt = Math.cos(tilt);
         const sinTilt = Math.sin(tilt);
@@ -478,6 +581,20 @@
           ctx.ellipse(center, y, radius * (1.38 + orbit * 0.14), radius * (0.36 + orbit * 0.17),
             -0.27 + orbit * 0.24, 0, turn);
           ctx.stroke();
+        }
+
+        // Dense rings stay fixed while a short burst marks each handoff.
+        ctx.fillStyle = spectrum;
+        for (let ring = 0; ring < 4; ring++) {
+          const k = radius * (1.08 + .05 * ring);
+          const n = 96 + 20 * ring;
+          ctx.globalAlpha = .59 - ring * .13;
+          for (let i = 0; i < n; i++) {
+            const angle = (i / n + phase * .00004) * turn;
+            const x = center + Math.cos(angle) * k;
+            const top = y + Math.sin(angle) * k;
+            ctx.fillRect(x, top, 1.5, 1.5);
+          }
         }
 
         // All strands share the endpoints. Only transfer events animate packets.
@@ -536,7 +653,7 @@
         ctx.setTransform(scale, 0, 0, scale, 0, 0);
         geometry = {
           width, height, left: start.x + start.width / 2 - origin, right: end.x + end.width / 2 - origin,
-          center: width / 2, y: start.y + start.height / 2 - top, radius: Math.min(width * 0.195, height * 0.31)
+          center: width / 2, y: start.y + start.height / 2 - top, radius: Math.min(width * 0.164, height * 0.30)
         };
         update();
       }
@@ -586,6 +703,24 @@
       }
     }
 
+    function renderFacts(step) {
+      facts.replaceChildren();
+      inspection.open = false;
+      for (const [key, label] of [["action", "操作"], ["data", "涉及内容"], ["check", "核验"], ["example", "示例"]]) {
+        const value = step[key];
+        if (!value || value === stageBody.textContent) continue;
+        const dt = document.createElement("dt"), dd = document.createElement("dd");
+        dt.textContent = label;
+        dd.textContent = value;
+        facts.append(dt, dd);
+      }
+      inspection.hidden = !facts.childElementCount;
+    }
+
+    inspection.addEventListener("toggle", () => {
+      if (inspection.open) stopPlayback();
+    });
+
     function sizeTrack() {
       const first = steps.firstElementChild;
       if (!first) return;
@@ -616,9 +751,10 @@
       else delete deck.dataset.stream;
       direction.hidden = !step.edge;
       direction.textContent = step.edge ? (fromWeb ? "←" : "→") : "";
-      caption.hidden = !step.edge;
-      caption.textContent = step.edge || "";
-      caption.setAttribute("aria-label", `${fromWeb ? "Gemini 发往 Codex" : "Codex 发往 Gemini"} ${step.edge || ""}`);
+      caption.hidden = false;
+      caption.textContent = step.edge || (fromWeb ? "网页操作" : "本地操作");
+      caption.setAttribute("aria-label", step.edge
+        ? `${fromWeb ? "Gemini 发往 Codex" : "Codex 发往 Gemini"} ${step.edge}` : step.site);
       if (hadSelection) {
         previousMarker.classList.remove("active");
         previousMarker.firstElementChild.setAttribute("aria-pressed", "false");
@@ -633,9 +769,17 @@
       centerCurrentStep();
       const hasMessage = typeof step.message === "string" && step.message.trim() !== "";
       stage.classList.toggle("web", fromWeb);
-      stageLabel.textContent = hasMessage ? (fromWeb ? "Gemini → Codex" : "Codex → Gemini") : step.title;
+      const reviewing = currentMode === "review";
+      const role = step.edge ? (fromWeb ? "Gemini → Codex" : "Codex → Gemini") : step.site;
+      stageLabel.textContent = role + (reviewing ? "　·　脱敏讨论摘要" : "");
+      stageTitle.textContent = reviewing ? step.heading : step.title;
+      compare.hidden = !reviewing;
+      if (reviewing) {
+        Array.from(compare.children).forEach((item, i) => item.classList.toggle("chosen", step.variant === i));
+      }
       stageBody.textContent = hasMessage ? step.message : step.check || step.action || step.data || "";
       stageBody.hidden = !stageBody.textContent;
+      renderFacts(step);
       renderAttachments(step.attachments);
       if (changed) stage.scrollTop = 0;
       updateControls(flow.length);
@@ -648,6 +792,17 @@
       previousButton.disabled = currentStep === 0;
       nextButton.disabled = currentStep === count - 1;
       playButton.disabled = count < 2;
+      document.getElementById("position").textContent = String(currentStep + 1).padStart(2, "0");
+      document.getElementById("total").textContent = String(count).padStart(2, "0");
+      progress.max = count;
+      progress.value = currentStep + 1;
+      progress.disabled = count < 2;
+      progress.style.setProperty("--played", (count > 1 ? 100 * currentStep / (count - 1) : 100) + "%");
+      progress.setAttribute("aria-valuetext", `第 ${currentStep + 1} 步，共 ${count} 步`);
+      if (evidence) {
+        statusLabel.dataset.state = evidence.state || "";
+        statusLabel.textContent = evidence.status || "本地记录";
+      }
     }
 
     function appendStep(step, index) {
@@ -669,12 +824,7 @@
         if (index !== currentStep) selectStep(index, true);
       });
       item.append(button);
-      if (step.edge) {
-        const transfer = document.createElement("div");
-        transfer.className = "transfer";
-        transfer.textContent = step.edge;
-        item.append(transfer);
-      }
+      button.title = [step.title, step.edge].filter(Boolean).join(" · ");
       steps.append(item);
     }
 
@@ -697,6 +847,30 @@
     modes.forEach((button) => button.addEventListener("click", () => renderMode(button.dataset.mode)));
     previousButton.addEventListener("click", () => moveStep(-1));
     nextButton.addEventListener("click", () => moveStep(1));
+    function schedulePlayback() {
+      window.clearInterval(playbackTimer);
+      const interval = currentMode === "review" ? 5200 : 3000;
+      playbackTimer = window.setInterval(() => selectStep(currentStep + 1, true), interval / rates[rateIndex]);
+    }
+    progress.addEventListener("input", () => {
+      stopPlayback();
+      selectStep(Number(progress.value) - 1);
+    });
+    speed.addEventListener("click", () => {
+      rateIndex = (rateIndex + 1) % rates.length;
+      speed.textContent = rates[rateIndex] + "×";
+      speed.setAttribute("aria-label", `播放速度 ${rates[rateIndex]} 倍`);
+      if (playbackTimer !== null) schedulePlayback();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.isComposing ||
+          event.target === progress || !window.getSelection().isCollapsed) return;
+      if (event.key === " " && !event.target.closest("button")) playButton.click();
+      else if (event.key === "ArrowLeft" && !previousButton.disabled) moveStep(-1);
+      else if (event.key === "ArrowRight" && !nextButton.disabled) moveStep(1);
+      else return;
+      event.preventDefault();
+    });
     playButton.addEventListener("click", () => {
       if (playbackTimer !== null) {
         stopPlayback();
@@ -705,7 +879,7 @@
       if (currentStep === flows[currentMode].length - 1) selectStep(0);
       playLabel.textContent = "暂停";
       playButton.setAttribute("aria-pressed", "true");
-      playbackTimer = window.setInterval(() => selectStep(currentStep + 1, true), 2200);
+      schedulePlayback();
       setTransferMotion(true);
     });
     motion.addEventListener("change", () => setTransferMotion(playbackTimer !== null));
@@ -717,7 +891,9 @@
       sizeTrack();
       centerCurrentStep();
     }).observe(steps);
-    renderMode(evidence ? "record" : "work");
+    const initial = new URLSearchParams(location.search).get("mode") || location.hash.slice(1);
+    const validMode = Array.from(modes).some(button => button.dataset.mode === initial);
+    renderMode(evidence ? "record" : validMode ? initial : "review");
     replayDock.hidden = false;
 
     if (evidence?.live && evidence.state === "running" && location.protocol === "file:") {
@@ -734,7 +910,7 @@
         const previousCount = evidence.steps.length;
         const selection = window.getSelection();
         const readingSelection = selection && !selection.isCollapsed && selection.containsNode(stage, true);
-        const isFollowing = currentStep === previousCount - 1 && playbackTimer === null && !readingSelection;
+        const isFollowing = currentStep === previousCount - 1 && playbackTimer === null && !readingSelection && !inspection.open;
         evidence.state = updated.state;
         evidence.status = updated.status;
         if (updated.pollVersion) evidence.pollVersion = true;

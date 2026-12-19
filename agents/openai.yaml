@@ -1,5 +1,5 @@
 interface:
   display_name: "Ask Chat Gemini"
-  short_description: "在内置浏览器提问或续聊 Gemini，读取本地文件并回报核验结果"
+  short_description: "与 Gemini 交叉评审、复查截图或接续原对话，在本地验证结果"
   brand_color: "#175943"
-  default_prompt: "用 $ask-chatgemini 在内置浏览器让 Gemini 给这项任务安排下一步，执行后回报核验结果。"
+  default_prompt: "用 $ask-chatgemini 做两轮交叉评审。你和 Gemini 先独立判断，再用反例检验首选，给我结论和一个验证办法。"

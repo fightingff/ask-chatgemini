@@ -1,47 +1,79 @@
 # Ask Chat Gemini
 
-在 Codex 桌面端的内置浏览器中使用已登录的 Gemini 网页版。可以直接提问，也可以请 Gemini 分轮给出下一步，由 Codex 在本地执行、核验，并回报到同一个 Gemini 对话。
+[**交互演示**](https://fightingff.github.io/ask-chatgemini/#review) · [**完整回放**](https://fightingff.github.io/ask-chatgemini/flow.html) · [**English demo**](https://fightingff.github.io/ask-chatgemini/?lang=en) · [**安装**](#安装)
+
+让 Codex 和 Gemini 各自判断，带着分歧回到同一个对话，再用本地测试核对结果。
+
+A Codex desktop skill for second opinions from Gemini Web. Review screenshots, challenge a decision, test a change locally and bring evidence back to the same chat. [Try an interactive case](https://fightingff.github.io/ask-chatgemini/?lang=en#review) without signing in.
+
+[![Ask Chat Gemini 交互展示站](docs/site/preview.png)](https://fightingff.github.io/ask-chatgemini/)
+
+## 先看一次真实分歧
+
+做 [ssh-gputop](https://github.com/fightingff/ssh-gputop) 时，Gemini 建议给空闲卡画一整条绿边。Codex 提了一个反例，四五张卡同时亮起，会不会比选中框更抢眼？最终采用了两格短边。Gemini 也指出短边在高卡片上可能不够显眼。
+
+[先选一版，再看双方的理由](https://fightingff.github.io/ask-chatgemini/#review)。案例是匿名重绘和讨论摘要，网站只在本地浏览器中回放，不会替你向任何模型发消息。
 
 ## 安装
 
-在 Codex 中发送这条安装请求，下一回合即可调用技能。
+将以下请求发送给 **Codex 桌面端**。已安装旧版时，请先让 Codex 备份本地改动并对照新版更新。
 
-> 用 `$skill-installer` 安装 `fightingff/ask-chatgemini` 的 `main` 分支（`--ref main`）。技能在仓库根目录（`--path .`），安装名为 `ask-chatgemini`。
-
-首次使用时，在 Codex 内置浏览器登录 Gemini。已有登录状态可以复用。
-
-## 使用
-
-在 Codex 输入框里键入 `$` 并选择 `ask-chatgemini`，或在请求中直接写 `$ask-chatgemini`。
-
-- **问答**。「用 `$ask-chatgemini` 在 Gemini 网页上比较这两种实现。」
-- **接续对话**。「用 `$ask-chatgemini` 在网页上接着聊我在 Mac App 里开始的对话。搜索这个标题或关键词，再把执行结果发回去。」
-- **协作**。「用 `$ask-chatgemini` 读取我指定的本地源码和测试，请 Gemini 给一个可验证的下一步。执行后把证据发回原对话。」
-- **文件**。「用 `$ask-chatgemini` 分析这份本地 CSV。只发指定的行，最后把生成的 CSV 下载并在本地核验。」
-
-技能会复用已核实的 Gemini 标签。若直接连接超时，可从已打开的信息流定位内置浏览器，再按帐号和对话找回原标签。发送中断后先找本轮新消息，避免重复提交。详见[连接恢复](references/ui-reference.md#连接恢复)。
-
-## 信息流
-
-```mermaid
-flowchart LR
-    U[用户指定任务和文件] --> A[Codex 本地读取]
-    A -->|获准发送的节选或附件| G[Gemini 网页对话]
-    G -->|下一步建议| C[Codex 本地执行与核验]
-    C -->|验收结果| G
-    G -->|生成文件| D[Codex 下载并核对]
-    C --> U2[交付给用户]
-    D --> U2
+```text
+用 $skill-installer 从 https://github.com/fightingff/ask-chatgemini 安装技能，分支 main，路径 .，安装名 ask-chatgemini。
 ```
 
-调用技能时，右侧打开本轮信息流。青色右箭头表示发给 Gemini，紫色左箭头表示回复，圆点表示本地操作。短流程居中，长流程可以横向浏览。点击阶段或使用独立的回放按钮，可查看该步的正文和附件。回看旧步骤时，新到的消息会加在轨道末尾。[示例回放](docs/flow.html) · [面板工作方式](references/flow-view.md)
+安装完成后开新对话，输入 `$ask-chatgemini`。如果尚未出现，重启 Codex。在线使用需要内置浏览器和 Gemini 网页登录。录制与导出需要 Python 3。两端用量按各自产品规则计算。
 
-## 适用范围
+**First run** — In Codex desktop, ask `$skill-installer` to install `fightingff/ask-chatgemini` with `--ref main --path . --name ask-chatgemini`. Start a new chat, restart Codex if needed, then sign in to Gemini Web inside the built-in browser. Only share material you are authorized to send.
 
-本地小文件可以直接读取正文或指定行。图片可粘贴到网页，原始附件可按当前浏览器的文件选择器能力上传，或从已授权的 Drive 中添加。Gemini 网页只收到任务中实际发送的内容，登录状态失效时需要本人处理。生成文件以下载到本地并通过核验为准。Gemini 网页与 Codex 各自按产品规则计量。
+### 直接试用
 
-[技能入口](SKILL.md) · [页面操作](references/ui-reference.md) · [文件传输](references/file-transfer.md)
+**离线** · 安装后发送这段，也可以直接打开下载目录中的 [docs/review.html](docs/review.html)。
+
+> 用 $ask-chatgemini 离线演示两轮交叉评审。只打开本地互动示例，不联系 Gemini，不读取项目。
+
+**在线** · 用一道虚构题试跑，无需上传项目或截图。
+
+> 用 $ask-chatgemini 做两轮交叉评审。自动保存时显示 A「保存」还是 B「已保存」？只发送这道虚构题和相关追问，先独立判断，再请 Gemini 用断网举反例，最后给一句文案和一个验收办法。不读取项目。
+
+## 用法
+
+| 任务 | 在 Codex 中输入 |
+| --- | --- |
+| 第二意见 | 用 `$ask-chatgemini` 请 Gemini 单独审阅下面这段提案，指出最脆弱的假设。只问一轮。 |
+| 设计复查 | 用 `$ask-chatgemini` 看我指定的匿名截图，双方先独立判断。按我的要求改好并用相同视口复测，把脱敏后的新版图发回原对话复查。 |
+| 本地验证 | 用 `$ask-chatgemini` 把我贴出的公开函数交给 Gemini 找边界条件。在本地补测试，只回传通过或失败的结论。 |
+| 接续会话 | 用 `$ask-chatgemini` 在网页上接着聊我在 Mac App 开始的对话。按我提供的标题找到对应会话后再追问。 |
+| 文件往返 | 用 `$ask-chatgemini` 分析这份脱敏 CSV，只发指定行，下载输出后核对列名和记录数。 |
+| 分享复盘 | 用 `$ask-chatgemini` 将我指定的本地 flow.html 导出一份脱敏回放。只保留步骤编号、角色和操作类型，不发布。 |
+
+双模型可以意见一致。第二轮会检查双方共同遗漏的情况。只想听意见时不需要让 Codex 改项目。[评审流程](references/review.md) · [更多提示词](references/prompt-spec.md)
+
+## 可视化回放
+
+[![交叉评审的信息流和回放控制](docs/site/flow.png)](https://fightingff.github.io/ask-chatgemini/flow.html)
+
+在信息流里检查发送、回复和本地验证。可以切换步骤、拖动进度、按空格暂停或调节倍速。若桌面端不支持打开本地文件，可从输出路径手动打开。在线任务遇到连接中断时，会优先核对原对话里的发送状态，避免重复提交。[信息流](references/flow-view.md) · [连接恢复](references/ui-reference.md#连接恢复)
+
+## 隐私和分享
+
+发给 Gemini 的问题、截图或文件会离开本机。请只选获准的材料并先脱敏。原始回放可能包含消息全文、附件和文件路径。请勿将它或运行目录直接公开。
+
+在技能目录运行下面的命令，生成独立的离线副本。默认只保留角色、序号和操作类型。可选公开摘要由你逐条核对，工具不会自动替你删除摘要中的秘密。
+
+```sh
+python3 scripts/share_review.py ./run/flow.html ./review-public.html
+```
+
+[导出说明](references/share.md) · [文件传输](references/file-transfer.md) · [技能入口](SKILL.md)
 
 ## 本地验证
 
-运行 `python3 -B -m unittest discover -s tests` 可检查文件读取和回放写入。另有浏览器回归测试，可在装有 Node.js、Playwright 和 Chromium 的环境中运行 `node --test tests/flow-browser.cjs`。使用现有 Chrome 时可通过 `CHROME_BIN` 指定可执行文件。测试只打开本地 HTML，无需登录 Gemini。
+```sh
+python3 -B -m unittest discover -s tests
+node --test tests/*.cjs
+```
+
+网页回归测试需要 Node.js、Playwright 和独立 Chromium 环境。测试使用本地页面和虚构数据，不会登录 Gemini。
+
+项目保留与 [cjlworld/ask-chatglm](https://github.com/cjlworld/ask-chatglm) 的 Fork 关系。由社区独立维护，与 OpenAI 和 Google 无官方关联。
